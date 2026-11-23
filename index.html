@@ -1,7 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Saung Htee Phyu Gold Calculator</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f1eb;color:#25231f;font:15px Arial,sans-serif}header{background:#e9dfcc;color:#25231f;padding:25px 18px}header,main{max-width:900px;margin:auto}header{max-width:none}header p{color:#5f584d;margin-bottom:0}.wrap{max-width:900px;margin:auto}main{padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tabs button,.method button{border:1px solid #d8d0c2;background:white;border-radius:9px;padding:11px 14px;cursor:pointer}.tabs button.active,.method button.active{background:#e9dfcc;color:#25231f;border-color:#bda879}.card{background:white;border:1px solid #e5dfd4;border-radius:14px;padding:17px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.field{margin:10px 0}label{display:block;color:#706a60;font-size:12px;font-weight:bold;margin-bottom:5px}input,select{width:100%;padding:12px;border:1px solid #d8d1c6;border-radius:9px;background:white;font-size:16px;min-width:0}h1{margin:7px 0;font-size:30px}h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;margin:14px 0 6px}.muted{font-size:12px;color:#777}.method{display:flex;gap:8px;flex-wrap:wrap}.method button{flex:1}.result{background:#f1e8d8;color:#25231f;border:1px solid #dfd1b7;border-radius:14px;padding:18px}.big{font-size:32px;font-weight:bold;margin:8px 0}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.metric{background:#fffaf1;border:1px solid #e6dccb;border-radius:9px;padding:10px}.metric small{display:block;color:#706a60}.metric b{display:block;margin-top:4px;overflow-wrap:anywhere}.hidden{display:none!important}.note{background:#f8f1e4;border:1px solid #e8d8b7;padding:11px;border-radius:9px;font-size:12px;color:#69532e;margin-top:10px}.tabpane{display:none}.tabpane.active{display:block}@media(max-width:600px){.grid{grid-template-columns:1fr}.four{gap:6px}.four input{padding:10px 6px}.big{font-size:27px}}
@@ -93,49 +94,39 @@ body.normal-text .remove-stone{font-size:14px;min-height:0;padding:7px 10px}
 body.normal-text .deposit-row .deposit-result b{font-size:18px}
 @media(max-width:600px){body.normal-text{font-size:15px}body.normal-text h1{font-size:27px}body.normal-text h2{font-size:18px}body.normal-text label{font-size:12px}body.normal-text input,body.normal-text select{font-size:16px;min-height:0}body.normal-text .tabs button,body.normal-text .method button{font-size:14px;padding:11px 12px}body.normal-text .big{font-size:27px}body.normal-text .metric b{font-size:14px}}
 .record-item{border-top:1px solid #eee5d8;padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.record-item strong{display:block}.record-actions{display:flex;gap:7px;flex-wrap:wrap}.record-actions button{border:1px solid #d8d0c2;background:#fffaf1;border-radius:8px;padding:8px 11px;cursor:pointer}.record-empty{color:#777;padding:12px 0}.record-item small{color:#777}
+
+.step-navigation{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.step-navigation button{min-width:140px;flex:1}
+.step-heading{padding:8px 4px 2px}
+.step-heading h2{font-size:23px;margin:5px 0 14px}
 </style></head>
 <body>
-<header><div class="wrap"><div style="color:#8b672d;font-size:11px;letter-spacing:2px">ရွှေထည်နှင့် ရတနာလုပ်ငန်းသုံး ကိရိယာ</div><h1>Saung Htee Phyu Gold Calculator</h1><div class="text-size-control" role="group" aria-label="Text size"><span>စာလုံးအရွယ်အစား / Text size</span><button type="button" id="normalTextBtn" aria-pressed="false">ပုံမှန် / Normal</button><button type="button" id="largeTextBtn" aria-pressed="true">ကြီး / Large</button></div></div></header>
+<header><div class="wrap"><div style="color:#8b672d;font-size:11px;letter-spacing:2px">ရွှေထည်နှင့် ရတနာလုပ်ငန်းသုံး ကိရိယာ</div><h1>Saung Htee Phyu Gold Calculator</h1><div aria-label="Text size" class="text-size-control" role="group"><span>စာလုံးအရွယ်အစား / Text size</span><button aria-pressed="false" id="normalTextBtn" type="button">ပုံမှန် / Normal</button><button aria-pressed="true" id="largeTextBtn" type="button">ကြီး / Large</button></div></div></header>
 <main>
-<div class="tabs"><button type="button" class="active" data-tab="calc">ရွှေတွက်စက်</button><button type="button" data-tab="convert">အလေးချိန်ပြောင်းစက်</button><button type="button" data-tab="reverse">စျေးနှုန်းမှ အလေးချိန်တွက်စက်</button><button type="button" data-tab="diamond">စိန်လုံးစီးတွက်စက်</button><button type="button" data-tab="records">မှတ်တမ်းများ</button></div>
-<section id="calc" class="tabpane active">
-<div class="card"><h2>၁၆ ပဲရည် ရွှေစျေးနှုန်း</h2><div class="field"><label>၁၆ ပဲရည် ရွှေတစ်ကျပ်သားစျေးနှုန်း (ကျပ်)</label><input id="base" type="number" value="5000000" min="0"></div></div>
-<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong>လုပ်ဆောင်နေသောတွက်ချက်မှု</strong></div><button type="button" class="secondary-action" id="clearAllFieldsBtn" style="border-color:#b75b4b;color:#8b3326">အချက်အလက်အားလုံး ရှင်းရန်</button></div>
+<div class="tabs"><button class="active" data-tab="calc" type="button">ရွှေတွက်စက်</button><button data-tab="convert" type="button">အလေးချိန်ပြောင်းစက်</button><button data-tab="mixing" type="button">ရွှေပဲရည်စပ်တွက်စက်</button><button data-tab="reverse" type="button">စျေးနှုန်းမှ အလေးချိန်တွက်စက်</button><button data-tab="diamond" type="button">စိန်လုံးစီးတွက်စက်</button><button data-tab="records" type="button">မှတ်တမ်းများ</button></div>
+<section class="tabpane active" id="calc">
+<div id="calcStepOne">
+<div class="card"><h2>၁၆ ပဲရည် ရွှေစျေးနှုန်း</h2><div class="field"><label>၁၆ ပဲရည် ရွှေတစ်ကျပ်သားစျေးနှုန်း (ကျပ်)</label><input id="base" min="0" type="number" value="5000000"/></div></div>
+<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong>လုပ်ဆောင်နေသောတွက်ချက်မှု</strong></div><button class="secondary-action" id="clearAllFieldsBtn" style="border-color:#b75b4b;color:#8b3326" type="button">အချက်အလက်အားလုံး ရှင်းရန်</button></div>
 
-<div class="card" id="customerDeposits">
-  <h2>Customer Deposit — စရန်ငွေမှ ရွှေအလေးချိန်တွက်ရန်</h2>
-  
-  <div class="field"><label>Customer အမည် (Deposit History အတွက်)</label><input id="depositCustomerName" type="text" placeholder="Customer အမည်ထည့်ပါ"></div>
-  <div id="depositList"></div>
-  <button type="button" class="secondary-action" id="addDepositBtn">＋ စရန်ငွေ ထပ်ထည့်ရန်</button> <button type="button" class="secondary-action" id="saveCustomerDepositsBtn">Customer Deposit History သိမ်းရန်</button>
-  <div class="result" style="margin-top:14px">
-    <div class="muted" style="color:#706a60">စုစုပေါင်း စရန်ငွေ၏ ရွှေအလေးချိန် (ပေးသွင်းသည့်နေ့စျေးနှုန်းအလိုက်)</div>
-    <div class="big" id="depositGoldTotal">—</div>
-    <div class="metrics">
-      <div class="metric"><small>စုစုပေါင်း စရန်ငွေ</small><b id="depositAmountTotal">ကျပ် 0</b></div>
-      <div class="metric"><small>စုစုပေါင်း ဂရမ်</small><b id="depositGramTotal">0 g</b></div>
-    </div>
-  </div>
-  <p class="note">မှတ်ချက် - သင်ထည့်ရမည့်စျေးနှုန်းမှာ ပေးသွင်းသည့်နေ့၏ ၁၆ ပဲရည်စျေးနှုန်းတစ်မျိုးတည်းသာ ဖြစ်သည်။ App က လက်ဝတ်ရတနာ၏ ရွေးထားသော ပဲရည်နှင့် အတွင်းစပ် / အပြင်စပ်နည်းအတိုင်း အလိုအလျောက်ပြောင်းပြီး ရရှိလာသော ရွှေအလေးချိန်ကို လက်ရှိရွှေအလေးချိန်မှ တိုက်ရိုက်နှုတ်ပေးမည်။ ကျောက်ဖိုးကို သီးခြားပေါင်းမည်။</p>
-</div>
 <div class="grid">
-<div class="card"><h2>ရွှေ ပဲရည်</h2><div class="field"><label>ပဲရည်</label><select id="level"></select></div><label>စျေးတွက်နည်း</label><div class="method"><button type="button" class="active" id="outside">အပြင်စပ်</button><button type="button" id="inside">အတွင်းစပ်</button></div></div>
-<div class="card"><h2>ရွှေထည်၏ စုစုပေါင်းအလေးချိန်</h2><div class="method"><button type="button" class="active" id="grossMM">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button type="button" id="grossGramMode">Gram</button></div>
-<div id="grossParts" class="four"><div class="field"><label>ကျပ်</label><input id="gk" type="number" min="0" value=""></div><div class="field"><label>ပဲ</label><input id="gp" type="number" min="0" value=""></div><div class="field"><label>ရွေး</label><input id="gy" type="number" min="0" value=""></div><div class="field"><label>ပွိုင့်</label><input id="gpt" type="number" min="0" value=""></div></div>
-<div id="grossGram" class="field hidden"><label>အလေးချိန် (ဂရမ်)</label><input id="gg" type="number" min="0" value="" step="any"></div>
+<div class="card"><h2>ရွှေ ပဲရည်</h2><div class="field"><label>ပဲရည်</label><select id="level"></select></div><label>စျေးတွက်နည်း</label><div class="method"><button class="active" id="outside" type="button">အပြင်စပ်</button><button id="inside" type="button">အတွင်းစပ်</button></div></div>
+<div class="card"><h2>ရွှေထည်၏ စုစုပေါင်းအလေးချိန်</h2><div class="method"><button class="active" id="grossMM" type="button">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button id="grossGramMode" type="button">Gram</button></div>
+<div class="four" id="grossParts"><div class="field"><label>ကျပ်</label><input id="gk" min="0" type="number" value=""/></div><div class="field"><label>ပဲ</label><input id="gp" min="0" type="number" value=""/></div><div class="field"><label>ရွေး</label><input id="gy" min="0" type="number" value=""/></div><div class="field"><label>ပွိုင့်</label><input id="gpt" min="0" step="any" type="number" value=""/></div></div>
+<div class="field hidden" id="grossGram"><label>အလေးချိန် (ဂရမ်)</label><input id="gg" min="0" step="any" type="number" value=""/></div>
 </div></div>
 <div class="card">
 <h2>ကျောက်အလေးချိန်နှုတ်ရန်</h2>
-
 <div id="stoneList"></div>
-<button type="button" class="secondary-action" id="addStoneBtn">＋ ကျောက်အလေးချိန် ထပ်ထည့်ရန်</button>
+<button class="secondary-action" id="addStoneBtn" type="button">＋ ကျောက်အလေးချိန် ထပ်ထည့်ရန်</button>
+<div class="note hidden" id="stoneWeightWarning" role="alert" style="color:#98291d;border-color:#c96b59;background:#fff0ec;font-weight:bold">ကျောက်အလေးချိန်သည် ရွှေထည်စုစုပေါင်းအလေးချိန်ထက် များနေပါသည်။ အလေးချိန်များကို ပြန်စစ်ပါ။ ထိုအခြေအနေတွင် History သိမ်း၍မရပါ။</div>
 <div class="stone-total">စုစုပေါင်း ကျောက်ဖိုး: <b id="stonePriceTotal">ကျပ် 0</b></div>
 </div>
-<div class="card"><h2>လက်ခအတွက် ထပ်ပေါင်းမည့် ရွှေအလေးချိန်</h2><div class="method"><button type="button" class="active" id="profitMMMode">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button type="button" id="profitGMode">Gram</button></div>
-<div id="profitMM" class="four"><div class="field"><label>ကျပ်</label><input id="pk" type="number" min="0" value=""></div><div class="field"><label>ပဲ</label><input id="pp" type="number" min="0" value=""></div><div class="field"><label>ရွေး</label><input id="py" type="number" min="0" value=""></div><div class="field"><label>ပွိုင့်</label><input id="ppt" type="number" min="0" value=""></div></div>
-<div id="profitG" class="field hidden"><label>ထပ်ပေါင်းမည့် အလေးချိန် (ဂရမ်)</label><input id="pg" type="number" min="0" value="" step="any"></div>
+<div class="card"><h2>လက်ခအတွက် ထပ်ပေါင်းမည့် ရွှေအလေးချိန်</h2><div class="method"><button class="active" id="profitMMMode" type="button">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button id="profitGMode" type="button">Gram</button></div>
+<div class="four" id="profitMM"><div class="field"><label>ကျပ်</label><input id="pk" min="0" type="number" value=""/></div><div class="field"><label>ပဲ</label><input id="pp" min="0" type="number" value=""/></div><div class="field"><label>ရွေး</label><input id="py" min="0" type="number" value=""/></div><div class="field"><label>ပွိုင့်</label><input id="ppt" min="0" step="any" type="number" value=""/></div></div>
+<div class="field hidden" id="profitG"><label>ထပ်ပေါင်းမည့် အလေးချိန် (ဂရမ်)</label><input id="pg" min="0" step="any" type="number" value=""/></div>
 </div>
-<div class="result"><div class="muted" style="color:#706a60">စုစုပေါင်းကျသင့်ငွေ (ရွှေဖိုး + ကျောက်ဖိုး)</div><div class="big" id="value">MMK 0</div><div id="summary" class="muted" style="color:#706a60"></div><p class="muted" id="depositCreditNote" style="margin-top:10px"></p><div class="metrics">
+<div class="result"><div class="muted" style="color:#706a60">စုစုပေါင်းကျသင့်ငွေ (ရွှေဖိုး + ကျောက်ဖိုး)</div><div class="big" id="value">MMK 0</div><div class="muted" id="summary" style="color:#706a60"></div><p class="muted" id="depositCreditNote" style="margin-top:10px"></p><div class="metrics">
 <div class="metric"><small>ရွှေဖိုး (စရန်ငွေမနှုတ်မီ)</small><b id="goldValueOut">—</b></div><div class="metric"><small>စရန်ငွေ ရွှေတန်ဖိုး (ယနေ့စျေး)</small><b id="depositCreditOut">—</b></div><div class="metric"><small>စရန်ငွေနှုတ်ပြီး ကျန်ရွှေဖိုး</small><b id="goldBalanceOut">—</b></div><div class="metric"><small>ကျောက်ဖိုး</small><b id="stonePriceOut">—</b></div>
 <div class="metric"><small>Gold price per Kyattha at selected ပဲရည်</small><b id="levelPrice">—</b></div><div class="metric"><small>ရွှေထည်စုစုပေါင်းအလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="grossGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="grossMyanmarOut">—</b></div></div>
 <div class="metric"><small>ကျောက်အလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="stoneGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="stoneMyanmarOut">—</b></div></div>
@@ -143,67 +134,150 @@ body.normal-text .deposit-row .deposit-result b{font-size:18px}
 <div class="metric"><small>လက်ခအတွက် ထပ်ပေါင်းသောအလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="profitGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="profitMyanmarOut">—</b></div></div>
 <div class="metric"><small>စရန်ငွေမနှုတ်မီ နောက်ဆုံးရွှေအလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="finalGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="finalMyanmarOut">—</b></div></div><div class="metric"><small>စရန်ငွေအဖြစ် ရွှေအလေးချိန်နှုတ်ရန် (Gram)</small><div class="weight-line gram-line"><b id="depositDeductGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="depositDeductMyanmarOut">—</b></div></div><div class="metric"><small>စရန်ငွေနှုတ်ပြီး ကျန်ရှိသော ရွှေအလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="netFinalGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="netFinalMyanmarOut">—</b></div></div><div class="metric"><small>Selected ပဲရည် / method</small><b id="levelOut">—</b></div></div></div>
 <div class="card" id="myansanHandoff">
-  <h2>MyanSan POS သို့ အရောင်းအချက်အလက် ကူးယူရန်</h2>
-  
-  <div class="field"><label>Customer / Item မှတ်ချက် (ရွေးချယ်နိုင်သည်)</label><input id="handoffNote" type="text" placeholder="ဥပမာ - Customer name / ရွှေလက်စွပ်"></div>
-  <button type="button" class="secondary-action" id="saveCalculationBtn" style="width:100%;margin-bottom:9px">ဤတွက်ချက်မှုကို History ထဲသိမ်းရန်</button>
-  <button type="button" class="primary-action" id="copyMyanSanBtn">MyanSan POS အတွက် အချက်အလက် ကူးယူရန်</button>
-  <div id="handoffStatus" class="muted" style="margin-top:10px">တွက်ချက်မှုများကို ဤစက်တွင် အလိုအလျောက်သိမ်းဆည်းထားမည်။</div>
-  
+<h2>MyanSan POS သို့ အရောင်းအချက်အလက် ကူးယူရန်</h2>
+<div class="field"><label>Customer / Item မှတ်ချက် (ရွေးချယ်နိုင်သည်)</label><input id="handoffNote" placeholder="ဥပမာ - Customer name / ရွှေလက်စွပ်" type="text"/></div>
+<button class="secondary-action" id="saveCalculationBtn" style="width:100%;margin-bottom:9px" type="button">ဤတွက်ချက်မှုကို History ထဲသိမ်းရန်</button>
+<button class="primary-action" id="copyMyanSanBtn" type="button">MyanSan POS အတွက် အချက်အလက် ကူးယူရန်</button>
+<div class="muted" id="handoffStatus" style="margin-top:10px">တွက်ချက်မှုများကို ဤစက်တွင် အလိုအလျောက်သိမ်းဆည်းထားမည်။</div>
+</div>
+
+<div class="card step-navigation"><button class="primary-action" id="continueToDepositBtn" type="button">ဆက်ရန် →</button></div>
+</div>
+<div id="depositStep" class="hidden">
+  <div class="step-heading"><div class="muted">အဆင့် ၂ / ၂</div><h2>စရန်ငွေ</h2></div>
+<div class="card" id="customerDeposits">
+<h2>Customer Deposit — စရန်ငွေ</h2>
+<div class="field"><label>Customer အမည် (Deposit History အတွက်)</label><input id="depositCustomerName" placeholder="Customer အမည်ထည့်ပါ" type="text"/></div>
+<div class="field"><label>Receipt / Item name (History & MyanSan)</label><input id="depositReceiptName" placeholder="Receipt / item name" type="text"/></div><div id="depositList"></div>
+<button class="secondary-action" id="addDepositBtn" type="button">＋ စရန်ငွေ ထပ်ထည့်ရန်</button> <button class="secondary-action" id="saveCustomerDepositsBtn" type="button">Customer Deposit History သိမ်းရန်</button>
+<div class="note hidden" id="stoneWeightWarningStep2" role="alert" style="color:#98291d;border-color:#c96b59;background:#fff0ec;font-weight:bold">ကျောက်အလေးချိန်က ရွှေထည်အလေးချိန်ထက် များနေပါသည်။ နောက်သို့ပြန်ပြီး ပြင်ဆင်ပါ။</div>
+<div class="result" style="margin-top:14px">
+<div class="muted" style="color:#706a60">စုစုပေါင်း စရန်ငွေ၏ ရွှေအလေးချိန် (ပေးသွင်းသည့်နေ့စျေးနှုန်းအလိုက်)</div>
+<div class="big" id="depositGoldTotal">—</div>
+<div class="metrics">
+<div class="metric"><small>စုစုပေါင်း စရန်ငွေ</small><b id="depositAmountTotal">ကျပ် 0</b></div>
+<div class="metric"><small>စုစုပေါင်း ဂရမ်</small><b id="depositGramTotal">0 g</b></div><div class="metric"><small>စရန်ငွေမနှုတ်မီ ရွှေအလေးချိန်</small><b id="step2OriginalWeight">—</b></div><div class="metric"><small>စရန်ငွေနှုတ်ပြီး ကျန်ရွှေအလေးချိန်</small><b id="step2RemainingWeight">—</b></div>
+</div>
+</div>
+
+</div>
+  <div class="card"><div aria-live="polite" class="muted" id="depositStepStatus"></div></div><div class="card step-navigation"><button class="secondary-action" id="backToCalculationBtn" type="button">← နောက်သို့</button><button class="primary-action" id="finishDepositStepBtn" type="button">ပြီးပါပြီ</button></div>
 </div>
 </section>
-<section id="convert" class="tabpane">
-<div class="card"><h2>ဂရမ်မှ မြန်မာ့အလေးချိန်သို့</h2><div class="field"><label>ဂရမ်</label><input id="fromGram" type="number" min="0" step="any" placeholder="Enter grams"></div><div class="four"><div><label>ကျပ်</label><b id="cKyat">—</b></div><div><label>ပဲ</label><b id="cPel">—</b></div><div><label>ရွေး</label><b id="cYway">—</b></div><div><label>ပွိုင့်</label><b id="cPoint">—</b></div></div></div>
-<div class="card"><h2>မြန်မာ့အလေးချိန်မှ ဂရမ်သို့</h2><div class="four"><div class="field"><label>ကျပ်</label><input id="uk" type="number" min="0" value=""></div><div class="field"><label>ပဲ</label><input id="up" type="number" min="0" value=""></div><div class="field"><label>ရွေး</label><input id="uy" type="number" min="0" value=""></div><div class="field"><label>ပွိုင့်</label><input id="upt" type="number" min="0" value=""></div></div><div class="big" id="toGram">0 g</div></div>
-<div class="card"><h2>ကာရက်ပြောင်းလဲခြင်း</h2><div class="grid"><div class="field"><label>ကာရက်</label><input id="caratConv" type="number" min="0" step="any"></div><div class="field"><label>Gram</label><input id="gramConv" type="number" min="0" step="any"></div></div></div>
+<section class="tabpane" id="convert">
+<div class="card"><h2>ဂရမ်မှ မြန်မာ့အလေးချိန်သို့</h2><div class="field"><label>ဂရမ်</label><input id="fromGram" min="0" placeholder="Enter grams" step="any" type="number"/></div><div class="four"><div><label>ကျပ်</label><b id="cKyat">—</b></div><div><label>ပဲ</label><b id="cPel">—</b></div><div><label>ရွေး</label><b id="cYway">—</b></div><div><label>ပွိုင့်</label><b id="cPoint">—</b></div></div></div>
+<div class="card"><h2>မြန်မာ့အလေးချိန်မှ ဂရမ်သို့</h2><div class="four"><div class="field"><label>ကျပ်</label><input id="uk" min="0" type="number" value=""/></div><div class="field"><label>ပဲ</label><input id="up" min="0" type="number" value=""/></div><div class="field"><label>ရွေး</label><input id="uy" min="0" type="number" value=""/></div><div class="field"><label>ပွိုင့်</label><input id="upt" min="0" type="number" value=""/></div></div><div class="big" id="toGram">0 g</div></div>
+<div class="card"><h2>ကာရက်ပြောင်းလဲခြင်း</h2><div class="grid"><div class="field"><label>ကာရက်</label><input id="caratConv" min="0" step="any" type="number"/></div><div class="field"><label>Gram</label><input id="gramConv" min="0" step="any" type="number"/></div></div><div class="stone-total"><strong>မြန်မာ့အလေးချိန်: </strong><b id="caratMyanmarOut">—</b></div><div class="muted" style="margin-top:8px">လုပ်ငန်းသုံး သတ်မှတ်ချက်: ၁ ကာရက် = ၁ ရွေး ၅ ပွိုင့်</div></div>
 </section>
-<section id="reverse" class="tabpane"><div class="card"><h2>စျေးနှုန်းမှ အလေးချိန်တွက်ရန်</h2><div class="field"><label>တွက်လိုသော စျေးနှုန်း (ကျပ်)</label><input id="target" type="number" value="" min="0"></div><div class="field"><label>Gold ပဲရည်</label><select id="reverseLevel"></select></div><div class="field"><label>စျေးတွက်နည်း</label><div class="method"><button type="button" class="active" id="rOutside">အပြင်စပ်</button><button type="button" id="rInside">အတွင်းစပ်</button></div></div><div class="result"><div class="muted" style="color:#706a60">ညီမျှသော အလေးချိန်</div><div class="big" id="reverseG">—</div><div id="reverseMyanmar" class="muted" style="color:#706a60"></div></div></div></section>
-
-<section id="diamond" class="tabpane">
+<section class="tabpane" id="mixing">
   <div class="card">
-    <h2>စိန်လုံးစီးတွက်စက် calculator</h2>
-    
-    <div class="grid">
-      <div class="field"><label>စိန်အလုံးရေ (လုံး)</label><input id="diamondPieces" type="number" min="0" step="1" value=""></div>
-      <div class="field"><label>စိန်စုစုပေါင်းအလေးချိန် (ကာရက်)</label><input id="diamondCarats" type="number" min="0" step="any" value=""></div>
+    <h2>ရွှေပဲရည်စပ်တွက်စက်</h2>
+    <div class="method" aria-label="Gold mixing calculation mode" role="group">
+      <button id="mixFromPureBtn" class="active" type="button" aria-pressed="true">ရွှေစစ် + ဘော် စပ်ရန်</button>
+      <button id="mixUpgradeBtn" type="button" aria-pressed="false">ရှိပြီးသားရွှေကို ပဲရည်မြှင့်ရန်</button>
     </div>
-    <div class="result">
-      <div class="muted" style="color:#706a60">စိန်လုံးစီး</div>
-      <div class="big" id="diamondSize">—</div>
-      <div class="muted" id="diamondExplanation" style="color:#706a60"></div>
-      <div class="metrics">
-        <div class="metric"><small>စုစုပေါင်းအလေးချိန် in ရတီ</small><b id="diamondYati">—</b></div>
-        <div class="metric"><small>တစ်လုံးပျမ်းမျှအလေးချိန်</small><b id="diamondPerPiece">—</b></div>
+  </div>
+  <div id="mixFromPurePanel">
+  <div class="card">
+    <h2>ရွှေပဲရည်စပ်တွက်စက်</h2>
+    <div class="field"><label for="mixLevel">စပ်လိုသော ပဲရည် (Target purity)</label><select id="mixLevel"></select></div>
+    <h3>စပ်ပြီး ရရှိလိုသော စုစုပေါင်းအလေးချိန်</h3>
+    <div class="method"><button type="button" id="mixMMBtn" class="active">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button type="button" id="mixGramBtn">Gram</button></div>
+    <div class="four" id="mixMMFields">
+      <div class="field"><label for="mixKyat">ကျပ်</label><input id="mixKyat" type="number" min="0" step="any" placeholder="" /></div>
+      <div class="field"><label for="mixPel">ပဲ</label><input id="mixPel" type="number" min="0" step="any" placeholder="" /></div>
+      <div class="field"><label for="mixYway">ရွေး</label><input id="mixYway" type="number" min="0" step="any" placeholder="" /></div>
+      <div class="field"><label for="mixPoint">ပွိုင့်</label><input id="mixPoint" type="number" min="0" step="any" placeholder="" /></div>
+    </div>
+    <div class="field hidden" id="mixGramFields"><label for="mixWeightGram">စုစုပေါင်းအလေးချိန် (Gram)</label><input id="mixWeightGram" type="number" min="0" step="any" /></div>
+    <div class="muted" style="margin-top:8px">ဥပမာ — ၁၂ ပဲရည် ၅ ပဲ စပ်ရန်: ၁၆ ပဲရည်ရွှေ ၃ ပဲ ၆ ရွေး + ဘော် ၁ ပဲ ၂ ရွေး။</div>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="muted">ထည့်စပ်ရမည့် ဘော်အလေးချိန် (Mixer)</div>
+    <div class="big" id="mixAlloyMM">—</div>
+    <div class="muted" id="mixAlloyGram">—</div>
+    <div class="metrics">
+      <div class="metric"><small>၁၆ ပဲရည် ရွှေစစ် (24K Gold)</small><b id="mixPureMM">—</b><small id="mixPureGram">—</small></div>
+      <div class="metric"><small>စပ်ပြီး ရရှိမည့် စုစုပေါင်းအလေးချိန်</small><b id="mixTotalMM">—</b><small id="mixTotalGram">—</small></div>
+    </div>
+    <div class="muted" id="mixPercent" style="margin-top:10px">—</div>
+  </div>
+  <div class="note">တွက်ချက်မှုမှာ ၁၆ ပဲရည်ရွှေစစ်နှင့် ရွှေမပါသော ဘော်ကို စပ်ခြင်းအတွက်ဖြစ်ပြီး အရည်ပျော်ချိန် အလေးချိန်ဆုံးရှုံးမှုကို မပါဝင်ပါ။ မြန်မာ့အလေးချိန်ရလဒ်များကို အနီးဆုံး ပွိုင့်အပြည့်သို့ ပြထားသည်။ ဂရမ်တန်ဖိုးကို တိကျစွာပြထားသည်။</div>
+  </div>
+  <div id="mixUpgradePanel" class="hidden">
+    <div class="card">
+      <h2>ရှိပြီးသား ရွှေကို 24K ထည့်၍ ပဲရည်မြှင့်ရန်</h2>
+      <div class="grid">
+        <div class="field"><label for="upgradeCurrentLevel">လက်ရှိရွှေ ပဲရည်</label><select id="upgradeCurrentLevel"></select></div>
+        <div class="field"><label for="upgradeTargetLevel">မြှင့်လိုသော ပဲရည်</label><select id="upgradeTargetLevel"></select></div>
       </div>
+      <h3>ရှိပြီးသားရွှေအလေးချိန်</h3>
+      <div class="method"><button id="upgradeMMBtn" class="active" type="button">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button id="upgradeGramBtn" type="button">Gram</button></div>
+      <div class="four" id="upgradeMMFields">
+        <div class="field"><label for="upgradeKyat">ကျပ်</label><input id="upgradeKyat" type="number" min="0" step="any" /></div>
+        <div class="field"><label for="upgradePel">ပဲ</label><input id="upgradePel" type="number" min="0" step="any" /></div>
+        <div class="field"><label for="upgradeYway">ရွေး</label><input id="upgradeYway" type="number" min="0" step="any" /></div>
+        <div class="field"><label for="upgradePoint">ပွိုင့်</label><input id="upgradePoint" type="number" min="0" step="any" /></div>
+      </div>
+      <div class="field hidden" id="upgradeGramFields"><label for="upgradeWeightGram">ရှိပြီးသားရွှေအလေးချိန် (Gram)</label><input id="upgradeWeightGram" type="number" min="0" step="any" /></div>
+      <div class="muted" style="margin-top:8px">ဥပမာ — ၁၀ ပဲရည် ရွှေ ၆ ပဲကို ၁၂ ပဲရည်ဖြစ်စေရန် ၁၆ ပဲရည်ရွှေ ၃ ပဲ ထည့်ပါ။</div>
     </div>
-    
-  </div>
-  <div class="card">
-    <h2>ပြောင်းပြန်တွက်ရန် - လိုအပ်သော စုစုပေါင်းကာရက်</h2>
-    
-    <div class="grid">
-      <div class="field"><label>စိန်အလုံးရေ (လုံး)</label><input id="reverseDiamondPieces" type="number" min="0" step="1" value=""></div>
-      <div class="field"><label>လိုချင်သော လုံးစီး</label><input id="targetDiamondSize" type="number" min="0" step="any" value=""></div>
+    <div class="result" aria-live="polite">
+      <div class="muted">ထည့်ရမည့် ၁၆ ပဲရည် ရွှေစစ် (24K Gold)</div>
+      <div class="big" id="upgradeAddMM">—</div>
+      <div class="muted" id="upgradeAddGram">—</div>
+      <div class="metrics">
+        <div class="metric"><small>ရှိပြီးသားရွှေ</small><b id="upgradeExistingMM">—</b><small id="upgradeExistingGram">—</small></div>
+        <div class="metric"><small>စပ်ပြီး နောက်ဆုံးအလေးချိန်</small><b id="upgradeFinalMM">—</b><small id="upgradeFinalGram">—</small></div>
+      </div>
+      <div id="upgradeStatus" class="muted" role="status" style="margin-top:12px"></div>
     </div>
-    <div class="result">
-      <div class="muted" style="color:#706a60">လိုအပ်သော စုစုပေါင်းအလေးချိန်</div>
-      <div class="big" id="reverseDiamondCarats">0.546 ct</div>
-      <div class="muted" id="reverseDiamondExplanation" style="color:#706a60">6 × 0.91 ÷ 10 = 0.546 ct</div>
-    </div>
-    
+    <div class="note">တွက်ချက်မှုမှာ ရွှေစစ် ၁၆ ပဲရည် (24K) ကိုသာ ထည့်စပ်ခြင်း၊ အရည်ပျော်ချိန် အလေးချိန်ဆုံးရှုံးမှုမရှိခြင်းနှင့် ရွှေ၏ ပဲရည်မှန်ကန်ခြင်းတို့ကို ယူဆထားသည်။ မြန်မာ့အလေးချိန်ရလဒ်များကို ပွိုင့်အပြည့်သို့ ပြထားသည်။ ဂရမ်တန်ဖိုးကို တိကျစွာပြထားသည်။</div>
   </div>
 </section>
-<section id="records" class="tabpane">
- <div class="card"><h2>Calculation History — ယခင်တွက်ချက်မှုများ</h2><div id="calculationHistoryList"></div></div>
- <div class="card"><h2>Customer Deposit History — Customer စရန်ငွေမှတ်တမ်း</h2><div class="field"><label>Customer အမည်ဖြင့် ရှာရန်</label><input id="depositHistorySearch" type="text" placeholder="Customer အမည်"></div><div id="customerDepositHistoryList"></div></div>
- <div class="card"><h2>Daily Gold Price History — နေ့စဉ် ၁၆ ပဲရည်စျေး</h2><div id="dailyPriceHistoryList"></div></div>
- <div class="card"><button type="button" class="secondary-action" id="exportRecordsBtn">မှတ်တမ်းအားလုံး Backup (JSON) ထုတ်ရန်</button><div id="recordsStatus" class="muted" role="status" aria-live="polite" style="margin-top:10px"></div></div>
+<section class="tabpane" id="reverse"><div class="card"><h2>စျေးနှုန်းမှ အလေးချိန်တွက်ရန်</h2><div class="field"><label>တွက်လိုသော စျေးနှုန်း (ကျပ်)</label><input id="target" min="0" type="number" value=""/></div><div class="field"><label>Gold ပဲရည်</label><select id="reverseLevel"></select></div><div class="field"><label>စျေးတွက်နည်း</label><div class="method"><button class="active" id="rOutside" type="button">အပြင်စပ်</button><button id="rInside" type="button">အတွင်းစပ်</button></div></div><div class="result"><div class="muted" style="color:#706a60">ညီမျှသော အလေးချိန်</div><div class="big" id="reverseG">—</div><div class="muted" id="reverseMyanmar" style="color:#706a60"></div></div></div></section>
+<section class="tabpane" id="diamond">
+<div class="card">
+<h2>စိန်လုံးစီးတွက်စက် calculator</h2>
+<div class="grid">
+<div class="field"><label>စိန်အလုံးရေ (လုံး)</label><input id="diamondPieces" min="0" step="1" type="number" value=""/></div>
+<div class="field"><label>စိန်စုစုပေါင်းအလေးချိန် (ကာရက်)</label><input id="diamondCarats" min="0" step="any" type="number" value=""/></div>
+</div>
+<div class="result">
+<div class="muted" style="color:#706a60">စိန်လုံးစီး</div>
+<div class="big" id="diamondSize">—</div>
+<div class="muted" id="diamondExplanation" style="color:#706a60"></div>
+<div class="metrics">
+<div class="metric"><small>စုစုပေါင်းအလေးချိန် in ရတီ</small><b id="diamondYati">—</b></div>
+<div class="metric"><small>တစ်လုံးပျမ်းမျှအလေးချိန်</small><b id="diamondPerPiece">—</b></div>
+</div>
+</div>
+</div>
+<div class="card">
+<h2>ပြောင်းပြန်တွက်ရန် - လိုအပ်သော စုစုပေါင်းကာရက်</h2>
+<div class="grid">
+<div class="field"><label>စိန်အလုံးရေ (လုံး)</label><input id="reverseDiamondPieces" min="0" step="1" type="number" value=""/></div>
+<div class="field"><label>လိုချင်သော လုံးစီး</label><input id="targetDiamondSize" min="0" step="any" type="number" value=""/></div>
+</div>
+<div class="result">
+<div class="muted" style="color:#706a60">လိုအပ်သော စုစုပေါင်းအလေးချိန်</div>
+<div class="big" id="reverseDiamondCarats">0.546 ct</div>
+<div class="muted" id="reverseDiamondExplanation" style="color:#706a60">6 × 0.91 ÷ 10 = 0.546 ct</div>
+</div>
+</div>
 </section>
-
-
+<section class="tabpane" id="records">
+<div class="card"><h2>Calculation History — ယခင်တွက်ချက်မှုများ</h2><div id="calculationHistoryList"></div></div>
+<div class="card"><h2>Customer Deposit History — Customer စရန်ငွေမှတ်တမ်း</h2><div class="field"><label>Customer အမည်ဖြင့် ရှာရန်</label><input id="depositHistorySearch" placeholder="Customer အမည်" type="text"/></div><div id="customerDepositHistoryList"></div></div>
+<div class="card"><h2>Daily Gold Price History — နေ့စဉ် ၁၆ ပဲရည်စျေး</h2><div class="grid"><div class="field"><label>ရက်စွဲ</label><input id="manualPriceDate" type="date"/></div><div class="field"><label>၁၆ ပဲရည်စျေး (ကျပ်)</label><input id="manualPriceValue" type="number" min="0" step="any"/></div></div><button type="button" id="saveManualPriceBtn" class="secondary-action">သမိုင်းဝင်စျေး သိမ်းရန်</button><div id="dailyPriceHistoryList"></div></div>
+<div class="card"><button class="secondary-action" id="exportRecordsBtn" type="button">မှတ်တမ်းအားလုံး Backup (JSON) ထုတ်ရန်</button> <label for="importRecordsFile" style="margin-top:12px">Backup (JSON) ပြန်သွင်းရန်</label><input id="importRecordsFile" type="file" accept=".json,application/json"/><button class="secondary-action" id="importRecordsBtn" type="button">Backup Restore</button><div aria-live="polite" class="muted" id="recordsStatus" role="status" style="margin-top:10px"></div></div>
+</section>
 </main>
 <script>
-const KG=16.329325,$=id=>document.getElementById(id),num=id=>Math.max(0,Number($(id).value)||0),fmt=(x,n=5)=>Number(x).toLocaleString('en-US',{maximumFractionDigits:n}),money=x=>'ကျပ် '+Math.round(x).toLocaleString('en-US');
+const KG=16.329325,POINTS_PER_CARAT=15,GRAMS_PER_CARAT=KG*POINTS_PER_CARAT/1280;
+// Workshop rule: 1 ct = 1 ရွေး 5 ပွိုင့် = exactly 15 Myanmar points.
+// Keep all conversion math at full precision; round only whole-point/kyat display results.
+const $=id=>document.getElementById(id),num=id=>Math.max(0,Number($(id).value)||0),fmt=(x,n=5)=>Number(x).toLocaleString('en-US',{maximumFractionDigits:n}),money=x=>'ကျပ် '+Math.round(x).toLocaleString('en-US');
 
 // Remember the user's text-size choice on this device/browser.
 const TEXT_SIZE_KEY='shp_calculator_text_size_v1';
@@ -242,7 +316,7 @@ function pointsToParts(total){
   return `${k} ကျပ် ${p} ပဲ ${y} ရွေး ${pts} ပွိုင့်`;
 }
 function weightParts(grams){return pointsToParts(grams/KG*1280)}
-function caratToMyanmarParts(ct){return pointsToParts(ct*15)}
+function caratToMyanmarParts(ct){return pointsToParts(ct*POINTS_PER_CARAT)}
 
 let stoneCounter=0;
 function stoneRows(){return [...document.querySelectorAll('.stone-row')];}
@@ -250,7 +324,7 @@ function rowNumber(row){return row.dataset.id;}
 function rowVal(row,field){const el=row.querySelector(`[data-field="${field}"]`);return Math.max(0,Number(el?.value)||0);}
 function stoneRowPoints(row){
   const mode=row.dataset.mode||'ct';
-  if(mode==='ct') return rowVal(row,'ct')*15;
+  if(mode==='ct') return rowVal(row,'ct')*POINTS_PER_CARAT;
   if(mode==='mm') return rowVal(row,'sk')*1280+rowVal(row,'sp')*80+rowVal(row,'sy')*10+rowVal(row,'spt');
   return rowVal(row,'gram')/KG*1280;
 }
@@ -266,18 +340,27 @@ function setStoneRowMode(row,next){
   row.querySelector('[data-panel="ct"]').classList.toggle('hidden',next!=='ct');
   row.querySelector('[data-panel="gram"]').classList.toggle('hidden',next!=='gram');
   row.querySelector('[data-panel="mm"]').classList.toggle('hidden',next!=='mm');
-  if(next==='ct') row.querySelector('[data-field="ct"]').value=fmt(points/15,6);
-  if(next==='gram') row.querySelector('[data-field="gram"]').value=fmt(points/1280*KG,6);
+  if(next==='ct') row.querySelector('[data-field="ct"]').value=points===0?'':String(Number((points/POINTS_PER_CARAT).toPrecision(12)));
+  if(next==='gram') row.querySelector('[data-field="gram"]').value=points===0?'':String(Number((points/1280*KG).toPrecision(12)));
   if(next==='mm'){
-    const whole=Math.round(points), k=Math.floor(whole/1280), r1=whole-k*1280, p=Math.floor(r1/80), r2=r1-p*80, y=Math.floor(r2/10), pt=r2-y*10;
+    const whole=points, k=Math.floor(whole/1280), r1=whole-k*1280, p=Math.floor(r1/80), r2=r1-p*80, y=Math.floor(r2/10), pt=r2-y*10;
     // Keep zero-value stone weight boxes visually empty; blank inputs are treated as zero in calculations.
     row.querySelector('[data-field="sk"]').value=k||'';
     row.querySelector('[data-field="sp"]').value=p||'';
     row.querySelector('[data-field="sy"]').value=y||'';
-    row.querySelector('[data-field="spt"]').value=pt||'';
+    row.querySelector('[data-field="spt"]').value=pt?String(Number(pt.toFixed(8))):'';
   }
   calc();
 }
+
+// Restore a weight mode without recomputing/rounding its stored input values.
+function restoreStoneRowMode(row,next){
+  row.dataset.mode=next;
+  row.querySelectorAll('[data-mode-btn]').forEach(btn=>btn.classList.toggle('active',btn.dataset.modeBtn===next));
+  ['ct','gram','mm'].forEach(mode=>row.querySelector(`[data-panel="${mode}"]`).classList.toggle('hidden',mode!==next));
+  calc();
+}
+
 function addStoneRow(){
   const id=++stoneCounter, row=document.createElement('div');
   row.className='stone-row';row.dataset.id=id;row.dataset.mode='ct';
@@ -287,7 +370,7 @@ function addStoneRow(){
     <div class="method"><button type="button" class="active" data-mode-btn="ct">ကာရက်</button><button type="button" data-mode-btn="gram">Gram</button><button type="button" data-mode-btn="mm">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button></div>
     <div class="field" data-panel="ct"><label>ကာရက် (ct)</label><input type="number" min="0" step="any" data-field="ct"></div>
     <div class="field hidden" data-panel="gram"><label>Gram</label><input type="number" min="0" step="any" data-field="gram"></div>
-    <div class="four hidden" data-panel="mm"><div class="field"><label>ကျပ်</label><input type="number" min="0" data-field="sk"></div><div class="field"><label>ပဲ</label><input type="number" min="0" data-field="sp"></div><div class="field"><label>ရွေး</label><input type="number" min="0" data-field="sy"></div><div class="field"><label>ပွိုင့်</label><input type="number" min="0" data-field="spt"></div></div>
+    <div class="four hidden" data-panel="mm"><div class="field"><label>ကျပ်</label><input type="number" min="0" step="any" data-field="sk"></div><div class="field"><label>ပဲ</label><input type="number" min="0" step="any" data-field="sp"></div><div class="field"><label>ရွေး</label><input type="number" min="0" step="any" data-field="sy"></div><div class="field"><label>ပွိုင့်</label><input type="number" min="0" step="any" data-field="spt"></div></div>
     <div class="field"><label>ဤကျောက်၏ဖိုး (ကျပ်)</label><input type="number" min="0" step="any" data-field="price" placeholder="ကျောက်ဖိုး"></div>`;
   $('stoneList').appendChild(row);
   row.querySelectorAll('[data-mode-btn]').forEach(btn=>btn.addEventListener('click',()=>setStoneRowMode(row,btn.dataset.modeBtn)));
@@ -309,15 +392,161 @@ function levelList(id){
     $(id).append(o);
   }
 }
-levelList('level');levelList('reverseLevel');
+levelList('level');levelList('reverseLevel');levelList('mixLevel');levelList('upgradeCurrentLevel');levelList('upgradeTargetLevel');$('upgradeCurrentLevel').value='10';
 function setMode(buttons,active){buttons.forEach(id=>$(id).classList.toggle('active',id===active))}
+// Gold mixing uses physical purity fractions, not the pricing method ratios.
+// Target total = 16P pure gold + non-gold mixer, so gold = total * targetP / 16.
+let mixWeightMode='mm';
+function mixingHasWeight(){
+  if(mixWeightMode==='gram')return $('mixWeightGram').value.trim()!=='';
+  return ['mixKyat','mixPel','mixYway','mixPoint'].some(id=>$(id).value.trim()!=='');
+}
+function mixingTotalGrams(){
+  return mixWeightMode==='gram'?num('mixWeightGram'):
+    mmToG(num('mixKyat'),num('mixPel'),num('mixYway'),num('mixPoint'));
+}
+// Whole-point display only. Never round a weight before computing the result.
+function mixingWeightParts(grams){return pointsToParts(grams/KG*1280);}
+function displayWholePoints(points){return pointsToParts(points);}
+function wholePointDisplayNote(rawPoints){return Math.abs(rawPoints-Math.round(rawPoints))>1e-7; }
+function mixingCalculate(){
+  const has=mixingHasWeight(), total=has?mixingTotalGrams():0;
+  const level=Number($('mixLevel').value)||12;
+  const pure=total*level/16, alloy=total-pure;
+  const render=(partsId,gramId,weight)=>{
+    $(partsId).textContent=has?mixingWeightParts(weight):'—';
+    $(gramId).textContent=has?fmt(weight,6)+' g':'—';
+  };
+  render('mixPureMM','mixPureGram',pure);
+  render('mixAlloyMM','mixAlloyGram',alloy);
+  render('mixTotalMM','mixTotalGram',total);
+  // Make the displayed whole-point components sum to the displayed whole-point total.
+  if(has){
+    const totalDisplayPts=Math.round(total/KG*1280);
+    const pureDisplayPts=Math.round(pure/KG*1280);
+    $('mixPureMM').textContent=displayWholePoints(pureDisplayPts);
+    $('mixAlloyMM').textContent=displayWholePoints(Math.max(0,totalDisplayPts-pureDisplayPts));
+    $('mixTotalMM').textContent=displayWholePoints(totalDisplayPts);
+  }
+  const purePercent=Math.round(level/16*100);
+  $('mixPercent').textContent=has?`၁၆ ပဲရည်ရွှေ ≈ ${purePercent}% + ဘော် ≈ ${100-purePercent}%`:'—';
+}
+function setMixWeightMode(next){
+  if(next===mixWeightMode)return;
+  const had=mixingHasWeight(),grams=mixingTotalGrams();
+  mixWeightMode=next;
+  setMode(['mixMMBtn','mixGramBtn'],next==='gram'?'mixGramBtn':'mixMMBtn');
+  $('mixMMFields').classList.toggle('hidden',next==='gram');
+  $('mixGramFields').classList.toggle('hidden',next!=='gram');
+  if(had){
+    if(next==='gram')$('mixWeightGram').value=String(Number(grams.toFixed(9)));
+    else{
+      let pts=Math.round(grams/KG*1280*1000000)/1000000;
+      const k=Math.floor(pts/1280);pts-=k*1280;
+      const p=Math.floor((pts+1e-9)/80);pts-=p*80;
+      const y=Math.floor((pts+1e-9)/10);pts-=y*10;
+      const vals=[k,p,y,Number(pts.toFixed(6))];
+      ['mixKyat','mixPel','mixYway','mixPoint'].forEach((id,i)=>$(id).value=vals[i]||'');
+    }
+  }
+  mixingCalculate();
+  saveCurrentDraft();
+}
+$('mixMMBtn').addEventListener('click',()=>setMixWeightMode('mm'));
+$('mixGramBtn').addEventListener('click',()=>setMixWeightMode('gram'));
+['mixKyat','mixPel','mixYway','mixPoint','mixWeightGram'].forEach(id=>$(id).addEventListener('input',mixingCalculate));
+$('mixLevel').addEventListener('change',mixingCalculate);
+// Mode 2: upgrade gold already owned to a higher purity by adding 16P gold.
+// (currentP*existing + 16*added)/(existing + added) = targetP
+// added = existing*(targetP-currentP)/(16-targetP)
+let mixingToolMode='fromPure', upgradeWeightMode='mm';
+function setMixingToolMode(next){
+  if(next===mixingToolMode)return;
+  mixingToolMode=next;
+  $('mixFromPurePanel').classList.toggle('hidden',next!=='fromPure');
+  $('mixUpgradePanel').classList.toggle('hidden',next!=='upgrade');
+  setMode(['mixFromPureBtn','mixUpgradeBtn'],next==='upgrade'?'mixUpgradeBtn':'mixFromPureBtn');
+  $('mixFromPureBtn').setAttribute('aria-pressed',String(next==='fromPure'));
+  $('mixUpgradeBtn').setAttribute('aria-pressed',String(next==='upgrade'));
+  saveCurrentDraft();
+}
+$('mixFromPureBtn').addEventListener('click',()=>setMixingToolMode('fromPure'));
+$('mixUpgradeBtn').addEventListener('click',()=>setMixingToolMode('upgrade'));
+function upgradeHasWeight(){
+  if(upgradeWeightMode==='gram')return $('upgradeWeightGram').value.trim()!=='';
+  return ['upgradeKyat','upgradePel','upgradeYway','upgradePoint'].some(id=>$(id).value.trim()!=='');
+}
+function upgradeExistingGrams(){
+  return upgradeWeightMode==='gram'?num('upgradeWeightGram'):
+    mmToG(num('upgradeKyat'),num('upgradePel'),num('upgradeYway'),num('upgradePoint'));
+}
+function upgradeCalc(){
+  const has=upgradeHasWeight(), existing=upgradeExistingGrams();
+  const source=Number($('upgradeCurrentLevel').value),desired=Number($('upgradeTargetLevel').value);
+  let added=0, final=0, message='', valid=false;
+  if(has){
+    if(desired<source){
+      message='24K ရွှေထည့်၍ ပဲရည်ကို လျှော့ချမရပါ။ ပိုမြင့်သော ပဲရည်ကို ရွေးပါ။';
+    }else if(desired===16 && source<16){
+      message='16 ပဲရည်အတိအကျ ရရန် ရွှေစစ် 24K ကို အကန့်အသတ်မရှိ ထည့်ရမည်။ လက်ရှိရွှေကို 24K ထည့်ရုံဖြင့် 16 ပဲရည်အတိအကျ မဖြစ်နိုင်ပါ။';
+    }else{
+      valid=true;
+      added=desired===source?0:existing*(desired-source)/(16-desired);
+      final=existing+added;
+      message=desired===source?'ပဲရည်တူသောကြောင့် 24K ရွှေ ထပ်ထည့်ရန် မလိုပါ။':`${fmt(source,2)} ပဲရည် ရွှေ + 16 ပဲရည်ရွှေ = ${fmt(desired,2)} ပဲရည်`;
+    }
+  }
+  const show=(partsId,gramId,weight,enabled)=>{
+    $(partsId).textContent=enabled?mixingWeightParts(weight):'—';
+    $(gramId).textContent=enabled?fmt(weight,6)+' g':'—';
+  };
+  show('upgradeExistingMM','upgradeExistingGram',existing,has);
+  show('upgradeAddMM','upgradeAddGram',added,has&&valid);
+  show('upgradeFinalMM','upgradeFinalGram',final,has&&valid);
+  if(has&&valid){
+    const existingDisplayPts=Math.round(existing/KG*1280);
+    const addDisplayPts=Math.round(added/KG*1280);
+    $('upgradeExistingMM').textContent=displayWholePoints(existingDisplayPts);
+    $('upgradeAddMM').textContent=displayWholePoints(addDisplayPts);
+    $('upgradeFinalMM').textContent=displayWholePoints(existingDisplayPts+addDisplayPts);
+  }
+  $('upgradeStatus').textContent=message;
+}
+function setUpgradeWeightMode(next){
+  if(next===upgradeWeightMode)return;
+  const had=upgradeHasWeight(),grams=upgradeExistingGrams();
+  upgradeWeightMode=next;
+  setMode(['upgradeMMBtn','upgradeGramBtn'],next==='gram'?'upgradeGramBtn':'upgradeMMBtn');
+  $('upgradeMMFields').classList.toggle('hidden',next==='gram');
+  $('upgradeGramFields').classList.toggle('hidden',next!=='gram');
+  if(had){
+    if(next==='gram')$('upgradeWeightGram').value=String(Number(grams.toFixed(6)));
+    else{
+      let pts=Math.round(grams/KG*1280*1000000)/1000000;
+      const k=Math.floor(pts/1280);pts-=k*1280;
+      const p=Math.floor((pts+1e-9)/80);pts-=p*80;
+      const y=Math.floor((pts+1e-9)/10);pts-=y*10;
+      const vals=[k,p,y,Number(pts.toFixed(6))];
+      ['upgradeKyat','upgradePel','upgradeYway','upgradePoint'].forEach((id,i)=>$(id).value=vals[i]||'');
+    }
+  }
+  upgradeCalc();
+  saveCurrentDraft();
+}
+$('upgradeMMBtn').addEventListener('click',()=>setUpgradeWeightMode('mm'));
+$('upgradeGramBtn').addEventListener('click',()=>setUpgradeWeightMode('gram'));
+['upgradeKyat','upgradePel','upgradeYway','upgradePoint','upgradeWeightGram'].forEach(id=>$(id).addEventListener('input',upgradeCalc));
+['upgradeCurrentLevel','upgradeTargetLevel'].forEach(id=>$(id).addEventListener('change',upgradeCalc));
 function grossG(){return grossMode==='gram'?num('gg'):mmToG(num('gk'),num('gp'),num('gy'),num('gpt'))}
 // Use the shared stone-row conversion above for all gemstone weight calculations.
 function profitG(){return profitMode==='gram'?num('pg'):mmToG(num('pk'),num('pp'),num('py'),num('ppt'))}
+function hasInvalidStoneWeight(){return stoneG()>grossG()+1e-9;}
 function calc(){
+  const invalidWeight=hasInvalidStoneWeight();
+  $('stoneWeightWarning').classList.toggle('hidden',!invalidWeight);
+  $('stoneWeightWarningStep2').classList.toggle('hidden',!invalidWeight);
   let base=num('base'),level=Number($('level').value),r=ratio(level,method),rate=base*r;
-  const depositPriceLabel=$('depositPriceLabel');
-  if(depositPriceLabel) depositPriceLabel.textContent=`စရန်ငွေပေးသည့်နေ့၏ ၁၆ ပဲရည် (24K) တစ်ကျပ်သားစျေး (ကျပ်) — ${level} ပဲရည်သို့ အလိုအလျောက်ပြောင်းတွက်မည်`; 
+  document.querySelectorAll('.deposit-price-label').forEach(label=>{label.textContent=`စရန်ငွေပေးသည့်နေ့၏ ၁၆ ပဲရည် (24K) တစ်ကျပ်သားစျေး (ကျပ်) — ${level} ပဲရည်သို့ အလိုအလျောက်ပြောင်းတွက်မည်`;}); 
   let g=grossG(),stone=stoneG(),profit=profitG(),after=Math.max(0,g-stone),bill=after+profit;
   const dep=depositSummary(),stonePrice=totalStonePrice();
   updateDeposits();
@@ -330,8 +559,8 @@ function calc(){
   const depositGoldCredit=rate*(Math.min(dep.points,billPoints)/1280);
   const goldBalance=rate*(netPoints/1280);
   const val=goldBalance+stonePrice;
-  $('value').textContent=money(val);
-  $('summary').textContent=`Gold before deposit ${money(goldValBefore)} − deposit gold credit ${money(depositGoldCredit)} + gemstone ${money(stonePrice)} = balance ${money(val)}`;
+  $('value').textContent=invalidWeight?'—':money(val);
+  $('summary').textContent=invalidWeight?'INVALID: Gemstone weight is greater than gross jewellery weight.':`Gold before deposit ${money(goldValBefore)} − deposit gold credit ${money(depositGoldCredit)} + gemstone ${money(stonePrice)} = balance ${money(val)}`;
   $('goldValueOut').textContent=money(goldValBefore);$('depositCreditOut').textContent=money(depositGoldCredit);$('goldBalanceOut').textContent=money(goldBalance);$('stonePriceOut').textContent=money(stonePrice);$('stonePriceTotal').textContent=money(stonePrice);
   $('depositGoldTotal').textContent=dep.count?pointsToParts(dep.points):'—';
   $('depositAmountTotal').textContent=money(dep.amount);$('depositGramTotal').textContent=fmt(dep.grams,6)+' g';
@@ -339,6 +568,8 @@ function calc(){
   $('depositDeductMyanmarOut').textContent=dep.count?pointsToParts(dep.points):'0 ကျပ် 0 ပဲ 0 ရွေး 0 ပွိုင့်';
   $('netFinalGramOut').textContent=fmt(netGrams,6)+' g';
   $('netFinalMyanmarOut').textContent=pointsToParts(netPoints);
+  $('step2OriginalWeight').textContent=weightParts(bill)+' · '+fmt(bill,6)+' g';
+  $('step2RemainingWeight').textContent=pointsToParts(netPoints)+' · '+fmt(netGrams,6)+' g';
   const depositNote=$('depositCreditNote');
   if(depositNote) depositNote.textContent=excessDepositPoints>0
     ?`စရန်ငွေမှ ရွှေအလေးချိန်သည် လက်ရှိကျန်ရွှေအလေးချိန်ထက် ${pointsToParts(excessDepositPoints)} ပိုနေသည်။ ကျန်အလေးချိန်ကို သုညအဖြစ်ပြထားသည်။`
@@ -356,23 +587,106 @@ function calc(){
 function reverseCalc(){let base=num('base'),lev=Number($('reverseLevel').value),price=num('target'),rate=base*ratio(lev,reverseMethod),g=rate?price/rate*KG:0;$('reverseG').textContent=fmt(g)+' g';$('reverseMyanmar').textContent=weightParts(g)}
 function modeBtn(id,mode,show){$(id).onclick=()=>{show();setMode(mode.ids,id);mode.set(mode.val);calc()}}
 modeBtn('outside',{ids:['outside','inside'],val:'outside',set:v=>method=v},()=>{method='outside'});modeBtn('inside',{ids:['outside','inside'],val:'inside',set:v=>method=v},()=>{method='inside'});
-modeBtn('grossMM',{ids:['grossMM','grossGramMode'],val:'mm',set:v=>grossMode=v},()=>{$('grossParts').classList.remove('hidden');$('grossGram').classList.add('hidden');grossMode='mm'});
-modeBtn('grossGramMode',{ids:['grossMM','grossGramMode'],val:'gram',set:v=>grossMode=v},()=>{$('grossParts').classList.add('hidden');$('grossGram').classList.remove('hidden');grossMode='gram'});
+function writeMyanmarWeight(prefix,grams){
+  // Keep fractional points instead of silently reducing the measured mass.
+  let pts=Math.round(grams/KG*1280*1e8)/1e8;
+  let k=Math.floor(pts/1280);pts-=k*1280;
+  let p=Math.floor((pts+1e-9)/80);pts-=p*80;
+  let y=Math.floor((pts+1e-9)/10);pts-=y*10;
+  const vals=[k,p,y,Number(pts.toFixed(8))];
+  const ids=prefix==='gross'?['gk','gp','gy','gpt']:['pk','pp','py','ppt'];
+  ids.forEach((id,i)=>$(id).value=vals[i] ? String(vals[i]) : '');
+}
+function switchJewelleryWeightMode(kind,next){
+  const isGross=kind==='gross', current=isGross?grossMode:profitMode;
+  if(current===next)return;
+  const mmIds=isGross?['gk','gp','gy','gpt']:['pk','pp','py','ppt'];
+  const gramId=isGross?'gg':'pg';
+  const has= current==='gram' ? $(gramId).value.trim()!=='' : mmIds.some(id=>$(id).value.trim()!=='');
+  const grams=isGross?grossG():profitG();
+  if(isGross)grossMode=next;else profitMode=next;
+  if(has){
+    if(next==='gram')$(gramId).value=String(Number(grams.toPrecision(13)));
+    else writeMyanmarWeight(kind,grams);
+  } else {
+    if(next==='gram')$(gramId).value='';
+    else mmIds.forEach(id=>$(id).value='');
+  }
+  const mmPanel=isGross?'grossParts':'profitMM', gramPanel=isGross?'grossGram':'profitG';
+  $(mmPanel).classList.toggle('hidden',next==='gram');
+  $(gramPanel).classList.toggle('hidden',next!=='gram');
+  setMode(isGross?['grossMM','grossGramMode']:['profitMMMode','profitGMode'],
+    isGross?(next==='gram'?'grossGramMode':'grossMM'):(next==='gram'?'profitGMode':'profitMMMode'));
+  calc();saveCurrentDraft();
+}
+$('grossMM').addEventListener('click',()=>switchJewelleryWeightMode('gross','mm'));
+$('grossGramMode').addEventListener('click',()=>switchJewelleryWeightMode('gross','gram'));
 $('addStoneBtn').addEventListener('click',addStoneRow);
 addStoneRow();
-modeBtn('profitMMMode',{ids:['profitMMMode','profitGMode'],val:'mm',set:v=>profitMode=v},()=>{profitMode='mm';$('profitMM').classList.remove('hidden');$('profitG').classList.add('hidden')});
-modeBtn('profitGMode',{ids:['profitMMMode','profitGMode'],val:'gram',set:v=>profitMode=v},()=>{profitMode='gram';$('profitMM').classList.add('hidden');$('profitG').classList.remove('hidden')});
+$('profitMMMode').addEventListener('click',()=>switchJewelleryWeightMode('profit','mm'));
+$('profitGMode').addEventListener('click',()=>switchJewelleryWeightMode('profit','gram'));
 $('inside').onclick=()=>{method='inside';setMode(['outside','inside'],'inside');calc()};
 $('outside').onclick=()=>{method='outside';setMode(['outside','inside'],'outside');calc()};
 $('rInside').onclick=()=>{reverseMethod='inside';setMode(['rOutside','rInside'],'rInside');reverseCalc()};
 $('rOutside').onclick=()=>{reverseMethod='outside';setMode(['rOutside','rInside'],'rOutside');reverseCalc()};
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{calc();converter();diamondCalcIfReady();}));
 document.querySelectorAll('select').forEach(el=>el.addEventListener('change',()=>{calc();converter();}));
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const target=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabpane').forEach(x=>x.classList.toggle('active',x.id===target));}));
 // Delegated tab activation also supports taps on nested text nodes and mobile browsers.
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;e.preventDefault();const target=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabpane').forEach(x=>x.classList.toggle('active',x.id===target));});
-function converter(){let g=num('fromGram'),ky=g/KG*1280,k=Math.floor(ky/1280),p=Math.floor((ky-k*1280)/80),y=Math.floor((ky-k*1280-p*80)/10),pt=ky-k*1280-p*80-y*10;$('cKyat').textContent=k;$('cPel').textContent=p;$('cYway').textContent=y;$('cPoint').textContent=Math.round(pt);$('toGram').textContent=fmt(mmToG(num('uk'),num('up'),num('uy'),num('upt')),6)+' g'}
-const GRAMS_PER_CARAT=(KG/1280)*15;$('caratConv').oninput=()=>{$('gramConv').value=fmt(num('caratConv')*GRAMS_PER_CARAT,6)};$('gramConv').oninput=()=>{$('caratConv').value=fmt(num('gramConv')/GRAMS_PER_CARAT,6)};
+// Deposit entry is the final step of the jewellery workflow, not a separate tab.
+function showCalcStep(step){
+  const first=$('calcStepOne'),last=$('depositStep');
+  if(!first||!last)return;
+  first.classList.toggle('hidden',step==='deposit');
+  last.classList.toggle('hidden',step!=='deposit');
+  if(step==='deposit')updateDeposits();
+  window.scrollTo({top:0,behavior:'smooth'});
+  saveCurrentDraft();
+}
+$('continueToDepositBtn').addEventListener('click',()=>showCalcStep('deposit'));
+$('handoffNote').addEventListener('input',()=>{$('depositReceiptName').value=$('handoffNote').value;});
+$('depositReceiptName').addEventListener('input',()=>{$('handoffNote').value=$('depositReceiptName').value;});
+$('backToCalculationBtn').addEventListener('click',()=>showCalcStep('calc'));
+$('finishDepositStepBtn').addEventListener('click',()=>{
+  calc();
+  if(hasInvalidStoneWeight()){$('depositStepStatus').textContent='ကျောက်အလေးချိန်သည် ရွှေထည်အလေးချိန်ထက် များနေပါသည်။ ပြန်စစ်ပါ။';return;}
+  const name=($('depositReceiptName').value||$('handoffNote').value||$('depositCustomerName').value||'').trim();
+  if(!name){$('depositStepStatus').textContent='History သိမ်းရန် Receipt / Item name ထည့်ပါ။';$('depositReceiptName').focus();return;}
+  $('handoffNote').value=name;
+  if(depositRows().some(row=>{const d=depositRowData(row);return d.amount>0&&(!d.price||!d.date);})){$('depositStepStatus').textContent='Deposit ရက်စွဲနှင့် သမိုင်းဝင် ၁၆ ပဲရည်စျေး ထည့်ပါ။';return;}
+  if(depositRows().some(row=>depositRowData(row).amount>0)&&!$('depositCustomerName').value.trim()){$('depositStepStatus').textContent='Deposit History အတွက် Customer အမည်ထည့်ပါ။';$('depositCustomerName').focus();return;}
+  if(!saveCalculation()){$('depositStepStatus').textContent='Calculation History သိမ်းမရပါ။ Browser storage စစ်ဆေးပါ။';return;}
+  const hasDeposit=depositRows().some(row=>depositRowData(row).amount>0);
+  if(hasDeposit){if(!saveCustomerDeposits())return;}
+  $('depositStepStatus').textContent='Calculation နှင့် deposit မှတ်တမ်းများ သိမ်းပြီးပါပြီ။';
+  showCalcStep('calc');
+  $('handoffStatus').textContent='Calculation နှင့် deposit မှတ်တမ်းများ သိမ်းပြီးပါပြီ။';
+});
+
+function converter(){
+  // Convert to the nearest whole point *before* decomposing into units.
+  let pts=Math.round(num('fromGram')/KG*1280);
+  const k=Math.floor(pts/1280);pts-=k*1280;
+  const p=Math.floor(pts/80);pts-=p*80;
+  const y=Math.floor(pts/10);pts-=y*10;
+  $('cKyat').textContent=k;$('cPel').textContent=p;
+  $('cYway').textContent=y;$('cPoint').textContent=pts;
+  $('toGram').textContent=fmt(mmToG(num('uk'),num('up'),num('uy'),num('upt')),6)+' g';
+}
+function showCaratMyanmarFromCarats(ct,hasInput){
+  $('caratMyanmarOut').textContent=hasInput?caratToMyanmarParts(ct):'—';
+}
+$('caratConv').oninput=()=>{
+  const has=$('caratConv').value.trim()!=='';
+  $('gramConv').value=has?String(Number((num('caratConv')*GRAMS_PER_CARAT).toPrecision(12))):'';
+  showCaratMyanmarFromCarats(num('caratConv'),has);
+};
+$('gramConv').oninput=()=>{
+  const has=$('gramConv').value.trim()!=='';
+  const carats=num('gramConv')/GRAMS_PER_CARAT;
+  $('caratConv').value=has?String(Number(carats.toPrecision(12))):'';
+  showCaratMyanmarFromCarats(carats,has);
+};
 $('reverseLevel').onchange=reverseCalc;$('target').oninput=reverseCalc;
 
 function diamondCalcIfReady(){if($('diamondPieces')) diamondCalc();}
@@ -396,6 +710,9 @@ function diamondCalc(){
 
 
 let depositCounter=0;
+function freshRecordId(prefix){return prefix+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,12);}
+// A saved order is updated on repeat Finish rather than appended each time.
+let activeCalculationId=null,activeCalculationSavedName='';
 function depositRows(){return [...document.querySelectorAll('.deposit-row')];}
 function depositRowData(row){
   const amount=Math.max(0,Number(row.querySelector('[data-deposit="amount"]').value)||0);
@@ -407,11 +724,11 @@ function depositRowData(row){
   const selectedPurityPrice=price*purityRatio;
   const points=selectedPurityPrice>0?amount/selectedPurityPrice*1280:0;
   const grams=points/1280*KG;
-  return {amount,price,date,level,purityMethod,selectedPurityPrice,points,grams};
+  return {recordId:row.dataset.recordId,amount,price,date,level,purityMethod,selectedPurityPrice,points,grams};
 }
 function renderDepositRow(row){
   const d=depositRowData(row);
-  row.querySelector('[data-out="weight"]').textContent=d.price>0?pointsToParts(d.points):'စျေးနှုန်းထည့်ပါ';
+  row.querySelector('[data-out="weight"]').textContent=d.price>0?pointsToParts(d.points):(d.amount>0?'သမိုင်းဝင် ၁၆ ပဲရည်စျေး ထည့်ပါ':'—');
   row.querySelector('[data-out="gram"]').textContent=d.price>0?fmt(d.grams,6)+' g':'—';
   row.querySelector('[data-out="kyattha"]').textContent=d.price>0?fmt(d.points/1280,6)+' ကျပ်သား':'—';
 }
@@ -430,19 +747,19 @@ function updateDeposits(){
 }
 function addDepositRow(data={}){
   const id=++depositCounter,row=document.createElement('div');
-  row.className='deposit-row';row.dataset.id=id;
+  row.className='deposit-row';row.dataset.id=id;row.dataset.recordId=(typeof data.recordId==='string' && data.recordId)?data.recordId:freshRecordId('DEP');
   const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
   row.innerHTML=`
     <div class="stone-row-head"><strong>စရန်ငွေ အကြိမ် ${id}</strong><button type="button" class="remove-stone" data-remove-deposit>ဖယ်ရှားရန်</button></div>
     <div class="grid">
       <div class="field"><label>စရန်ငွေ ပေးသွင်းသည့်နေ့</label><input type="date" data-deposit="date" value="${data.date||localDate}"></div>
       <div class="field"><label>Customer ပေးသွင်းသည့် စရန်ငွေ (ကျပ်)</label><input type="number" min="0" step="any" data-deposit="amount" value="${data.amount??''}" placeholder="စရန်ငွေ ပမာဏ"></div>
-      <div class="field"><label id="depositPriceLabel">စရန်ငွေပေးသည့်နေ့၏ ၁၆ ပဲရည် (24K) တစ်ကျပ်သားစျေး (ကျပ်)</label><input type="number" min="0" step="any" data-deposit="price" value="${data.price??''}" placeholder="ထိုနေ့၏ ရွှေစျေး"></div>
+      <div class="field"><label class="deposit-price-label">စရန်ငွေပေးသည့်နေ့၏ ၁၆ ပဲရည် (24K) တစ်ကျပ်သားစျေး (ကျပ်)</label><input type="number" min="0" step="any" data-deposit="price" value="${data.price??''}" placeholder="ထိုနေ့၏ ရွှေစျေး"></div>
     </div>
     <div class="deposit-result"><span class="muted">ထိုနေ့စျေးနှုန်းအရ ရွှေအလေးချိန်</span><b data-out="weight">—</b><span class="muted" data-out="gram">—</span><span class="muted" data-out="kyattha">—</span></div>`;
   $('depositList').appendChild(row);
-  row.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{if(el.dataset.deposit==='date'){const price=priceForDate(el.value);const priceInput=row.querySelector('[data-deposit="price"]');if(price && !priceInput.value)priceInput.value=price;}updateDeposits();saveCurrentDraft();}));
-  row.querySelector('[data-remove-deposit]').addEventListener('click',()=>{if(depositRows().length>1){row.remove();renumberDeposits();updateDeposits();saveCurrentDraft();}});
+  row.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{if(el.dataset.deposit==='date'){const price=priceForDate(el.value);const priceInput=row.querySelector('[data-deposit="price"]');if(price && !priceInput.value)priceInput.value=price;}calc();saveCurrentDraft();}));
+  row.querySelector('[data-remove-deposit]').addEventListener('click',()=>{if(depositRows().length>1){row.remove();renumberDeposits();calc();saveCurrentDraft();}});
   updateDeposits();
 }
 function renumberDeposits(){depositRows().forEach((r,i)=>r.querySelector('strong').textContent=`စရန်ငွေ အကြိမ် ${i+1}`);}
@@ -452,12 +769,12 @@ addDepositRow();
 function handoffSnapshot(){
   const base=num('base'),level=Number($('level').value),rate=base*ratio(level,method);
   const gross=grossG(),stones=stoneG(),profit=profitG(),after=Math.max(0,gross-stones),final=after+profit,dep=depositSummary(),finalPoints=Math.max(0,final/KG*1280-dep.points),finalAfterDeposit=finalPoints/1280*KG;
-  const stoneDetails=stoneRows().map((r,i)=>({name:r.querySelector('[data-field="name"]').value||`ကျောက် ${i+1}`,weight:pointsToParts(stoneRowPoints(r)),grams:fmt(stoneRowGrams(r),6),carat:fmt(stoneRowPoints(r)/15,4),price:stoneRowPrice(r)}));
+  const stoneDetails=stoneRows().map((r,i)=>({name:r.querySelector('[data-field="name"]').value||`ကျောက် ${i+1}`,weight:pointsToParts(stoneRowPoints(r)),grams:fmt(stoneRowGrams(r),6),carat:fmt(stoneRowPoints(r)/POINTS_PER_CARAT,6),price:stoneRowPrice(r)}));
   return {level,method,base,rate,gross,stones,profit,after,final,finalAfterDeposit,depositPoints:dep.points,depositGrams:dep.grams,stoneDetails};
 }
 function formatMMK(n){return 'ကျပ် '+Number(n||0).toLocaleString('en-US');}
 function myansanText(){
-  const r=handoffSnapshot(),note=$('handoffNote').value.trim();
+  const r=handoffSnapshot(),note=($('depositReceiptName').value||$('handoffNote').value).trim();
   const lines=[
     'SAUNG HTEE PHYU — CALCULATION SUMMARY (NOT A RECEIPT)',
     'Customer / Item: '+(note||'—'),
@@ -474,12 +791,13 @@ function myansanText(){
   ];
   if(r.stoneDetails.length){lines.push('Gemstone details:');r.stoneDetails.forEach((x,i)=>lines.push(`${i+1}. ${x.name} — ${x.carat} ct — ${x.grams} g`));}
   const deposits=depositRows().map(depositRowData).filter(d=>d.amount>0&&d.price>0);
-  if(deposits.length){lines.push('Customer deposit converted to gold (weight only; historical price not copied):');deposits.forEach((d,i)=>lines.push(`${i+1}. ${d.date||'Date not set'} — 16P historical price ${money(d.price)}; converted at ${d.level}P ${d.purityMethod}; Gold credit ${pointsToParts(d.points)} (${fmt(d.grams,6)} g)`));}
+  if(deposits.length){lines.push('Customer deposit converted to gold (weight only; historical price not copied):');deposits.forEach((d,i)=>lines.push(`${i+1}. ${d.date||'Date not set'} — ${d.level}P ${d.purityMethod}; Gold credit ${pointsToParts(d.points)} (${fmt(d.grams,6)} g)`));}
   const dep=depositSummary();
   if(dep.count)lines.push('Total deposit gold credit: '+pointsToParts(dep.points)+' ('+fmt(dep.grams,6)+' g)');
   return lines.join('\n');
 }
 $('copyMyanSanBtn').addEventListener('click',async()=>{
+  if(hasInvalidStoneWeight()){$('handoffStatus').textContent='ကျောက်အလေးချိန်သည် ရွှေထည်အလေးချိန်ထက် များနေပါသည်။ ပြန်စစ်ပါ။';return;}
   const text=myansanText();
   try{
     if(navigator.clipboard && navigator.clipboard.writeText){await navigator.clipboard.writeText(text);$('handoffStatus').textContent='အချက်အလက်များကို ကူးယူပြီးပါပြီ။ MyanSan POS ထဲသို့ ကိုယ်တိုင်ထည့်ပါ။';}
@@ -492,26 +810,43 @@ const DRAFT_KEY='shp_gold_calculator_draft_v2';
 function saveCurrentDraft(){
   try{
     const fields={};
-    document.querySelectorAll('input[id]').forEach(el=>fields[el.id]=el.value);
+    document.querySelectorAll('input[id]:not([type="file"])').forEach(el=>fields[el.id]=el.value);
     const stones=stoneRows().map(row=>{
       const values={};
       row.querySelectorAll('[data-field]').forEach(el=>values[el.dataset.field]=el.value);
       return {mode:row.dataset.mode||'ct',values};
     });
-    const deposits=depositRows().map(row=>{const d={};row.querySelectorAll('[data-deposit]').forEach(el=>d[el.dataset.deposit]=el.value);return d;});
-    localStorage.setItem(DRAFT_KEY,JSON.stringify({savedAt:new Date().toISOString(),fields,stones,deposits,method,grossMode,profitMode,gemMode,reverseMethod}));
-    if($('handoffStatus')) $('handoffStatus').textContent='တွက်ချက်မှုများကို ဤစက်တွင် အလိုအလျောက်သိမ်းဆည်းပြီးပါပြီ။';
+    const deposits=depositRows().map(row=>{const d={recordId:row.dataset.recordId};row.querySelectorAll('[data-deposit]').forEach(el=>d[el.dataset.deposit]=el.value);return d;});
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({savedAt:new Date().toISOString(),fields,stones,deposits,method,grossMode,profitMode,gemMode,reverseMethod,mixWeightMode,mixLevel:$('mixLevel').value,mixingToolMode,upgradeWeightMode,upgradeCurrentLevel:$('upgradeCurrentLevel').value,upgradeTargetLevel:$('upgradeTargetLevel').value,activeCalculationId,activeCalculationSavedName}));
+    // Do not overwrite explicit Save / validation messages with autosave text.
   }catch(e){}
 }
 function restoreCurrentDraft(){
   try{
     const draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
     if(!draft)return;
-    Object.entries(draft.fields||{}).forEach(([id,value])=>{const el=$(id);if(el)el.value=value;});
+    activeCalculationId=typeof draft.activeCalculationId==='string'?draft.activeCalculationId:null;
+    activeCalculationSavedName=typeof draft.activeCalculationSavedName==='string'?draft.activeCalculationSavedName:'';
+    Object.entries(draft.fields||{}).forEach(([id,value])=>{const el=$(id);if(el&&el.type!=='file')el.value=value;});
     if(draft.method){method=draft.method;setMode(['outside','inside'],method==='inside'?'inside':'outside');}
     if(draft.grossMode){grossMode=draft.grossMode;setMode(['grossMM','grossGramMode'],grossMode==='gram'?'grossGramMode':'grossMM');$('grossParts').classList.toggle('hidden',grossMode==='gram');$('grossGram').classList.toggle('hidden',grossMode!=='gram');}
     if(draft.profitMode){profitMode=draft.profitMode;setMode(['profitMMMode','profitGMode'],profitMode==='gram'?'profitGMode':'profitMMMode');$('profitMM').classList.toggle('hidden',profitMode==='gram');$('profitG').classList.toggle('hidden',profitMode!=='gram');}
     if(draft.reverseMethod){reverseMethod=draft.reverseMethod;setMode(['rOutside','rInside'],reverseMethod==='inside'?'rInside':'rOutside');}
+    if(draft.mixLevel && [...$('mixLevel').options].some(o=>o.value===String(draft.mixLevel)))$('mixLevel').value=draft.mixLevel;
+    if(draft.mixWeightMode==='gram'){mixWeightMode='gram';setMode(['mixMMBtn','mixGramBtn'],'mixGramBtn');$('mixMMFields').classList.add('hidden');$('mixGramFields').classList.remove('hidden');}
+    for(const id of ['upgradeCurrentLevel','upgradeTargetLevel']){
+      const v=draft[id];
+      if(v && [...$(id).options].some(o=>o.value===String(v)))$(id).value=String(v);
+    }
+    if(draft.upgradeWeightMode==='gram'){
+      upgradeWeightMode='gram';setMode(['upgradeMMBtn','upgradeGramBtn'],'upgradeGramBtn');
+      $('upgradeMMFields').classList.add('hidden');$('upgradeGramFields').classList.remove('hidden');
+    }
+    if(draft.mixingToolMode==='upgrade'){
+      mixingToolMode='upgrade';$('mixFromPurePanel').classList.add('hidden');$('mixUpgradePanel').classList.remove('hidden');
+      setMode(['mixFromPureBtn','mixUpgradeBtn'],'mixUpgradeBtn');
+      $('mixFromPureBtn').setAttribute('aria-pressed','false');$('mixUpgradeBtn').setAttribute('aria-pressed','true');
+    }
     if(draft.stones && draft.stones.length){
       $('stoneList').innerHTML='';
       draft.stones.forEach(item=>{
@@ -520,7 +855,7 @@ function restoreCurrentDraft(){
         Object.entries(item.values||{}).forEach(([field,value])=>{
           const el=row.querySelector(`[data-field="${field}"]`);if(el)el.value=value;
         });
-        setStoneRowMode(row,item.mode||'ct');
+        restoreStoneRowMode(row,item.mode||'ct');
       });
     }
     if(draft.deposits && draft.deposits.length){$('depositList').innerHTML='';draft.deposits.forEach(d=>addDepositRow(d));}
@@ -541,8 +876,9 @@ document.addEventListener('click',e=>{
 function clearAllWorkingFields(){
   if(!confirm('လက်ရှိတွက်ချက်မှုထဲရှိ ဖြည့်ထားသောအချက်အလက်အားလုံးကို ရှင်းမလား?\n\nCalculation History, Customer Deposit History, Daily Gold Price History နှင့် လက်ရှိ ၁၆ ပဲရည်စျေးနှုန်းများကို မဖျက်ပါ။')) return;
   // Clear all form inputs except the persistent daily 16P price.
-  document.querySelectorAll('input').forEach(el=>{if(el.id!=='base')el.value='';});
+  document.querySelectorAll('#calc input').forEach(el=>{if(el.id!=='base')el.value='';});
   // Restore default selectors and calculation methods.
+  activeCalculationId=null;activeCalculationSavedName='';
   $('level').value='12'; if($('reverseLevel')) $('reverseLevel').value='12';
   method='outside';setMode(['outside','inside'],'outside');
   grossMode='mm';setMode(['grossMM','grossGramMode'],'grossMM');$('grossParts').classList.remove('hidden');$('grossGram').classList.add('hidden');
@@ -567,15 +903,80 @@ function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value
 function localToday(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function recordDailyPrice(){if(!$('base'))return;const price=num('base');if(!price)return;const date=localToday(),rows=readStore(DAILY_PRICE_KEY),i=rows.findIndex(x=>x.date===date),entry={date,price,updatedAt:new Date().toISOString()};if(i>=0)rows[i]=entry;else rows.push(entry);rows.sort((a,b)=>b.date.localeCompare(a.date));writeStore(DAILY_PRICE_KEY,rows);if($('dailyPriceHistoryList'))renderDailyPrices()}
 function priceForDate(date){const x=readStore(DAILY_PRICE_KEY).find(x=>x.date===date);return x?String(x.price):''}
-function snapshotCurrent(){const fields={};document.querySelectorAll('input[id],select[id]').forEach(el=>fields[el.id]=el.value);const stones=stoneRows().map(row=>{const values={};row.querySelectorAll('[data-field]').forEach(el=>values[el.dataset.field]=el.value);return {mode:row.dataset.mode||'ct',values}});const deposits=depositRows().map(row=>{const d={};row.querySelectorAll('[data-deposit]').forEach(el=>d[el.dataset.deposit]=el.value);return d});return {fields,stones,deposits,method,grossMode,profitMode,gemMode,savedAt:new Date().toISOString()}}
-function restoreSnapshot(s){if(!s)return;Object.entries(s.fields||{}).forEach(([id,value])=>{const el=$(id);if(el)el.value=value});if(s.method){method=s.method;setMode(['outside','inside'],method==='inside'?'inside':'outside')}if(s.grossMode){grossMode=s.grossMode;setMode(['grossMM','grossGramMode'],grossMode==='gram'?'grossGramMode':'grossMM');$('grossParts').classList.toggle('hidden',grossMode==='gram');$('grossGram').classList.toggle('hidden',grossMode!=='gram')}if(s.profitMode){profitMode=s.profitMode;setMode(['profitMMMode','profitGMode'],profitMode==='gram'?'profitGMode':'profitMMMode');$('profitMM').classList.toggle('hidden',profitMode==='gram');$('profitG').classList.toggle('hidden',profitMode!=='gram')}if(s.stones){$('stoneList').innerHTML='';stoneCounter=0;s.stones.forEach(item=>{addStoneRow();const row=stoneRows()[stoneRows().length-1];Object.entries(item.values||{}).forEach(([f,v])=>{const el=row.querySelector(`[data-field="${f}"]`);if(el)el.value=v});setStoneRowMode(row,item.mode||'ct')})}if(s.deposits){$('depositList').innerHTML='';depositCounter=0;s.deposits.forEach(d=>addDepositRow(d))}calc();converter();diamondCalc();updateDeposits();saveCurrentDraft()}
-function saveCalculation(){const name=($('handoffNote').value||'').trim();if(!name){$('handoffStatus').textContent='History သိမ်းရန် Customer / Item အမည်ကို အရင်ထည့်ပါ။';$('handoffNote').focus();return}const rows=readStore(CALC_HISTORY_KEY);rows.unshift({id:'CAL-'+Date.now(),name,snapshot:snapshotCurrent(),createdAt:new Date().toISOString()});writeStore(CALC_HISTORY_KEY,rows.slice(0,300));$('handoffStatus').textContent='Calculation History ထဲသို့ သိမ်းပြီးပါပြီ။';renderCalculationHistory()}
-function renderCalculationHistory(){const host=$('calculationHistoryList');if(!host)return;const rows=readStore(CALC_HISTORY_KEY);host.innerHTML='';if(!rows.length){host.innerHTML='<div class="record-empty">သိမ်းထားသော calculation မရှိသေးပါ။</div>';return}rows.forEach(item=>{const el=document.createElement('div');el.className='record-item';el.innerHTML='<div><strong></strong><small></small></div><div class="record-actions"><button type="button" data-load>ပြန်ဖွင့်ရန်</button><button type="button" data-delete>ဖျက်ရန်</button></div>';el.querySelector('strong').textContent=item.name;el.querySelector('small').textContent=new Date(item.createdAt).toLocaleString();el.querySelector('[data-load]').onclick=()=>{restoreSnapshot(item.snapshot);$('handoffNote').value=item.name;document.querySelector('[data-tab="calc"]').click();$('handoffStatus').textContent='History မှ calculation ကို ပြန်ဖွင့်ပြီးပါပြီ။'};el.querySelector('[data-delete]').onclick=()=>{if(confirm('ဤ calculation history ကို ဖျက်မလား?')){writeStore(CALC_HISTORY_KEY,readStore(CALC_HISTORY_KEY).filter(x=>x.id!==item.id));renderCalculationHistory()}};host.appendChild(el)})}
-function saveCustomerDeposits(){const customer=($('depositCustomerName').value||'').trim();if(!customer){$('recordsStatus').textContent='Deposit History သိမ်းရန် Customer အမည်ထည့်ပါ။';$('depositCustomerName').focus();return}const deposits=depositRows().map(depositRowData).filter(d=>d.amount>0&&d.price>0);if(!deposits.length){$('recordsStatus').textContent='ငွေပမာဏနှင့် စျေးနှုန်းပါသော deposit တစ်ခုထည့်ပါ။';return}const rows=readStore(CUSTOMER_DEPOSIT_KEY);let added=0;deposits.forEach(d=>{const duplicate=rows.some(x=>x.customer.toLowerCase()===customer.toLowerCase()&&x.date===d.date&&Number(x.amount)===d.amount&&Number(x.historical16PPrice)===d.price);if(!duplicate){rows.unshift({id:'DEP-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),customer,date:d.date,amount:d.amount,historical16PPrice:d.price,purity:d.level,method:d.purityMethod,points:d.points,grams:d.grams,createdAt:new Date().toISOString()});added++}});writeStore(CUSTOMER_DEPOSIT_KEY,rows);$('recordsStatus').textContent=added?`${customer} အတွက် deposit ${added} ခု သိမ်းပြီးပါပြီ။`:'ဒီ deposit မှတ်တမ်းများကို သိမ်းပြီးသားဖြစ်သည်။ ထပ်မသိမ်းထားပါ။';renderCustomerDeposits()}
-function renderCustomerDeposits(){const host=$('customerDepositHistoryList');if(!host)return;const q=($('depositHistorySearch').value||'').trim().toLowerCase(),rows=readStore(CUSTOMER_DEPOSIT_KEY).filter(x=>!q||x.customer.toLowerCase().includes(q));host.innerHTML='';if(!rows.length){host.innerHTML='<div class="record-empty">ကိုက်ညီသော deposit history မရှိပါ။</div>';return}rows.forEach(d=>{const el=document.createElement('div');el.className='record-item';el.innerHTML='<div><strong></strong><small></small></div><div class="record-actions"><span class="deposit-weight-label"></span><button type="button" data-add-deposit>လက်ရှိတွက်ချက်မှုထဲ ထည့်ရန်</button></div>';el.querySelector('strong').textContent=d.customer+' · '+d.date;el.querySelector('small').textContent='Deposit: '+money(d.amount)+' · Historical 16P: '+money(d.historical16PPrice);el.querySelector('.deposit-weight-label').textContent=pointsToParts(d.points)+' · '+fmt(d.grams,6)+' g';el.querySelector('[data-add-deposit]').onclick=()=>{addDepositRow({date:d.date,amount:d.amount,price:d.historical16PPrice});document.querySelector('[data-tab="calc"]').click();$('handoffStatus').textContent='Customer Deposit History မှ deposit ကို လက်ရှိတွက်ချက်မှုထဲ ထည့်ပြီးပါပြီ။ ပဲရည်အလိုက် ပြန်တွက်ထားသည်။'};host.appendChild(el)})}
+function snapshotCurrent(){const fields={};document.querySelectorAll('input[id]:not([type="file"]),select[id]').forEach(el=>fields[el.id]=el.value);const stones=stoneRows().map(row=>{const values={};row.querySelectorAll('[data-field]').forEach(el=>values[el.dataset.field]=el.value);return {mode:row.dataset.mode||'ct',values}});const deposits=depositRows().map(row=>{const d={recordId:row.dataset.recordId};row.querySelectorAll('[data-deposit]').forEach(el=>d[el.dataset.deposit]=el.value);return d});return {fields,stones,deposits,method,grossMode,profitMode,gemMode,reverseMethod,savedAt:new Date().toISOString()}}
+function restoreSnapshot(s){if(!s)return;Object.entries(s.fields||{}).forEach(([id,value])=>{const el=$(id);if(el&&el.type!=='file')el.value=value});if(s.method){method=s.method;setMode(['outside','inside'],method==='inside'?'inside':'outside')}if(s.grossMode){grossMode=s.grossMode;setMode(['grossMM','grossGramMode'],grossMode==='gram'?'grossGramMode':'grossMM');$('grossParts').classList.toggle('hidden',grossMode==='gram');$('grossGram').classList.toggle('hidden',grossMode!=='gram')}if(s.profitMode){profitMode=s.profitMode;setMode(['profitMMMode','profitGMode'],profitMode==='gram'?'profitGMode':'profitMMMode');$('profitMM').classList.toggle('hidden',profitMode==='gram');$('profitG').classList.toggle('hidden',profitMode!=='gram')}if(s.reverseMethod){reverseMethod=s.reverseMethod;setMode(['rOutside','rInside'],reverseMethod==='inside'?'rInside':'rOutside')}if(s.stones){$('stoneList').innerHTML='';stoneCounter=0;s.stones.forEach(item=>{addStoneRow();const row=stoneRows()[stoneRows().length-1];Object.entries(item.values||{}).forEach(([f,v])=>{const el=row.querySelector(`[data-field="${f}"]`);if(el)el.value=v});restoreStoneRowMode(row,item.mode||'ct')})}if(s.deposits){$('depositList').innerHTML='';depositCounter=0;s.deposits.forEach(d=>addDepositRow(d))}calc();converter();diamondCalc();updateDeposits();saveCurrentDraft()}
+function saveCalculation(){
+  const name=($('depositReceiptName').value||$('handoffNote').value||'').trim();
+  if(hasInvalidStoneWeight()){$('handoffStatus').textContent='ကျောက်အလေးချိန်သည် ရွှေထည်အလေးချိန်ထက် များနေပါသည်။ ပြန်စစ်ပါ။';return false;}
+  if(!name){$('handoffStatus').textContent='History သိမ်းရန် Customer / Item အမည်ကို အရင်ထည့်ပါ။';$('handoffNote').focus();return false;}
+  const rows=readStore(CALC_HISTORY_KEY),now=new Date().toISOString();
+  // This working order keeps its identity even if the receipt name is corrected.
+  // Clear All Fields starts a new order; repeat saves update this one.
+  const oldIndex=activeCalculationId?rows.findIndex(x=>x.id===activeCalculationId):-1;
+  const id=oldIndex>=0?activeCalculationId:freshRecordId('CAL');
+  const entry={id,name,snapshot:snapshotCurrent(),createdAt:oldIndex>=0?rows[oldIndex].createdAt:now,updatedAt:now};
+  if(oldIndex>=0)rows.splice(oldIndex,1);rows.unshift(entry);
+  if(!writeStore(CALC_HISTORY_KEY,rows.slice(0,300))){$('handoffStatus').textContent='History သိမ်းမရပါ။';return false;}
+  activeCalculationId=id;activeCalculationSavedName=name;
+  $('handoffStatus').textContent='Calculation History ထဲသို့ သိမ်းပြီးပါပြီ။';
+  renderCalculationHistory();saveCurrentDraft();return true;
+}
+function renderCalculationHistory(){const host=$('calculationHistoryList');if(!host)return;const rows=readStore(CALC_HISTORY_KEY);host.innerHTML='';if(!rows.length){host.innerHTML='<div class="record-empty">သိမ်းထားသော calculation မရှိသေးပါ။</div>';return}rows.forEach(item=>{const el=document.createElement('div');el.className='record-item';el.innerHTML='<div><strong></strong><small></small></div><div class="record-actions"><button type="button" data-load>ပြန်ဖွင့်ရန်</button><button type="button" data-delete>ဖျက်ရန်</button></div>';el.querySelector('strong').textContent=item.name;el.querySelector('small').textContent=new Date(item.createdAt).toLocaleString();el.querySelector('[data-load]').onclick=()=>{restoreSnapshot(item.snapshot);$('handoffNote').value=item.name;$('depositReceiptName').value=item.name;activeCalculationId=item.id;activeCalculationSavedName=item.name;saveCurrentDraft();document.querySelector('[data-tab="calc"]').click();showCalcStep('calc');$('handoffStatus').textContent='History မှ calculation ကို ပြန်ဖွင့်ပြီးပါပြီ။'};el.querySelector('[data-delete]').onclick=()=>{if(confirm('ဤ calculation history ကို ဖျက်မလား?')){writeStore(CALC_HISTORY_KEY,readStore(CALC_HISTORY_KEY).filter(x=>x.id!==item.id));renderCalculationHistory()}};host.appendChild(el)})}
+function saveCustomerDeposits(){
+  const customer=($('depositCustomerName').value||'').trim(),status=$('depositStepStatus');
+  if(!customer){status.textContent='Deposit History သိမ်းရန် Customer အမည်ထည့်ပါ။';$('depositCustomerName').focus();return false;}
+  const deposits=depositRows().map(depositRowData);
+  if(deposits.some(d=>d.amount>0&&(!d.price||!d.date))){status.textContent='Deposit ရက်စွဲနှင့် သမိုင်းဝင် ၁၆ ပဲရည်စျေး ထည့်ပါ။';return false;}
+  const valid=deposits.filter(d=>d.amount>0&&d.price>0&&d.date);
+  if(!valid.length){status.textContent='ငွေပမာဏနှင့် စျေးနှုန်းပါသော deposit တစ်ခုထည့်ပါ။';return false;}
+  const rows=readStore(CUSTOMER_DEPOSIT_KEY);let added=0,updated=0;
+  valid.forEach(d=>{
+    // Deposit identity comes from its own form row, never from matching amount/date/price.
+    // Two separate identical payments are therefore retained as two separate records.
+    const index=rows.findIndex(x=>x.id===d.recordId);
+    const now=new Date().toISOString();
+    const record={id:d.recordId,customer,date:d.date,amount:d.amount,historical16PPrice:d.price,purity:d.level,method:d.purityMethod,points:d.points,grams:d.grams,createdAt:index>=0?rows[index].createdAt:now,updatedAt:now};
+    if(index>=0){rows.splice(index,1);updated++;}else added++;
+    rows.unshift(record);
+  });
+  if(!writeStore(CUSTOMER_DEPOSIT_KEY,rows)){status.textContent='Deposit history သိမ်းမရပါ။';return false;}
+  status.textContent=`${customer} အတွက် deposit အသစ် ${added} ခု၊ ပြင်ဆင်သိမ်းထားသည် ${updated} ခု။`;
+  renderCustomerDeposits();saveCurrentDraft();return true;
+}
+function renderCustomerDeposits(){const host=$('customerDepositHistoryList');if(!host)return;const q=($('depositHistorySearch').value||'').trim().toLowerCase(),rows=readStore(CUSTOMER_DEPOSIT_KEY).filter(x=>!q||x.customer.toLowerCase().includes(q));host.innerHTML='';if(!rows.length){host.innerHTML='<div class="record-empty">ကိုက်ညီသော deposit history မရှိပါ။</div>';return}rows.forEach(d=>{const el=document.createElement('div');el.className='record-item';el.innerHTML='<div><strong></strong><small></small></div><div class="record-actions"><span class="deposit-weight-label"></span><button type="button" data-add-deposit>လက်ရှိတွက်ချက်မှုထဲ ထည့်ရန်</button></div>';el.querySelector('strong').textContent=d.customer+' · '+d.date;el.querySelector('small').textContent='Deposit: '+money(d.amount)+' · Historical 16P: '+money(d.historical16PPrice);el.querySelector('.deposit-weight-label').textContent=pointsToParts(d.points)+' · '+fmt(d.grams,6)+' g';el.querySelector('[data-add-deposit]').onclick=()=>{if(Number($('level').value)!==Number(d.purity)||method!==d.method){alert('ဤ deposit ကို '+d.purity+' ပဲရည် / '+d.method+' ဖြင့် သိမ်းထားပါသည်။ လက်ရှိတွက်ချက်မှု၏ ပဲရည် / စျေးတွက်နည်း တူညီမှ ထည့်နိုင်ပါသည်။');return;}addDepositRow({recordId:d.id,date:d.date,amount:d.amount,price:d.historical16PPrice});document.querySelector('[data-tab="calc"]').click();showCalcStep('deposit');$('depositStepStatus').textContent='Customer Deposit History မှ စရန်ငွေ ပြန်ထည့်ပြီးပါပြီ။'};host.appendChild(el)})}
 function renderDailyPrices(){const host=$('dailyPriceHistoryList');if(!host)return;const rows=readStore(DAILY_PRICE_KEY);host.innerHTML='';if(!rows.length){host.innerHTML='<div class="record-empty">စျေးမှတ်တမ်း မရှိသေးပါ။</div>';return}rows.forEach(x=>{const el=document.createElement('div');el.className='record-item';el.innerHTML='<div><strong></strong><small>16 ပဲရည် / 24K</small></div><div></div>';el.querySelector('strong').textContent=x.date;el.querySelector('div:last-child').textContent=money(x.price);host.appendChild(el)})}
 $('saveCalculationBtn').addEventListener('click',saveCalculation);$('saveCustomerDepositsBtn').addEventListener('click',saveCustomerDeposits);$('depositHistorySearch').addEventListener('input',renderCustomerDeposits);
 $('exportRecordsBtn').addEventListener('click',()=>{const data={calculations:readStore(CALC_HISTORY_KEY),customerDeposits:readStore(CUSTOMER_DEPOSIT_KEY),dailyGoldPrices:readStore(DAILY_PRICE_KEY),exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Saung-Htee-Phyu-Calculator-Backup-'+localToday()+'.json';a.click();URL.revokeObjectURL(url);$('recordsStatus').textContent='Backup file ထုတ်ပြီးပါပြီ။'});
 
-loadSavedPrice();$('base').addEventListener('input',savePrice);recordDailyPrice();renderCalculationHistory();renderCustomerDeposits();renderDailyPrices();calc();converter();diamondCalc();updateDeposits();
+
+$('saveManualPriceBtn').addEventListener('click',()=>{
+  const date=$('manualPriceDate').value, price=Number($('manualPriceValue').value);
+  if(!date||!Number.isFinite(price)||price<=0){$('recordsStatus').textContent='ရက်စွဲနှင့် ၁၆ ပဲရည်စျေး အမှန်ထည့်ပါ။';return;}
+  const rows=readStore(DAILY_PRICE_KEY),i=rows.findIndex(x=>x.date===date),entry={date,price,updatedAt:new Date().toISOString()};
+  if(i>=0 && !confirm('ဤရက်စွဲ၏ ရွှေစျေးကို အစားထိုးမလား?'))return;
+  if(i>=0)rows[i]=entry;else rows.push(entry);
+  rows.sort((a,b)=>b.date.localeCompare(a.date));
+  if(writeStore(DAILY_PRICE_KEY,rows)){$('recordsStatus').textContent='Daily gold price history သိမ်းပြီးပါပြီ။';renderDailyPrices();}else $('recordsStatus').textContent='မသိမ်းနိုင်ပါ။';
+});
+$('importRecordsBtn').addEventListener('click',async()=>{
+  const file=$('importRecordsFile').files[0];
+  if(!file){$('recordsStatus').textContent='JSON Backup file ရွေးပါ။';return;}
+  try{
+    const data=JSON.parse(await file.text());
+    if(!data||!Array.isArray(data.calculations)||!Array.isArray(data.customerDeposits)||!Array.isArray(data.dailyGoldPrices)||data.calculations.some(x=>!x||typeof x!=='object'||!x.snapshot)||data.customerDeposits.some(x=>!x||typeof x!=='object'||typeof x.customer!=='string')||data.dailyGoldPrices.some(x=>!x||typeof x.date!=='string'||!Number.isFinite(Number(x.price))))throw new Error('Invalid backup format');
+    if(!confirm('ဤစက်ရှိ History အားလုံးကို Backup ထဲရှိ မှတ်တမ်းများဖြင့် အစားထိုးမလား? ယခင်မှတ်တမ်းများကို အရင် Export လုပ်ထားပါ။'))return;
+    const backups=[CALC_HISTORY_KEY,CUSTOMER_DEPOSIT_KEY,DAILY_PRICE_KEY].map(k=>localStorage.getItem(k));
+    try{
+      [[CALC_HISTORY_KEY,data.calculations],[CUSTOMER_DEPOSIT_KEY,data.customerDeposits],[DAILY_PRICE_KEY,data.dailyGoldPrices]].forEach(([key,value])=>{
+        if(!writeStore(key,value))throw new Error('Unable to save '+key);
+      });
+    }catch(e){[CALC_HISTORY_KEY,CUSTOMER_DEPOSIT_KEY,DAILY_PRICE_KEY].forEach((key,i)=>{try{if(backups[i]===null)localStorage.removeItem(key);else localStorage.setItem(key,backups[i]);}catch(err){}});throw e;}
+    renderCalculationHistory();renderCustomerDeposits();renderDailyPrices();$('recordsStatus').textContent='Backup ပြန်သွင်းပြီးပါပြီ။';
+  }catch(e){$('recordsStatus').textContent='Backup Restore မအောင်မြင်ပါ: '+e.message;}
+});
+
+loadSavedPrice();$('base').addEventListener('input',savePrice);renderCalculationHistory();renderCustomerDeposits();renderDailyPrices();calc();converter();diamondCalc();updateDeposits();mixingCalculate();upgradeCalc();
+// Restore the visible Myanmar-weight carat conversion after browser draft reload.
+if($('caratConv').value.trim()!=='') showCaratMyanmarFromCarats(num('caratConv'),true);
+else if($('gramConv').value.trim()!=='') showCaratMyanmarFromCarats(num('gramConv')/GRAMS_PER_CARAT,true);
 </script></body></html>
