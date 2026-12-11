@@ -99,16 +99,494 @@ body.normal-text .deposit-row .deposit-result b{font-size:18px}
 .step-navigation button{min-width:140px;flex:1}
 .step-heading{padding:8px 4px 2px}
 .step-heading h2{font-size:23px;margin:5px 0 14px}
+
+/* Mixing calculator: compact purity/unit selectors and distinct results. */
+.mix-purity-entry{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;align-items:end}
+.mix-method-note{padding:10px 12px;border-radius:9px;background:#fff9ed;color:#5d4c32;margin-top:12px;border:1px solid #e8d8b7}
+.mix-error{background:#fff1ec;border:1px solid #dcb0a5;border-radius:9px;color:#8b3326;padding:10px 12px;margin:12px 0}
+.mix-fine-print{font-size:13px;color:#605747;margin-top:9px}
+.mix-mini-label{font-size:14px;color:#5c5246;font-weight:bold}
+@media(max-width:540px){.mix-purity-entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Compact joined purity field: e.g. [ 18 | K ] instead of two detached boxes. */
+.mix-purity-entry{
+  display:flex!important;align-items:stretch;gap:0!important;
+  border:1px solid #cfc2ab;border-radius:11px;overflow:hidden;
+  background:#fff;min-height:54px;
+}
+.mix-purity-entry:focus-within{outline:2px solid #bda879;outline-offset:1px}
+.mix-purity-entry input{
+  width:100%;min-width:0;flex:1 1 auto;border:0!important;
+  border-radius:0!important;box-shadow:none!important;outline:none!important;
+  font-variant-numeric:tabular-nums;
+}
+.mix-purity-entry select{
+  width:104px;flex:0 0 104px;min-width:0;
+  border:0!important;border-left:1px solid #ded4c4!important;
+  border-radius:0!important;background:#f6efe4;
+  font-weight:bold;text-align:center;text-align-last:center;
+  padding:10px 6px;
+}
+.mix-purity-help{font-size:14px;line-height:1.5;color:#635a4c;margin:0 0 15px}
+.conv-intro{margin:2px 0 16px}
+.conv-intro h2{font-size:24px;margin:0 0 5px}
+.conv-intro p{margin:0;color:#666054;font-size:14px}
+.conv-card{padding:22px!important}
+.conv-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:19px}
+.conv-heading h2{margin:0 0 3px;font-size:20px}
+.conv-heading p{color:#756d60;font-size:14px;margin:0;line-height:1.5}
+.conv-step{display:flex;flex:0 0 34px;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:#eee0c9;color:#5d4630;font-weight:bold;font-size:17px}
+.conv-card .field{margin:8px 0 12px}
+.conv-unit-input{display:flex;align-items:stretch;border:1px solid #d8d1c6;border-radius:10px;overflow:hidden;min-height:54px;background:#fff}
+.conv-unit-input:focus-within{outline:2px solid #bda879;outline-offset:1px}
+.conv-unit-input input{border:0!important;outline:none!important;flex:1 1 auto;min-width:0;width:100%;border-radius:0!important;box-shadow:none!important;font-variant-numeric:tabular-nums}
+.conv-unit-input span{display:flex;align-items:center;justify-content:center;min-width:49px;background:#f6efe4;color:#645441;font-size:16px;font-weight:700;border-left:1px solid #e5dbc9;padding:0 12px}
+.conv-answer{background:#f4ede1;border:1px solid #e5d8c4;border-radius:12px;padding:17px 18px;margin:14px 0 0}
+.conv-answer small{display:block;color:#73624b;font-size:13px;font-weight:600;margin-bottom:6px}
+.conv-answer strong{font-size:clamp(20px,3.6vw,29px);line-height:1.45;display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.conv-breakdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.conv-breakdown div{background:#faf8f4;border:1px solid #eee7dd;padding:10px 8px;border-radius:10px;text-align:center}
+.conv-breakdown small{display:block;font-size:12px;color:#6c6559}
+.conv-breakdown b{font-size:19px;display:block;font-variant-numeric:tabular-nums}
+.conv-parts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.conv-parts-grid input{text-align:center;font-variant-numeric:tabular-nums}
+.conv-ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.conv-rule{background:#fcf5e8;border:1px solid #e8d8b7;border-radius:10px;padding:12px;margin:12px 0 0;color:#685537;font-size:14px}
+.conv-footnote{color:#80776a;font-size:12px;text-align:center;margin:8px 0 20px}
+@media(max-width:620px){
+  .conv-card{padding:17px!important}
+  .conv-heading h2{font-size:18px}
+  .conv-heading p{font-size:13px}
+  .conv-parts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .conv-parts-grid .field{margin:4px 0}
+  .conv-breakdown{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .conv-breakdown div{padding:8px 3px}
+  .conv-breakdown b{font-size:16px}
+  .conv-ct-grid{grid-template-columns:1fr;gap:0}
+  .mix-purity-entry select{width:90px;flex-basis:90px}
+}
+
+
+/* Clear purity-change entry point and large touch-friendly mode selector. */
+.mix-fast-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff9ef}
+.mix-fast-entry strong{font-size:19px;color:#433622}
+.mix-fast-entry p{margin:5px 0 0;color:#6b6255;font-size:14px}
+.mix-fast-entry .primary-action{width:auto;min-width:220px;flex:0 0 auto}
+.mix-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.mix-mode-grid button{border:1.5px solid #d5c7b1;background:#fff;padding:16px 13px;text-align:left;border-radius:12px;color:#3b3226;min-height:88px}
+.mix-mode-grid button.active{border-color:#6b4b23;background:#f3e7d2;box-shadow:inset 0 0 0 1px #b79b70}
+.mix-mode-grid button strong{display:block;font-size:17px;margin-bottom:3px}
+.mix-mode-grid button small{display:block;font-size:13px;font-weight:normal;color:#6c6255}
+.mix-example-btn{display:block;margin:2px 0 15px;border:1px solid #d5c7b1;background:#fbf5eb;color:#644b28;border-radius:10px;padding:12px 14px;text-align:left;font-weight:bold;width:100%}
+.mix-example-btn:hover{background:#f0e2cf}
+@media(max-width:620px){.mix-fast-entry{flex-direction:column;align-items:stretch}.mix-fast-entry .primary-action{width:100%;min-width:0}.mix-mode-grid button{padding:12px 9px;min-height:104px}.mix-mode-grid button strong{font-size:15px}.mix-mode-grid button small{font-size:12px}}
+
+/* Result layout v2 — clear total first, concise price rows, optional weight details. */
+.result-clean{padding:0;overflow:hidden;background:#fff;border:1px solid #ded4c5;border-radius:15px;margin:8px 0 18px;box-shadow:0 3px 13px rgba(50,39,26,.05)}
+.result-clean-hero{background:#483b2c;color:#fffaf2;padding:21px 23px 24px}
+.result-clean-eyebrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;color:#e7d8c2;font-size:13px;font-weight:600;letter-spacing:.1px;margin-bottom:18px}
+.result-clean-purity{background:#685842;color:#f9f0e3;padding:5px 10px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:12px;font-weight:700;line-height:1.3}
+.result-clean-main-label{font-size:16px;font-weight:600;color:#f0e4d3;margin-bottom:5px}
+.result-clean-amount{font-size:clamp(31px,5vw,43px);line-height:1.3;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:#fff}
+.result-clean-subline{font-size:13px;color:#e2d1bc;margin-top:7px}
+.result-clean-content{padding:20px 23px 0}
+.result-clean-title{font-size:17px!important;color:#382e24!important;font-weight:700;margin:0 0 10px!important}
+.result-clean-price-list{margin:0 0 19px}
+.result-clean-price-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid #f0eae1}
+.result-clean-price-row span{flex:1 1 auto;font-size:14px;color:#60574c;line-height:1.4}
+.result-clean-price-row strong{flex:0 0 auto;text-align:right;font-size:17px;line-height:1.35;color:#30291f;font-variant-numeric:tabular-nums;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+.result-clean-minus strong{color:#835a43}
+.result-clean-final-weight{background:#f6f0e7;border:1px solid #e7dbca;border-radius:11px;padding:15px 17px 16px;margin:0 0 20px}
+.result-clean-final-top{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.result-clean-final-top span{font-size:14px;color:#5b4a36;font-weight:700}
+.result-clean-final-top small{font-size:13px;color:#827364;font-variant-numeric:tabular-nums}
+.result-clean-final-weight>strong{display:block;font-size:clamp(18px,3vw,24px);line-height:1.6;color:#372a1e;overflow-wrap:normal;word-break:keep-all;font-variant-numeric:tabular-nums}
+.result-clean-more{border-top:1px solid #e9e2d8;margin:0 -23px}
+.result-clean-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:13px 23px;font-size:15px;font-weight:700;color:#60472a;user-select:none;touch-action:manipulation}
+.result-clean-more summary::-webkit-details-marker{display:none}
+.result-clean-more summary:focus-visible{outline:3px solid #9b763c;outline-offset:-3px}
+.result-clean-more-indicator{width:26px;height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f1e8d9;font-size:21px;font-weight:400;color:#6c5336;line-height:1}
+.result-clean-more[open] .result-clean-more-indicator{font-size:0}
+.result-clean-more[open] .result-clean-more-indicator::after{content:'−';font-size:21px}
+.result-clean-details-inner{padding:1px 23px 21px;background:#fdfbf8}
+.result-clean-weight-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid #eee9e1;padding:13px 0}
+.result-clean-weight-row>span{font-size:14px;color:#645b50;flex:0 0 37%;line-height:1.6}
+.result-clean-weight-row>div{flex:1 1 60%;min-width:0;text-align:right}
+.result-clean-weight-row strong{display:block;color:#352b22;font-size:15px;line-height:1.7;font-weight:700;word-break:keep-all;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.result-clean-weight-row small{display:block;color:#82786b;font-size:13px;line-height:1.3;margin-top:3px;font-variant-numeric:tabular-nums}
+.result-clean-rate-row strong{font-size:16px}
+.result-clean-note{font-size:12px;color:#82796d;line-height:1.55;margin:12px 0 0;overflow-wrap:anywhere}
+body.normal-text .result-clean-hero{padding:17px 19px 21px}
+body.normal-text .result-clean-amount{font-size:clamp(28px,5vw,38px)}
+body.normal-text .result-clean-content{padding:17px 19px 0}
+body.normal-text .result-clean-more{margin:0 -19px}
+body.normal-text .result-clean-more summary{padding:12px 19px}
+body.normal-text .result-clean-details-inner{padding:1px 19px 18px}
+@media(max-width:600px){
+  .result-clean-hero{padding:19px 17px 22px}
+  .result-clean-content{padding:16px 17px 0}
+  .result-clean-eyebrow{margin-bottom:13px}
+  .result-clean-amount{font-size:clamp(29px,8vw,39px)}
+  .result-clean-price-row span{font-size:13px}
+  .result-clean-price-row strong{font-size:15px}
+  .result-clean-final-weight{padding:14px;margin-bottom:15px}
+  .result-clean-final-weight>strong{font-size:18px}
+  .result-clean-more{margin:0 -17px}
+  .result-clean-more summary{padding:12px 17px}
+  .result-clean-details-inner{padding:1px 17px 19px}
+  .result-clean-weight-row>span{flex-basis:34%;font-size:13px}
+  .result-clean-weight-row strong{font-size:14px}
+  body.normal-text .result-clean-hero{padding:17px 16px 20px}
+  body.normal-text .result-clean-content{padding:15px 16px 0}
+  body.normal-text .result-clean-more{margin:0 -16px}
+  body.normal-text .result-clean-more summary{padding:12px 16px}
+  body.normal-text .result-clean-details-inner{padding:1px 16px 18px}
+}
+@media(max-width:375px){
+  .result-clean-price-row{gap:6px}
+  .result-clean-price-row span{max-width:44%}
+  .result-clean-price-row strong{font-size:14px}
+  .result-clean-weight-row{gap:7px}
+  .result-clean-weight-row>span{flex-basis:29%}
+  .result-clean-weight-row strong{font-size:13px}
+}
+
+
+/* Prioritized jewellery results — intentionally single column and no equal-size metric cards. */
+.result-priority{margin:8px 0 18px;padding:0;overflow:hidden;border:1px solid #dcd1bf;background:#fff;border-radius:15px;box-shadow:0 2px 12px rgba(70,50,27,.05)}
+.rp-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:17px 19px;border-bottom:1px solid #eee6d9}
+.rp-heading h2{margin:0;font-size:20px;line-height:1.35;color:#332d24}
+.rp-purity{font-size:13px;font-weight:700;color:#5a432b;background:#f4ead8;border-radius:30px;padding:7px 11px}
+.rp-body{padding:10px 19px 21px}
+.rp-rate{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;padding:15px 0;border-bottom:1px solid #eee9e1}
+.rp-rate span{font-size:15px;color:#625b50;font-weight:600}
+.rp-rate strong{font-size:24px;color:#493720;font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rp-costs{padding:6px 0 11px}
+.rp-line{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0}
+.rp-line+ .rp-line{border-top:1px solid #f1ede5}
+.rp-line span{font-size:16px;color:#625b50}
+.rp-line strong{font-size:19px;color:#332a21;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rp-section-heading{font-size:13px;font-weight:800;letter-spacing:.1px;color:#817361;padding:12px 0 9px;border-top:1px solid #eae2d7}
+.rp-weight-list{display:grid;grid-template-columns:1fr;gap:10px}
+.rp-weight{padding:14px 15px;border:1px solid #e8dfd2;border-radius:11px;background:#fdfbf7;min-width:0}
+.rp-weight-emphasis{background:#f5eee3;border-color:#e3d3bd}
+.rp-weight-label{display:block;color:#60564a;font-size:14px;font-weight:700;line-height:1.5;margin-bottom:8px}
+.rp-weight strong{display:block;color:#30271e;font-size:19px;font-weight:800;line-height:1.6;word-break:keep-all;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.rp-weight small{display:block;margin-top:3px;color:#817666;font-size:13px;font-variant-numeric:tabular-nums}
+.rp-payment{background:#43372a;color:#fff;padding:19px 21px 23px}
+.rp-deposit-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:15px;border-bottom:1px solid rgba(255,255,255,.2)}
+.rp-deposit-line span{font-size:13px;color:#e3d2be;line-height:1.5}
+.rp-deposit-line strong{color:#fff3e1;font-size:16px;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rp-payment-label{font-size:16px;color:#e9dfd0;font-weight:700}
+.rp-payment-amount{font-size:clamp(30px,5.5vw,41px);font-weight:850;line-height:1.35;color:#fff;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rp-payment-note{font-size:12px;color:#e2d4c2;line-height:1.6;margin-top:5px}
+.rp-more{border-top:1px solid #eee5d9}
+.rp-more summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:9px;padding:16px 19px;font-weight:700;font-size:14px;color:#66523b;cursor:pointer;min-height:53px;touch-action:manipulation}
+.rp-more summary::-webkit-details-marker{display:none}
+.rp-more summary>span{font-size:20px;line-height:1.0;transition:transform .15s}
+.rp-more[open] summary>span{transform:rotate(180deg)}
+.rp-more summary:focus-visible{outline:2px solid #866c4e;outline-offset:-3px}
+.rp-more-body{padding:0 19px 20px;background:#fdfbf8}
+.rp-more-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ede6db}
+.rp-more-row>span{flex:0 0 39%;color:#685f53;font-size:13px;line-height:1.5}
+.rp-more-row>div{flex:1;min-width:0;text-align:right}
+.rp-more-row strong{display:block;font-size:14px;line-height:1.65;color:#342b21;word-break:keep-all;font-variant-numeric:tabular-nums}
+.rp-more-row small{display:block;color:#837a6c;font-size:12px;line-height:1.5;margin-top:2px}
+.rp-explanation{font-size:12px;color:#81776a;line-height:1.6;margin:11px 0 0;overflow-wrap:anywhere}
+body.normal-text .rp-heading{padding:15px 17px}
+body.normal-text .rp-body{padding:8px 17px 18px}
+body.normal-text .rp-payment{padding:18px 19px 22px}
+body.normal-text .rp-more summary{padding:15px 17px}
+body.normal-text .rp-more-body{padding:0 17px 18px}
+@media (max-width:600px){
+ .rp-heading{padding:15px 15px}
+ .rp-heading h2{font-size:18px}
+ .rp-purity{font-size:12px}
+ .rp-body{padding:6px 15px 18px}
+ .rp-rate{align-items:flex-start;flex-direction:column;gap:2px;padding:13px 0}
+ .rp-rate span{font-size:14px}
+ .rp-rate strong{font-size:22px}
+ .rp-line{padding:9px 0}
+ .rp-line span{font-size:14px}
+ .rp-line strong{font-size:17px}
+ .rp-weight{padding:13px 13px}
+ .rp-weight strong{font-size:17px}
+ .rp-payment{padding:18px 17px 21px}
+ .rp-payment-amount{font-size:clamp(29px,8vw,39px)}
+ .rp-more summary{padding:14px 15px}
+ .rp-more-body{padding:0 15px 18px}
+ body.normal-text .rp-heading{padding:14px 14px}
+ body.normal-text .rp-body{padding:6px 14px 17px}
+ body.normal-text .rp-payment{padding:17px 16px 20px}
+}
+@media(max-width:350px){.rp-more-row{gap:7px}.rp-more-row>span{flex-basis:34%}.rp-more-row strong{font-size:13px}}
+
+
+/* Three clear gold-mixing workflows. One panel visible at a time. */
+.mix-mode-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mix-mode-grid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;gap:6px;min-height:132px;padding:15px}
+.mix-mode-grid button strong{font-size:16px;line-height:1.45;margin:0}
+.mix-mode-grid button small{font-size:13px;line-height:1.45}
+.mix-mode-index{display:inline-flex;align-items:center;justify-content:center;min-width:29px;height:29px;border-radius:8px;background:#f1ece3;color:#705b3d;font-size:13px;font-weight:800}
+.mix-mode-grid button.active .mix-mode-index{background:#5d4630;color:#fff}
+.mix-panel-heading{margin-bottom:13px}
+.mix-panel-heading h2{margin-bottom:6px}
+.mix-panel-heading p{margin:0;color:#695f52;font-size:14px;line-height:1.55}
+.mix-key-result{background:#f1e8d8;border:1px solid #dfd1b7;border-radius:14px;padding:20px;margin-top:12px}
+.mix-key-result .big{overflow-wrap:anywhere;line-height:1.4;font-size:clamp(24px,5.5vw,36px)}
+.mix-key-result .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:720px){
+ .mix-mode-grid{grid-template-columns:1fr}
+ .mix-mode-grid button{min-height:0;display:grid;grid-template-columns:29px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;padding:12px 14px}
+ .mix-mode-index{grid-column:1;grid-row:1 / span 2}
+ .mix-mode-grid button strong{grid-column:2;grid-row:1;font-size:15px}
+ .mix-mode-grid button small{grid-column:2;grid-row:2;font-size:12px}
+}
+@media(max-width:370px){.mix-key-result .metrics{grid-template-columns:1fr}}
+
+/* ===== Shop UI system v3: visual-only overhaul, formulas unchanged ===== */
+:root{--surface:#fff;--page:#f5f7f8;--ink:#172b3b;--muted:#60717d;--line:#e1e7eb;--navy:#234c67;--navy-dark:#19384e;--tint:#edf4f8;--gold:#ab8754;--gold-pale:#fcf8f0;--soft-shadow:0 2px 12px rgba(17,45,65,.045)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body,body.normal-text{background:var(--page);color:var(--ink);font-family:'Noto Sans Myanmar','Myanmar Text',ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px 14px!important}
+header>.wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;max-width:1060px!important}
+header .wrap>div:first-child{display:none}
+header h1,body.normal-text header h1{font-size:clamp(18px,2.4vw,25px)!important;font-weight:800;letter-spacing:-.4px;margin:0;line-height:1.4;color:var(--ink)}
+header h1::before{content:'SHP';display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:38px;margin-right:11px;border-radius:11px;background:var(--navy-dark);color:#fff;font-size:12px;letter-spacing:1px}
+.text-size-control{margin:0;gap:6px;flex-shrink:0}
+.text-size-control span{font-size:11px;color:var(--muted);margin-right:3px}
+.text-size-control button,.text-size-control button[aria-pressed="true"]{font-size:12px;min-height:33px;padding:6px 10px;border-radius:8px;line-height:1.25}
+.text-size-control button{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.text-size-control button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1060px;padding:0 20px 40px}
+.tabs{position:sticky;top:0;z-index:35;display:flex;flex-wrap:nowrap;gap:4px;padding:11px 0;margin:0 0 17px;border-bottom:1px solid var(--line);background:var(--page);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,body.normal-text .tabs button{flex:0 0 auto;min-height:40px;padding:9px 15px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap;line-height:1.4;scroll-snap-align:start}
+.tabs button:hover{background:#e8eff3;color:var(--ink)}
+.tabs button.active,body.normal-text .tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 2px 5px rgba(21,62,90,.13)}
+.tabpane{animation:pageFade .12s ease-out}
+@keyframes pageFade{from{opacity:.82}to{opacity:1}}
+.card,body.normal-text .card{padding:19px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--soft-shadow);background:var(--surface);margin-bottom:15px}
+.card h2,.card h3,.step-heading h2{color:var(--ink);font-weight:750;line-height:1.45}
+.card h2{font-size:18px;margin:0 0 14px}
+.card h3{font-size:16px;margin:16px 0 10px}
+label,body.normal-text label{font-size:13px;font-weight:700;color:#455866;line-height:1.45;margin-bottom:7px}
+input,select,body.normal-text input,body.normal-text select{background:#fff;color:#152e40;border:1px solid #cbd6dd;border-radius:10px;font-size:16px;min-height:48px;padding:11px 12px;outline:none}
+input:focus,select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(35,76,103,.13)}
+input::placeholder{color:#9aa8ae}
+button:focus-visible,summary:focus-visible{outline:3px solid #6b9db7;outline-offset:3px}
+button{transition:background .1s,border-color .1s}
+.method{gap:7px;flex-wrap:nowrap}
+.method button,body.normal-text .method button{font-size:14px;min-height:43px;padding:9px 11px;background:#fff;border:1px solid #cdd9df;border-radius:9px;color:#516675;font-weight:700;line-height:1.4}
+.method button.active,body.normal-text .method button.active{background:var(--tint);border-color:var(--navy);color:var(--navy-dark)}
+.secondary-action,.primary-action,body.normal-text .primary-action,body.normal-text .secondary-action{min-height:45px;padding:10px 15px;border-radius:10px;font-size:14px;font-weight:750}
+.secondary-action{background:#fff;border:1px solid #ced8de;color:var(--navy)}
+.primary-action{background:var(--navy);border-color:var(--navy);color:white}
+.primary-action:hover{background:var(--navy-dark)}
+.note{font-size:12px;line-height:1.6;border:1px solid #e8dfd0;background:var(--gold-pale);color:#725c41}
+.muted{color:var(--muted)}
+.field{margin:8px 0 12px}
+.four{gap:8px}
+.four .field{margin:7px 0}
+.four label{font-size:12px}
+.four input{padding:9px 8px;text-align:center;font-variant-numeric:tabular-nums}
+.grid{gap:12px}
+.big{font-variant-numeric:tabular-nums}
+/* Main calculator: compact action bar and cleaner input cards */
+#calcStepOne>.card:first-child{max-width:100%;padding:16px 19px}
+#calcStepOne>.card:first-child .field{max-width:490px;margin-bottom:2px}
+#calcStepOne>.card:first-child h2{font-size:15px;margin-bottom:8px}
+#base{font-size:21px;font-weight:750;font-variant-numeric:tabular-nums}
+.mix-fast-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 17px!important;background:var(--tint)!important}
+.mix-fast-entry strong{font-size:14px;color:var(--navy-dark)}
+.mix-fast-entry p{font-size:12px;color:var(--muted);margin:2px 0 0;line-height:1.5}
+.mix-fast-entry .primary-action{width:auto;min-width:170px}
+#clearAllFieldsBtn{border-color:#e4d7d4!important;color:#956359!important;background:#fff}
+#calcStepOne>.card[style*="display:flex"]{margin-bottom:13px!important;padding:10px 16px!important;background:transparent;border:0;box-shadow:none}
+#calcStepOne>.card[style*="display:flex"] strong{font-size:14px}
+.stone-row{background:#fbfdff;border:1px solid var(--line);border-radius:11px;padding:13px}
+.stone-row .method button{font-size:12px;min-height:40px;padding:8px 4px}
+.stone-total{background:var(--tint);color:var(--navy);font-size:13px}
+.stone-total b{font-size:16px}
+/* Preserve shop-facing result hierarchy; modern color palette */
+.result-priority{border:1px solid var(--line);background:#fff;box-shadow:var(--soft-shadow);border-radius:16px}
+.rp-heading{border-color:var(--line)}
+.rp-heading h2{color:var(--ink)}
+.rp-purity{background:var(--tint);color:var(--navy)}
+.rp-rate strong,.rp-line strong,.rp-weight strong{color:var(--ink)}
+.rp-weight,.rp-weight-emphasis{background:#f8fafb;border-color:var(--line)}
+.rp-payment{background:var(--navy-dark)}
+.rp-payment-amount{letter-spacing:-.4px}
+/* Gold-mixing hub: task-first, minimal chrome */
+#mixing>.mix-hub{padding:17px 19px;margin-bottom:12px}
+.mix-hub>h2{font-size:20px;margin:0 0 2px}
+.mix-hub>.mix-purity-help{font-size:12px;margin:0 0 13px;color:var(--muted)}
+.mix-hub>label{margin:0 0 8px;font-size:12px}
+.mix-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.mix-mode-grid button{display:grid;grid-template-columns:27px 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;gap:0 7px;min-height:72px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-align:left}
+.mix-mode-grid button:hover{border-color:#b9c9d2;background:#f8fafb}
+.mix-mode-grid button.active{background:var(--tint);border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.mix-mode-index{grid-column:1;grid-row:1 / span 2;width:26px;height:26px;min-width:26px;font-size:12px;border-radius:8px;background:#e8eef1;color:var(--navy)}
+.mix-mode-grid button.active .mix-mode-index{background:var(--navy);color:#fff}
+.mix-mode-grid button strong{grid-column:2;grid-row:1;font-size:13px;line-height:1.5;font-weight:750;margin:0}
+.mix-mode-grid button small{grid-column:2;grid-row:2;font-size:11px;line-height:1.35;color:var(--muted);margin:0}
+.mix-hub>label[style]{margin-top:13px!important}
+.mix-hub>.method{max-width:350px}
+.mix-hub>.method button{flex:1;min-height:39px;font-size:13px}
+.mix-help{margin-top:7px}
+.mix-help summary,.workflow-note summary,.conv-breakdown-details summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--navy);padding:7px 0;user-select:none}
+.mix-help .mix-method-note{font-size:12px;line-height:1.55;padding:10px 12px;background:#f7fafb;color:#536675;border:1px solid var(--line);margin:0}
+#mixing>div[id$="Panel"]>.card{margin-bottom:10px}
+#mixing>div[id$="Panel"] .card h2{font-size:17px;margin:0 0 12px}
+.mix-panel-heading{margin:0 0 12px}
+.mix-panel-heading h2{margin-bottom:4px!important}
+.mix-panel-intro{display:none}
+#mixing h3{font-size:14px;margin:14px 0 9px}
+.mix-purity-entry{border:1px solid #cbd6dd;background:#fff;border-radius:10px;min-height:48px}
+.mix-purity-entry:focus-within{border-color:var(--navy);outline:0;box-shadow:0 0 0 3px rgba(35,76,103,.12)}
+.mix-purity-entry input{min-height:46px;font-weight:650;font-size:18px!important}
+.mix-purity-entry select{width:88px;flex-basis:88px;background:var(--tint);border-left:1px solid var(--line)!important;font-size:13px!important}
+.mix-example-btn{display:block;width:auto;max-width:100%;min-height:38px!important;margin-bottom:12px!important;font-size:12px!important;padding:7px 10px!important;background:#f6fafc!important;border-color:var(--line)!important;color:var(--navy)!important;text-align:left}
+#mixing .method button{min-height:41px;font-size:13px}
+#mixing .four{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#mixing .four input{min-height:45px;text-align:center}
+#mixing .field{margin:8px 0 10px}
+#mixing .mix-error{font-size:12px;margin:8px 0}
+#mixing .result,#mixing .mix-key-result{padding:18px!important;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--soft-shadow);margin:0!important}
+#mixing .result>.muted:first-child,#mixing .mix-key-result>.muted:first-child{font-size:13px;color:var(--muted);font-weight:750}
+#mixing .result>.big,#mixing .mix-key-result>.big{font-size:clamp(25px,3.8vw,33px);line-height:1.65;color:var(--navy-dark);margin:7px 0 2px;word-break:keep-all;overflow-wrap:normal}
+#mixing .result>.big+.muted,#mixing .mix-key-result>.big+.muted{font-size:12px;color:var(--muted)}
+#mixing .metrics,#mixing .mix-key-result .metrics{display:grid;grid-template-columns:1fr;gap:0;margin:14px 0 2px;border-top:1px solid var(--line)}
+#mixing .metric{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:baseline;gap:3px 8px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff}
+#mixing .metric small:first-child{grid-column:1;grid-row:1 / span 2;font-size:12px;line-height:1.5;color:var(--muted)}
+#mixing .metric b{grid-column:2;grid-row:1;text-align:right;font-size:15px;color:var(--ink);margin:0;line-height:1.65;overflow-wrap:normal;word-break:keep-all}
+#mixing .metric small:last-child:not(:first-child){grid-column:2;grid-row:2;text-align:right;font-size:11px;line-height:1.4;color:var(--muted)}
+#mixing .mix-fine-print,#mixPercent,#upgradeStatus,#pureLeftDetail{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px}
+.workflow-note{padding:4px 7px 0}
+.workflow-note>.note{margin:2px 0 7px;padding:11px;font-size:12px}
+@media (min-width:800px){
+ #mixing>div[id$="Panel"]:not(.hidden){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start;gap:0 15px}
+ #mixing>div[id$="Panel"]>.card{grid-column:1;grid-row:1 / span 2}
+ #mixing>div[id$="Panel"]>.result,#mixing>div[id$="Panel"]>.mix-key-result{grid-column:2;grid-row:1;position:sticky;top:81px}
+ #mixing>div[id$="Panel"]>.workflow-note{grid-column:2;grid-row:2}
+}
+/* Converter: keep one clear result, expand optional parts */
+#convert{gap:0 16px}
+.conv-intro h2{font-size:21px;margin-bottom:4px}
+.conv-intro p{font-size:12px}
+.conv-card{padding:19px!important}
+.conv-heading{align-items:center;gap:9px;margin-bottom:13px}
+.conv-heading h2{font-size:17px;margin:0}
+.conv-step{width:29px;height:29px;flex-basis:29px;font-size:13px;border-radius:9px;background:var(--tint);color:var(--navy)}
+.conv-unit-input{min-height:48px;border-color:#cbd6dd}
+.conv-unit-input input{min-height:46px!important}
+.conv-unit-input span{background:var(--tint);color:var(--navy)}
+.conv-answer{background:var(--tint)!important;border-color:#dbe8ef!important;color:var(--navy-dark)!important;border-radius:11px!important;padding:14px!important;margin-top:13px!important}
+.conv-answer strong{font-size:clamp(20px,3.3vw,26px)!important;color:var(--navy-dark)!important;line-height:1.5}
+.conv-breakdown-details{margin:8px 0 0}
+.conv-breakdown{margin-top:7px}
+.conv-rule{font-size:12px;line-height:1.6}
+.conv-footnote{font-size:11px;color:var(--muted);line-height:1.6}
+@media(min-width:800px){#convert.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#convert>.conv-intro,#convert>.conv-footnote{grid-column:1/-1}#convert>.conv-card:nth-of-type(3){grid-column:1/-1}}
+/* Price->weight, diamond results & records: align with the same system */
+#reverse>.card{max-width:680px}
+#reverse .result,#diamond .result{background:var(--tint);border:1px solid #dbe8ef;border-radius:12px;padding:18px;margin-top:17px}
+#reverse .result .big,#diamond .result .big{color:var(--navy-dark);font-size:clamp(27px,4vw,35px);line-height:1.5;margin:5px 0}
+#reverse .result .muted,#diamond .result .muted{color:var(--muted)!important;font-size:13px}
+#diamond .metrics{gap:8px}
+#diamond .metric{background:#fff;border-color:var(--line)}
+#diamond .metric small{font-size:12px}
+#diamond .metric b{font-size:16px}
+#records>.card h2{font-size:17px}
+#records .record-item{border-color:var(--line);gap:10px;padding:12px 0}
+#records .record-item strong{font-size:14px;color:var(--ink)}
+#records .record-item small{font-size:12px;color:var(--muted)}
+#records .record-actions button{background:#f9fbfc;border-color:var(--line);color:var(--navy);border-radius:8px;min-height:36px;font-size:12px}
+#records button{max-width:100%}
+#records input[type=file]{padding:10px;min-height:0;font-size:12px}
+/* Deposit step */
+.step-heading h2{font-size:21px}
+.deposit-row{background:#fbfdff;border-color:var(--line)}
+.deposit-row .deposit-result{background:var(--tint);color:var(--navy-dark)}
+.deposit-row .deposit-result b{font-size:21px}
+#depositStep .result{background:var(--tint);border-color:#dbe8ef}
+#depositStep .result>.big{color:var(--navy-dark)}
+/* Responsive: four sensible weight columns, not two oversized stacked rows */
+@media(max-width:720px){
+ header{padding:13px 15px!important}
+ header .wrap{gap:10px}
+ header h1,body.normal-text header h1{font-size:17px!important}
+ header h1::before{width:34px;height:32px;margin-right:8px;border-radius:8px;font-size:10px}
+ .text-size-control span{display:none}
+ .text-size-control button{min-height:31px;padding:5px 8px;font-size:11px}
+ main{padding:0 13px 28px}
+ .tabs{margin:0 -13px 13px;padding:9px 13px;gap:4px}
+ .tabs button,body.normal-text .tabs button{font-size:12px;min-height:37px;padding:8px 11px}
+ .card,body.normal-text .card{padding:15px;margin-bottom:11px;border-radius:13px}
+ .card h2{font-size:17px;margin-bottom:11px}
+ .grid{grid-template-columns:1fr;gap:0}
+ #calcStepOne>.grid{gap:0}
+ .four{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .four label{font-size:11px}
+ .four input{min-height:43px;padding:8px 3px;font-size:16px}
+ #mixing>.mix-hub{padding:14px 13px;margin-bottom:11px}
+ .mix-hub>h2{font-size:18px}
+ .mix-mode-grid{grid-template-columns:1fr;gap:5px}
+ .mix-mode-grid button{min-height:52px;grid-template-columns:27px minmax(0,1fr);grid-template-rows:auto;align-content:center;padding:8px 10px;gap:0 9px}
+ .mix-mode-index{grid-column:1;grid-row:1;width:25px;height:25px;min-width:25px}
+ .mix-mode-grid button strong{grid-column:2;grid-row:1;font-size:13px}
+ .mix-mode-grid button small{display:none}
+ .mix-hub>.method{max-width:none}
+ .mix-hub>.method button{font-size:13px!important;min-height:38px}
+ #mixing>div[id$="Panel"] .card h2{font-size:16px;margin-bottom:12px}
+ #mixing .mix-purity-entry select{width:80px;flex-basis:80px}
+ #mixing .four{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #mixing .four input{font-size:16px;min-height:43px}
+ #mixing .result,#mixing .mix-key-result{padding:15px!important}
+ #mixing .result>.big,#mixing .mix-key-result>.big{font-size:clamp(24px,6.5vw,30px)}
+ #mixing .metric{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
+ #mixing .metric small:first-child{font-size:11px}
+ #mixing .metric b{font-size:14px}
+ #mixing .metric small:last-child:not(:first-child){font-size:11px}
+ .mix-fast-entry{gap:9px;flex-wrap:wrap}
+ .mix-fast-entry p{display:none}
+ .mix-fast-entry .primary-action{min-width:0;width:100%;font-size:13px}
+ #calcStepOne>.card[style*="display:flex"]{padding:7px 3px!important;gap:6px}
+ #calcStepOne>.card[style*="display:flex"] strong{font-size:12px}
+ #clearAllFieldsBtn{font-size:12px!important;min-height:35px;padding:7px 9px!important}
+ .conv-card{padding:15px!important}
+ #diamond .metric b{font-size:14px}
+ #records .record-actions{gap:5px}
+}
+@media(max-width:360px){
+ main{padding:0 10px 25px}.tabs{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
+ .mix-hub>.mix-purity-help{display:none}
+ .mix-mode-grid button strong{font-size:12px}
+ #mixing .metric b{font-size:13px}
+ .rp-weight strong{font-size:16px}
+}
+/* Respect OS reduced-motion settings. */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}.tabpane{animation:none}}
+
+/* Final polish: keep number inputs keyboard-first; preserve large vs normal choice. */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+body.normal-text .card h2{font-size:16px}
+body.normal-text .card h3{font-size:14px}
+body.normal-text label{font-size:12px}
+body.normal-text #mixing .card h2{font-size:15px}
+body.normal-text .result-priority .rp-payment-amount{font-size:clamp(28px,5vw,39px)}
+@media(max-width:720px){body.normal-text .card h2{font-size:15px}body.normal-text #mixing .mix-mode-grid button strong{font-size:12px}}
 </style></head>
 <body>
 <header><div class="wrap"><div style="color:#8b672d;font-size:11px;letter-spacing:2px">ရွှေထည်နှင့် ရတနာလုပ်ငန်းသုံး ကိရိယာ</div><h1>Saung Htee Phyu Gold Calculator</h1><div aria-label="Text size" class="text-size-control" role="group"><span>စာလုံးအရွယ်အစား / Text size</span><button aria-pressed="false" id="normalTextBtn" type="button">ပုံမှန် / Normal</button><button aria-pressed="true" id="largeTextBtn" type="button">ကြီး / Large</button></div></div></header>
 <main>
-<div class="tabs"><button class="active" data-tab="calc" type="button">ရွှေတွက်စက်</button><button data-tab="convert" type="button">အလေးချိန်ပြောင်းစက်</button><button data-tab="mixing" type="button">ရွှေပဲရည်စပ်တွက်စက်</button><button data-tab="reverse" type="button">စျေးနှုန်းမှ အလေးချိန်တွက်စက်</button><button data-tab="diamond" type="button">စိန်လုံးစီးတွက်စက်</button><button data-tab="records" type="button">မှတ်တမ်းများ</button></div>
+<div class="tabs"><button class="active" data-tab="calc" type="button">ရွှေတွက်စက်</button><button data-tab="convert" type="button">အလေးချိန်</button><button data-tab="mixing" type="button">ပဲရည်စပ်</button><button data-tab="reverse" type="button">စျေးမှချိန်</button><button data-tab="diamond" type="button">စိန်လုံးစီး</button><button data-tab="records" type="button">မှတ်တမ်း</button></div>
 <section class="tabpane active" id="calc">
 <div id="calcStepOne">
 <div class="card"><h2>၁၆ ပဲရည် ရွှေစျေးနှုန်း</h2><div class="field"><label>၁၆ ပဲရည် ရွှေတစ်ကျပ်သားစျေးနှုန်း (ကျပ်)</label><input id="base" min="0" type="number" value="5000000"/></div></div>
+<div class="card mix-fast-entry"><div><strong>လက်ကျန်ရွှေ ပဲရည်ပြောင်းရန်</strong><p>24K ဖြစ်ဖြစ် အခြားပဲရည်ဖြစ်ဖြစ် — ရှိပြီးသားရွှေကို ပဲရည်လျှော့ / မြှင့်တွက်ရန်</p></div><button class="primary-action" id="openPurityChangeBtn" type="button">ပဲရည်ပြောင်းတွက်ရန် →</button></div>
 <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong>လုပ်ဆောင်နေသောတွက်ချက်မှု</strong></div><button class="secondary-action" id="clearAllFieldsBtn" style="border-color:#b75b4b;color:#8b3326" type="button">အချက်အလက်အားလုံး ရှင်းရန်</button></div>
-
 <div class="grid">
 <div class="card"><h2>ရွှေ ပဲရည်</h2><div class="field"><label>ပဲရည်</label><select id="level"></select></div><label>စျေးတွက်နည်း</label><div class="method"><button class="active" id="outside" type="button">အပြင်စပ်</button><button id="inside" type="button">အတွင်းစပ်</button></div></div>
 <div class="card"><h2>ရွှေထည်၏ စုစုပေါင်းအလေးချိန်</h2><div class="method"><button class="active" id="grossMM" type="button">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button id="grossGramMode" type="button">Gram</button></div>
@@ -126,13 +604,61 @@ body.normal-text .deposit-row .deposit-result b{font-size:18px}
 <div class="four" id="profitMM"><div class="field"><label>ကျပ်</label><input id="pk" min="0" type="number" value=""/></div><div class="field"><label>ပဲ</label><input id="pp" min="0" type="number" value=""/></div><div class="field"><label>ရွေး</label><input id="py" min="0" type="number" value=""/></div><div class="field"><label>ပွိုင့်</label><input id="ppt" min="0" step="any" type="number" value=""/></div></div>
 <div class="field hidden" id="profitG"><label>ထပ်ပေါင်းမည့် အလေးချိန် (ဂရမ်)</label><input id="pg" min="0" step="any" type="number" value=""/></div>
 </div>
-<div class="result"><div class="muted" style="color:#706a60">စုစုပေါင်းကျသင့်ငွေ (ရွှေဖိုး + ကျောက်ဖိုး)</div><div class="big" id="value">MMK 0</div><div class="muted" id="summary" style="color:#706a60"></div><p class="muted" id="depositCreditNote" style="margin-top:10px"></p><div class="metrics">
-<div class="metric"><small>ရွှေဖိုး (စရန်ငွေမနှုတ်မီ)</small><b id="goldValueOut">—</b></div><div class="metric"><small>စရန်ငွေ ရွှေတန်ဖိုး (ယနေ့စျေး)</small><b id="depositCreditOut">—</b></div><div class="metric"><small>စရန်ငွေနှုတ်ပြီး ကျန်ရွှေဖိုး</small><b id="goldBalanceOut">—</b></div><div class="metric"><small>ကျောက်ဖိုး</small><b id="stonePriceOut">—</b></div>
-<div class="metric"><small>Gold price per Kyattha at selected ပဲရည်</small><b id="levelPrice">—</b></div><div class="metric"><small>ရွှေထည်စုစုပေါင်းအလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="grossGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="grossMyanmarOut">—</b></div></div>
-<div class="metric"><small>ကျောက်အလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="stoneGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="stoneMyanmarOut">—</b></div></div>
-<div class="metric"><small>ကျောက်နှုတ်ပြီး ကျန်သောအလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="afterStoneGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="afterStoneMyanmarOut">—</b></div></div>
-<div class="metric"><small>လက်ခအတွက် ထပ်ပေါင်းသောအလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="profitGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="profitMyanmarOut">—</b></div></div>
-<div class="metric"><small>စရန်ငွေမနှုတ်မီ နောက်ဆုံးရွှေအလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="finalGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="finalMyanmarOut">—</b></div></div><div class="metric"><small>စရန်ငွေအဖြစ် ရွှေအလေးချိန်နှုတ်ရန် (Gram)</small><div class="weight-line gram-line"><b id="depositDeductGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="depositDeductMyanmarOut">—</b></div></div><div class="metric"><small>စရန်ငွေနှုတ်ပြီး ကျန်ရှိသော ရွှေအလေးချိန် (Gram)</small><div class="weight-line gram-line"><b id="netFinalGramOut">—</b></div><div class="weight-line myanmar-line"><small>ကျပ် · ပဲ · ရွေး · ပွိုင့်</small><b id="netFinalMyanmarOut">—</b></div></div><div class="metric"><small>Selected ပဲရည် / method</small><b id="levelOut">—</b></div></div></div>
+<!-- Priority results: shop-facing essentials, in the requested order. -->
+<section aria-label="တွက်ချက်မှု ရလဒ်" class="result result-priority">
+<div class="rp-heading">
+<h2>တွက်ချက်မှု ရလဒ်</h2>
+<span class="rp-purity" id="levelOut">—</span>
+</div>
+<div class="rp-body">
+<div aria-label="ပဲရည်အလိုက် ရွှေစျေး" class="rp-rate">
+<span>ပဲရည်အလိုက် ၁ ကျပ်သားစျေး</span>
+<strong id="levelPrice">—</strong>
+</div>
+<div class="rp-costs">
+<div class="rp-line"><span>ရွှေဖိုး</span><strong id="goldValueOut">—</strong></div>
+<div class="rp-line"><span>ကျောက်ဖိုး</span><strong id="stonePriceOut">—</strong></div>
+</div>
+<div class="rp-section-heading">အလေးချိန်</div>
+<div class="rp-weight-list">
+<div class="rp-weight">
+<span class="rp-weight-label">ကျောက်အလေးချိန်</span>
+<strong id="stoneMyanmarOut">—</strong>
+<small id="stoneGramOut">—</small>
+</div>
+<div class="rp-weight">
+<span class="rp-weight-label">ကျောက်မပါရွှေချိန်</span>
+<strong id="afterStoneMyanmarOut">—</strong>
+<small id="afterStoneGramOut">—</small>
+</div>
+<div class="rp-weight rp-weight-emphasis">
+<span class="rp-weight-label">အလျော့ပါ ကျောက်မပါရွှေချိန်</span>
+<strong id="finalMyanmarOut">—</strong>
+<small id="finalGramOut">—</small>
+</div>
+</div>
+</div>
+<div aria-live="polite" class="rp-payment">
+<div class="rp-deposit-line hidden" id="depositCreditRow">
+<span>စရန်ငွေဖြင့် နှုတ်ထားသော ရွှေဖိုး</span><strong id="depositCreditOut">—</strong>
+</div>
+<div class="rp-payment-label" id="payableLabel">စုစုပေါင်း ကျသင့်ငွေ</div>
+<div class="rp-payment-amount" id="value">ကျပ် 0</div>
+<div class="rp-payment-note" id="payableExplanation">ရွှေဖိုး + ကျောက်ဖိုး</div>
+</div>
+<details class="rp-more">
+<summary>အခြားအလေးချိန်နှင့် စရန်ငွေ အသေးစိတ် <span aria-hidden="true">⌄</span></summary>
+<div class="rp-more-body">
+<div class="rp-more-row"><span>ရွှေထည် စုစုပေါင်း</span><div><strong id="grossMyanmarOut">—</strong><small id="grossGramOut">—</small></div></div>
+<div class="rp-more-row"><span>အလျော့ / လက်ခအတွက် ထပ်ပေါင်းထားသောအလေးချိန်</span><div><strong id="profitMyanmarOut">—</strong><small id="profitGramOut">—</small></div></div>
+<div class="rp-more-row"><span>စရန်ငွေ ရွှေချိန်နှုတ်</span><div><strong id="depositDeductMyanmarOut">—</strong><small id="depositDeductGramOut">—</small></div></div>
+<div class="rp-more-row"><span>စရန်ငွေ နှုတ်ပြီးကျန်သော ရွှေချိန်</span><div><strong id="netFinalMyanmarOut">—</strong><small id="netFinalGramOut">—</small></div></div>
+<div class="rp-more-row"><span>စရန်ငွေ နှုတ်ပြီးကျန်သော ရွှေဖိုး</span><div><strong id="goldBalanceOut">—</strong></div></div>
+<p class="rp-explanation" id="depositCreditNote"></p>
+<p class="rp-explanation" id="summary"></p>
+</div>
+</details>
+</section>
 <div class="card" id="myansanHandoff">
 <h2>MyanSan POS သို့ အရောင်းအချက်အလက် ကူးယူရန်</h2>
 <div class="field"><label>Customer / Item မှတ်ချက် (ရွေးချယ်နိုင်သည်)</label><input id="handoffNote" placeholder="ဥပမာ - Customer name / ရွှေလက်စွပ်" type="text"/></div>
@@ -140,15 +666,14 @@ body.normal-text .deposit-row .deposit-result b{font-size:18px}
 <button class="primary-action" id="copyMyanSanBtn" type="button">MyanSan POS အတွက် အချက်အလက် ကူးယူရန်</button>
 <div class="muted" id="handoffStatus" style="margin-top:10px">တွက်ချက်မှုများကို ဤစက်တွင် အလိုအလျောက်သိမ်းဆည်းထားမည်။</div>
 </div>
-
 <div class="card step-navigation"><button class="primary-action" id="continueToDepositBtn" type="button">ဆက်ရန် →</button></div>
 </div>
-<div id="depositStep" class="hidden">
-  <div class="step-heading"><div class="muted">အဆင့် ၂ / ၂</div><h2>စရန်ငွေ</h2></div>
+<div class="hidden" id="depositStep">
+<div class="step-heading"><div class="muted">အဆင့် ၂ / ၂</div><h2>စရန်ငွေ</h2></div>
 <div class="card" id="customerDeposits">
 <h2>Customer Deposit — စရန်ငွေ</h2>
 <div class="field"><label>Customer အမည် (Deposit History အတွက်)</label><input id="depositCustomerName" placeholder="Customer အမည်ထည့်ပါ" type="text"/></div>
-<div class="field"><label>Receipt / Item name (History & MyanSan)</label><input id="depositReceiptName" placeholder="Receipt / item name" type="text"/></div><div id="depositList"></div>
+<div class="field"><label>Receipt / Item name (History &amp; MyanSan)</label><input id="depositReceiptName" placeholder="Receipt / item name" type="text"/></div><div id="depositList"></div>
 <button class="secondary-action" id="addDepositBtn" type="button">＋ စရန်ငွေ ထပ်ထည့်ရန်</button> <button class="secondary-action" id="saveCustomerDepositsBtn" type="button">Customer Deposit History သိမ်းရန်</button>
 <div class="note hidden" id="stoneWeightWarningStep2" role="alert" style="color:#98291d;border-color:#c96b59;background:#fff0ec;font-weight:bold">ကျောက်အလေးချိန်က ရွှေထည်အလေးချိန်ထက် များနေပါသည်။ နောက်သို့ပြန်ပြီး ပြင်ဆင်ပါ။</div>
 <div class="result" style="margin-top:14px">
@@ -159,86 +684,171 @@ body.normal-text .deposit-row .deposit-result b{font-size:18px}
 <div class="metric"><small>စုစုပေါင်း ဂရမ်</small><b id="depositGramTotal">0 g</b></div><div class="metric"><small>စရန်ငွေမနှုတ်မီ ရွှေအလေးချိန်</small><b id="step2OriginalWeight">—</b></div><div class="metric"><small>စရန်ငွေနှုတ်ပြီး ကျန်ရွှေအလေးချိန်</small><b id="step2RemainingWeight">—</b></div>
 </div>
 </div>
-
 </div>
-  <div class="card"><div aria-live="polite" class="muted" id="depositStepStatus"></div></div><div class="card step-navigation"><button class="secondary-action" id="backToCalculationBtn" type="button">← နောက်သို့</button><button class="primary-action" id="finishDepositStepBtn" type="button">ပြီးပါပြီ</button></div>
+<div class="card"><div aria-live="polite" class="muted" id="depositStepStatus"></div></div><div class="card step-navigation"><button class="secondary-action" id="backToCalculationBtn" type="button">← နောက်သို့</button><button class="primary-action" id="finishDepositStepBtn" type="button">ပြီးပါပြီ</button></div>
 </div>
 </section>
 <section class="tabpane" id="convert">
-<div class="card"><h2>ဂရမ်မှ မြန်မာ့အလေးချိန်သို့</h2><div class="field"><label>ဂရမ်</label><input id="fromGram" min="0" placeholder="Enter grams" step="any" type="number"/></div><div class="four"><div><label>ကျပ်</label><b id="cKyat">—</b></div><div><label>ပဲ</label><b id="cPel">—</b></div><div><label>ရွေး</label><b id="cYway">—</b></div><div><label>ပွိုင့်</label><b id="cPoint">—</b></div></div></div>
-<div class="card"><h2>မြန်မာ့အလေးချိန်မှ ဂရမ်သို့</h2><div class="four"><div class="field"><label>ကျပ်</label><input id="uk" min="0" type="number" value=""/></div><div class="field"><label>ပဲ</label><input id="up" min="0" type="number" value=""/></div><div class="field"><label>ရွေး</label><input id="uy" min="0" type="number" value=""/></div><div class="field"><label>ပွိုင့်</label><input id="upt" min="0" type="number" value=""/></div></div><div class="big" id="toGram">0 g</div></div>
-<div class="card"><h2>ကာရက်ပြောင်းလဲခြင်း</h2><div class="grid"><div class="field"><label>ကာရက်</label><input id="caratConv" min="0" step="any" type="number"/></div><div class="field"><label>Gram</label><input id="gramConv" min="0" step="any" type="number"/></div></div><div class="stone-total"><strong>မြန်မာ့အလေးချိန်: </strong><b id="caratMyanmarOut">—</b></div><div class="muted" style="margin-top:8px">လုပ်ငန်းသုံး သတ်မှတ်ချက်: ၁ ကာရက် = ၁ ရွေး ၅ ပွိုင့်</div></div>
+<div class="conv-intro">
+<h2>အလေးချိန်ပြောင်းစက်</h2>
+<p>အလေးချိန်ထည့်လိုက်တာနဲ့ အဖြေကို ချက်ချင်းပြပေးမယ်။</p>
+</div>
+<div class="card conv-card">
+<div class="conv-heading"><span class="conv-step">၁</span><div><h2>ဂရမ် → မြန်မာ့အလေးချိန်</h2></div></div>
+<div class="field"><label for="fromGram">ထည့်ရန် · ဂရမ်</label><div class="conv-unit-input"><input id="fromGram" inputmode="decimal" min="0" placeholder="ဥပမာ 5.2" step="any" type="number"/><span>g</span></div></div>
+<div aria-live="polite" class="conv-answer"><small>အဖြေ · မြန်မာ့အလေးချိန်</small><strong id="convertResultMM">—</strong></div>
+<details class="conv-breakdown-details"><summary>ကျပ် / ပဲ / ရွေး / ပွိုင့် ခွဲကြည့်ရန်</summary><div aria-label="Myanmar weight breakdown" class="conv-breakdown">
+<div><small>ကျပ်</small><b id="cKyat">—</b></div>
+<div><small>ပဲ</small><b id="cPel">—</b></div>
+<div><small>ရွေး</small><b id="cYway">—</b></div>
+<div><small>ပွိုင့်</small><b id="cPoint">—</b></div>
+</div></details>
+</div>
+<div class="card conv-card">
+<div class="conv-heading"><span class="conv-step">၂</span><div><h2>မြန်မာ့အလေးချိန် → ဂရမ်</h2></div></div>
+<div class="conv-parts-grid">
+<div class="field"><label for="uk">ကျပ်</label><input id="uk" inputmode="decimal" min="0" placeholder="0" step="any" type="number" value=""/></div>
+<div class="field"><label for="up">ပဲ</label><input id="up" inputmode="decimal" min="0" placeholder="0" step="any" type="number" value=""/></div>
+<div class="field"><label for="uy">ရွေး</label><input id="uy" inputmode="decimal" min="0" placeholder="0" step="any" type="number" value=""/></div>
+<div class="field"><label for="upt">ပွိုင့်</label><input id="upt" inputmode="decimal" min="0" placeholder="0" step="any" type="number" value=""/></div>
+</div>
+<div aria-live="polite" class="conv-answer"><small>အဖြေ · ဂရမ်</small><strong id="toGram">—</strong></div>
+</div>
+<div class="card conv-card">
+<div class="conv-heading"><span class="conv-step">၃</span><div><h2>ကာရက် ↔ ဂရမ်</h2></div></div>
+<div class="conv-ct-grid">
+<div class="field"><label for="caratConv">ကာရက်</label><div class="conv-unit-input"><input id="caratConv" inputmode="decimal" min="0" placeholder="ဥပမာ 1" step="any" type="number"/><span>ct</span></div></div>
+<div class="field"><label for="gramConv">ဂရမ်</label><div class="conv-unit-input"><input id="gramConv" inputmode="decimal" min="0" placeholder="0" step="any" type="number"/><span>g</span></div></div>
+</div>
+<div aria-live="polite" class="conv-answer"><small>မြန်မာ့အလေးချိန်</small><strong id="caratMyanmarOut">—</strong></div>
+<p class="conv-rule">ဆိုင်၏ သတ်မှတ်ချက်: <strong>1 ct = 1 ရွေး 5 ပွိုင့်</strong> (15 ပွိုင့်)။</p>
+</div>
+<p class="conv-footnote">1 ကျပ်သား = 16.329325 g · 1 ကျပ်သား = 1,280 ပွိုင့်</p>
 </section>
 <section class="tabpane" id="mixing">
-  <div class="card">
-    <h2>ရွှေပဲရည်စပ်တွက်စက်</h2>
-    <div class="method" aria-label="Gold mixing calculation mode" role="group">
-      <button id="mixFromPureBtn" class="active" type="button" aria-pressed="true">ရွှေစစ် + ဘော် စပ်ရန်</button>
-      <button id="mixUpgradeBtn" type="button" aria-pressed="false">ရှိပြီးသားရွှေကို ပဲရည်မြှင့်ရန်</button>
-    </div>
-  </div>
-  <div id="mixFromPurePanel">
-  <div class="card">
-    <h2>ရွှေပဲရည်စပ်တွက်စက်</h2>
-    <div class="field"><label for="mixLevel">စပ်လိုသော ပဲရည် (Target purity)</label><select id="mixLevel"></select></div>
-    <h3>စပ်ပြီး ရရှိလိုသော စုစုပေါင်းအလေးချိန်</h3>
-    <div class="method"><button type="button" id="mixMMBtn" class="active">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button type="button" id="mixGramBtn">Gram</button></div>
-    <div class="four" id="mixMMFields">
-      <div class="field"><label for="mixKyat">ကျပ်</label><input id="mixKyat" type="number" min="0" step="any" placeholder="" /></div>
-      <div class="field"><label for="mixPel">ပဲ</label><input id="mixPel" type="number" min="0" step="any" placeholder="" /></div>
-      <div class="field"><label for="mixYway">ရွေး</label><input id="mixYway" type="number" min="0" step="any" placeholder="" /></div>
-      <div class="field"><label for="mixPoint">ပွိုင့်</label><input id="mixPoint" type="number" min="0" step="any" placeholder="" /></div>
-    </div>
-    <div class="field hidden" id="mixGramFields"><label for="mixWeightGram">စုစုပေါင်းအလေးချိန် (Gram)</label><input id="mixWeightGram" type="number" min="0" step="any" /></div>
-    <div class="muted" style="margin-top:8px">ဥပမာ — ၁၂ ပဲရည် ၅ ပဲ စပ်ရန်: ၁၆ ပဲရည်ရွှေ ၃ ပဲ ၆ ရွေး + ဘော် ၁ ပဲ ၂ ရွေး။</div>
-  </div>
-  <div class="result" aria-live="polite">
-    <div class="muted">ထည့်စပ်ရမည့် ဘော်အလေးချိန် (Mixer)</div>
-    <div class="big" id="mixAlloyMM">—</div>
-    <div class="muted" id="mixAlloyGram">—</div>
-    <div class="metrics">
-      <div class="metric"><small>၁၆ ပဲရည် ရွှေစစ် (24K Gold)</small><b id="mixPureMM">—</b><small id="mixPureGram">—</small></div>
-      <div class="metric"><small>စပ်ပြီး ရရှိမည့် စုစုပေါင်းအလေးချိန်</small><b id="mixTotalMM">—</b><small id="mixTotalGram">—</small></div>
-    </div>
-    <div class="muted" id="mixPercent" style="margin-top:10px">—</div>
-  </div>
-  <div class="note">တွက်ချက်မှုမှာ ၁၆ ပဲရည်ရွှေစစ်နှင့် ရွှေမပါသော ဘော်ကို စပ်ခြင်းအတွက်ဖြစ်ပြီး အရည်ပျော်ချိန် အလေးချိန်ဆုံးရှုံးမှုကို မပါဝင်ပါ။ မြန်မာ့အလေးချိန်ရလဒ်များကို အနီးဆုံး ပွိုင့်အပြည့်သို့ ပြထားသည်။ ဂရမ်တန်ဖိုးကို တိကျစွာပြထားသည်။</div>
-  </div>
-  <div id="mixUpgradePanel" class="hidden">
-    <div class="card">
-      <h2>ရှိပြီးသား ရွှေကို 24K ထည့်၍ ပဲရည်မြှင့်ရန်</h2>
-      <div class="grid">
-        <div class="field"><label for="upgradeCurrentLevel">လက်ရှိရွှေ ပဲရည်</label><select id="upgradeCurrentLevel"></select></div>
-        <div class="field"><label for="upgradeTargetLevel">မြှင့်လိုသော ပဲရည်</label><select id="upgradeTargetLevel"></select></div>
-      </div>
-      <h3>ရှိပြီးသားရွှေအလေးချိန်</h3>
-      <div class="method"><button id="upgradeMMBtn" class="active" type="button">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button id="upgradeGramBtn" type="button">Gram</button></div>
-      <div class="four" id="upgradeMMFields">
-        <div class="field"><label for="upgradeKyat">ကျပ်</label><input id="upgradeKyat" type="number" min="0" step="any" /></div>
-        <div class="field"><label for="upgradePel">ပဲ</label><input id="upgradePel" type="number" min="0" step="any" /></div>
-        <div class="field"><label for="upgradeYway">ရွေး</label><input id="upgradeYway" type="number" min="0" step="any" /></div>
-        <div class="field"><label for="upgradePoint">ပွိုင့်</label><input id="upgradePoint" type="number" min="0" step="any" /></div>
-      </div>
-      <div class="field hidden" id="upgradeGramFields"><label for="upgradeWeightGram">ရှိပြီးသားရွှေအလေးချိန် (Gram)</label><input id="upgradeWeightGram" type="number" min="0" step="any" /></div>
-      <div class="muted" style="margin-top:8px">ဥပမာ — ၁၀ ပဲရည် ရွှေ ၆ ပဲကို ၁၂ ပဲရည်ဖြစ်စေရန် ၁၆ ပဲရည်ရွှေ ၃ ပဲ ထည့်ပါ။</div>
-    </div>
-    <div class="result" aria-live="polite">
-      <div class="muted">ထည့်ရမည့် ၁၆ ပဲရည် ရွှေစစ် (24K Gold)</div>
-      <div class="big" id="upgradeAddMM">—</div>
-      <div class="muted" id="upgradeAddGram">—</div>
-      <div class="metrics">
-        <div class="metric"><small>ရှိပြီးသားရွှေ</small><b id="upgradeExistingMM">—</b><small id="upgradeExistingGram">—</small></div>
-        <div class="metric"><small>စပ်ပြီး နောက်ဆုံးအလေးချိန်</small><b id="upgradeFinalMM">—</b><small id="upgradeFinalGram">—</small></div>
-      </div>
-      <div id="upgradeStatus" class="muted" role="status" style="margin-top:12px"></div>
-    </div>
-    <div class="note">တွက်ချက်မှုမှာ ရွှေစစ် ၁၆ ပဲရည် (24K) ကိုသာ ထည့်စပ်ခြင်း၊ အရည်ပျော်ချိန် အလေးချိန်ဆုံးရှုံးမှုမရှိခြင်းနှင့် ရွှေ၏ ပဲရည်မှန်ကန်ခြင်းတို့ကို ယူဆထားသည်။ မြန်မာ့အလေးချိန်ရလဒ်များကို ပွိုင့်အပြည့်သို့ ပြထားသည်။ ဂရမ်တန်ဖိုးကို တိကျစွာပြထားသည်။</div>
-  </div>
+<div class="card mix-hub">
+<h2>ရွှေပဲရည်စပ်တွက်စက်</h2>
+<p class="mix-purity-help">လုပ်ချင်တဲ့ပုံစံကို ရွေးပြီး အလေးချိန်ထည့်ပါ။</p>
+<label>ဘာတွက်ချင်ပါသလဲ?</label>
+<div aria-label="Gold mixing calculator mode" class="mix-mode-grid" role="group">
+<button aria-pressed="false" id="mixFromPureBtn" type="button"><span class="mix-mode-index">၁</span><strong>လိုချင်တဲ့အလေးချိန်</strong><small>ပဲရည် + စပ်ပြီးအလေးချိန်</small></button>
+<button aria-pressed="false" id="mixPureLeftBtn" type="button"><span class="mix-mode-index">၂</span><strong>16 ပဲရည်အခေါက်ရှိ</strong><small>ဘော်ထည့်၍ ပဲရည်လျှော့</small></button>
+<button aria-pressed="true" class="active" id="mixUpgradeBtn" type="button"><span class="mix-mode-index">၃</span><strong>လက်ကျန်ရွှေ ပဲရည်ပြောင်း</strong><small>ပဲရည်မြှင့် / လျှော့</small></button>
+</div>
+<label style="margin-top:18px">စပ်နည်း</label>
+<div aria-label="Purity mixing method" class="method" role="group">
+<button aria-pressed="true" class="active" id="mixOutsideBtn" type="button">အပြင်စပ်</button>
+<button aria-pressed="false" id="mixInsideBtn" type="button">အတွင်းစပ်</button>
+</div>
+<details class="mix-help"><summary>စပ်နည်းအချိုးကို ကြည့်ရန်</summary><div class="mix-method-note" id="mixMethodDescription">အပြင်စပ် — ၁၂ ပဲရည် ဆိုလျှင် ရွှေစင် ၁၆ ပဲ + ဘော် ၄ ပဲ အချိုးဖြင့် တွက်သည်။</div></details>
+</div>
+<div class="hidden" id="mixFromPurePanel">
+<div class="card">
+<div class="mix-panel-heading"><h2>လိုချင်တဲ့အလေးချိန်အတွက် စပ်မယ်</h2><p class="mix-panel-intro">လိုချင်တဲ့ ပဲရည်နဲ့ စပ်ပြီးအလေးချိန်ထည့်ပါ။ လိုအပ်တဲ့ ၁၆ ပဲရည်ရွှေနဲ့ ဘော်ကို ခွဲတွက်ပေးမည်။</p></div>
+<div class="field">
+<label for="mixLevel">လိုချင်သော ရွှေပဲရည် / Karat</label>
+<div class="mix-purity-entry">
+<input id="mixLevel" inputmode="decimal" max="16" min="0" step="any" type="number" value="12"/>
+<select aria-label="Target purity units" id="mixLevelUnit"><option value="p">ပဲရည်</option><option value="k">K</option></select>
+</div>
+</div>
+<h3>စပ်ပြီး ရရှိလိုသော စုစုပေါင်းအလေးချိန်</h3>
+<div class="method"><button class="active" id="mixMMBtn" type="button">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button id="mixGramBtn" type="button">Gram</button></div>
+<div class="four" id="mixMMFields">
+<div class="field"><label for="mixKyat">ကျပ်</label><input id="mixKyat" min="0" step="any" type="number"/></div>
+<div class="field"><label for="mixPel">ပဲ</label><input id="mixPel" min="0" step="any" type="number"/></div>
+<div class="field"><label for="mixYway">ရွေး</label><input id="mixYway" min="0" step="any" type="number"/></div>
+<div class="field"><label for="mixPoint">ပွိုင့်</label><input id="mixPoint" min="0" step="any" type="number"/></div>
+</div>
+<div class="field hidden" id="mixGramFields"><label for="mixWeightGram">စုစုပေါင်းအလေးချိန် (Gram)</label><input id="mixWeightGram" min="0" step="any" type="number"/></div>
+<div class="mix-error hidden" id="mixValidation" role="alert"></div>
+</div>
+<div aria-live="polite" class="result">
+<div class="muted">ထည့်ရမည့် စပ်ခဲ / ဘော်</div>
+<div class="big" id="mixAlloyMM">—</div>
+<div class="muted" id="mixAlloyGram">—</div>
+<div class="metrics">
+<div class="metric"><small>ထည့်ရမည့် ၁၆ ပဲရည် / 24K ရွှေစင်</small><b id="mixPureMM">—</b><small id="mixPureGram">—</small></div>
+<div class="metric"><small>စပ်ပြီး စုစုပေါင်းအလေးချိန်</small><b id="mixTotalMM">—</b><small id="mixTotalGram">—</small></div>
+</div>
+<div class="muted" id="mixPercent" style="margin-top:10px">—</div>
+</div>
+<details class="workflow-note"><summary>တွက်နည်းနှင့် သတိပြုရန်</summary><div class="note">ပဲရည်ရွေးလျှင် အပေါ်ရှိ အပြင်စပ် / အတွင်းစပ် နည်းအတိုင်းတွက်မည်။ Karat (K) ရွေးလျှင် K ÷ 24 ကို အမှန်တကယ် ရွှေစင်ရာခိုင်နှုန်းအဖြစ် သုံးမည်။ ဘော်တွင် ရွှေမပါဟု ယူဆထားပြီး အရည်ပျော်အလျော့မပါဝင်ပါ။ ရလဒ်ကို အနီးဆုံး ပွိုင့်အပြည့်သို့ ပြထားသည်။</div></details>
+</div>
+<div class="hidden" id="mixPureLeftPanel">
+<div class="card">
+<div class="mix-panel-heading"><h2>16 ပဲရည် အခေါက်ကနေ စပ်မယ်</h2><p class="mix-panel-intro">လက်ထဲရှိ 24K ရွှေစင်အလေးချိန်ကို ထည့်ပါ။ လိုချင်တဲ့ပဲရည်ရဖို့ ဘော်ဘယ်လောက်ထည့်ရမလဲ၊ စုစုပေါင်း ဘယ်လောက်ရမလဲ တွက်ပေးမည်။</p></div>
+<div class="field">
+<label for="pureLeftTargetLevel">လိုချင်သော ရွှေပဲရည် / Karat</label>
+<div class="mix-purity-entry"><input id="pureLeftTargetLevel" inputmode="decimal" max="16" min="0" step="any" type="number" value="13"/><select aria-label="Pure gold leftover target purity unit" id="pureLeftTargetLevelUnit"><option value="p">ပဲရည်</option><option value="k">K</option></select></div>
+</div>
+<h3>လက်ရှိရှိသော ၁၆ ပဲရည် / 24K ရွှေအလေးချိန်</h3>
+<div class="method"><button class="active" id="pureLeftMMBtn" type="button">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button id="pureLeftGramBtn" type="button">Gram</button></div>
+<div class="four" id="pureLeftMMFields">
+<div class="field"><label for="pureLeftKyat">ကျပ်</label><input id="pureLeftKyat" inputmode="decimal" min="0" step="any" type="number"/></div>
+<div class="field"><label for="pureLeftPel">ပဲ</label><input id="pureLeftPel" inputmode="decimal" min="0" step="any" type="number"/></div>
+<div class="field"><label for="pureLeftYway">ရွေး</label><input id="pureLeftYway" inputmode="decimal" min="0" step="any" type="number"/></div>
+<div class="field"><label for="pureLeftPoint">ပွိုင့်</label><input id="pureLeftPoint" inputmode="decimal" min="0" step="any" type="number"/></div>
+</div>
+<div class="field hidden" id="pureLeftGramFields"><label for="pureLeftWeightGram">လက်ရှိ 24K အလေးချိန် (Gram)</label><input id="pureLeftWeightGram" inputmode="decimal" min="0" step="any" type="number"/></div>
+<div class="mix-error hidden" id="pureLeftValidation" role="alert"></div>
+</div>
+<div aria-live="polite" class="mix-key-result">
+<div class="muted">ထည့်ရမည့် ဘော် / စပ်ခဲ</div>
+<div class="big" id="pureLeftAddMM">—</div>
+<div class="muted" id="pureLeftAddGram">—</div>
+<div class="metrics">
+<div class="metric"><small>ရှိပြီးသား ၁၆ ပဲရည် ရွှေစင်</small><b id="pureLeftExistingMM">—</b><small id="pureLeftExistingGram">—</small></div>
+<div class="metric"><small>စပ်ပြီး ရရှိမည့် စုစုပေါင်းအလေးချိန်</small><b id="pureLeftFinalMM">—</b><small id="pureLeftFinalGram">—</small></div>
+</div>
+<div class="mix-fine-print" id="pureLeftDetail"></div>
+</div>
+<details class="workflow-note"><summary>တွက်နည်းနှင့် သတိပြုရန်</summary><div class="note">စပ်ခဲ / ဘော်မှာ ရွှေမပါဟု ယူဆထားပြီး အရည်ပျော်အလျော့မပါဝင်ပါ။ မြန်မာ့အလေးချိန်ကို ပွိုင့်အပြည့်ဖြင့် ပြသည်။</div></details>
+</div>
+<div id="mixUpgradePanel">
+<div class="card">
+<h2>လက်ကျန်ရွှေ ပဲရည်ပြောင်းမယ်</h2>
+<p class="mix-panel-intro mix-purity-help">ဥပမာ — <strong>24K = 16 ပဲရည်</strong>။ နံပါတ်ဘေးက <strong>K / ပဲရည်</strong> ကို ရွေးပြီး အလေးချိန်ထည့်ပါ။</p>
+<button class="mix-example-btn" id="usePurityExampleBtn" type="button">ဥပမာ: 24K 9 ပဲ 5 ရွေး → 13 ပဲရည် ဖြည့်ရန်</button>
+<div class="grid">
+<div class="field">
+<label for="upgradeCurrentLevel">လက်ရှိရွှေ ပဲရည် / Karat</label>
+<div class="mix-purity-entry"><input id="upgradeCurrentLevel" inputmode="decimal" max="24" min="0" step="any" type="number" value="24"/><select aria-label="Existing purity units" id="upgradeCurrentLevelUnit"><option value="p">ပဲရည်</option><option selected="" value="k">K</option></select></div>
+</div>
+<div class="field">
+<label for="upgradeTargetLevel">ပြောင်းလိုသော ပဲရည် / Karat</label>
+<div class="mix-purity-entry"><input id="upgradeTargetLevel" inputmode="decimal" max="16" min="0" step="any" type="number" value="13"/><select aria-label="Desired purity units" id="upgradeTargetLevelUnit"><option value="p">ပဲရည်</option><option value="k">K</option></select></div>
+</div>
+</div>
+<h3>လက်ရှိရှိသော ရွှေအလေးချိန်</h3>
+<div class="method"><button class="active" id="upgradeMMBtn" type="button">ကျပ် · ပဲ · ရွေး · ပွိုင့်</button><button id="upgradeGramBtn" type="button">Gram</button></div>
+<div class="four" id="upgradeMMFields">
+<div class="field"><label for="upgradeKyat">ကျပ်</label><input id="upgradeKyat" min="0" step="any" type="number"/></div>
+<div class="field"><label for="upgradePel">ပဲ</label><input id="upgradePel" min="0" step="any" type="number"/></div>
+<div class="field"><label for="upgradeYway">ရွေး</label><input id="upgradeYway" min="0" step="any" type="number"/></div>
+<div class="field"><label for="upgradePoint">ပွိုင့်</label><input id="upgradePoint" min="0" step="any" type="number"/></div>
+</div>
+<div class="field hidden" id="upgradeGramFields"><label for="upgradeWeightGram">လက်ရှိ ရွှေအလေးချိန် (Gram)</label><input id="upgradeWeightGram" min="0" step="any" type="number"/></div>
+<div class="mix-error hidden" id="upgradeValidation" role="alert"></div>
+</div>
+<div aria-live="polite" class="result">
+<div class="muted" id="upgradeActionLabel">ထည့်ရမည့် စပ်ခဲ / 24K ရွှေ</div>
+<div class="big" id="upgradeAddMM">—</div>
+<div class="muted" id="upgradeAddGram">—</div>
+<div class="metrics">
+<div class="metric"><small>ရှိပြီးသား ရွှေအလေးချိန်</small><b id="upgradeExistingMM">—</b><small id="upgradeExistingGram">—</small></div>
+<div class="metric"><small>စပ်ပြီး ရရှိမည့် စုစုပေါင်းအလေးချိန်</small><b id="upgradeFinalMM">—</b><small id="upgradeFinalGram">—</small></div>
+</div>
+<div class="muted" id="upgradeStatus" role="status" style="margin-top:12px"></div>
+<div class="mix-fine-print" id="upgradePurityDetail"></div>
+</div>
+<details class="workflow-note"><summary>တွက်နည်းနှင့် သတိပြုရန်</summary><div class="note">ပဲရည်စနစ်သည် အပေါ်က ရွေးထားသော အပြင်စပ် / အတွင်းစပ်နည်းကို လိုက်နာသည်။ Karat သည် K ÷ 24 ကို သုံးသည်။ ပဲရည်လျှော့ရန် ရွှေမပါသော ဘော် ထည့်မည်၊ ပဲရည်မြှင့်ရန် 24K ရွှေစင် ထည့်မည်။ အခြားအရည်ရှိ စပ်ခဲ၊ အရည်ပျော်အလျော့၊ အရည်စစ်ဆေးမှုအမှားများ မပါဝင်ပါ။ ပွိုင့်အပြည့်သို့ ပြထားခြင်းကြောင့် အတိအကျအချိုးနှင့် အနည်းငယ်ကွာနိုင်ပါသည်။</div></details>
+</div>
 </section>
-<section class="tabpane" id="reverse"><div class="card"><h2>စျေးနှုန်းမှ အလေးချိန်တွက်ရန်</h2><div class="field"><label>တွက်လိုသော စျေးနှုန်း (ကျပ်)</label><input id="target" min="0" type="number" value=""/></div><div class="field"><label>Gold ပဲရည်</label><select id="reverseLevel"></select></div><div class="field"><label>စျေးတွက်နည်း</label><div class="method"><button class="active" id="rOutside" type="button">အပြင်စပ်</button><button id="rInside" type="button">အတွင်းစပ်</button></div></div><div class="result"><div class="muted" style="color:#706a60">ညီမျှသော အလေးချိန်</div><div class="big" id="reverseG">—</div><div class="muted" id="reverseMyanmar" style="color:#706a60"></div></div></div></section>
+<section class="tabpane" id="reverse"><div class="card"><h2>စျေးနှုန်းမှ ရွှေအလေးချိန်တွက်ရန်</h2><div class="field"><label>တွက်လိုသော စျေးနှုန်း (ကျပ်)</label><input id="target" min="0" type="number" value=""/></div><div class="field"><label>Gold ပဲရည်</label><select id="reverseLevel"></select></div><div class="field"><label>စျေးတွက်နည်း</label><div class="method"><button class="active" id="rOutside" type="button">အပြင်စပ်</button><button id="rInside" type="button">အတွင်းစပ်</button></div></div><div class="result"><div class="muted" style="color:#706a60">ညီမျှသော အလေးချိန်</div><div class="big" id="reverseG">—</div><div class="muted" id="reverseMyanmar" style="color:#706a60"></div></div></div></section>
 <section class="tabpane" id="diamond">
 <div class="card">
-<h2>စိန်လုံးစီးတွက်စက် calculator</h2>
+<h2>စိန်လုံးစီးတွက်စက်</h2>
 <div class="grid">
 <div class="field"><label>စိန်အလုံးရေ (လုံး)</label><input id="diamondPieces" min="0" step="1" type="number" value=""/></div>
 <div class="field"><label>စိန်စုစုပေါင်းအလေးချိန် (ကာရက်)</label><input id="diamondCarats" min="0" step="any" type="number" value=""/></div>
@@ -254,7 +864,7 @@ body.normal-text .deposit-row .deposit-result b{font-size:18px}
 </div>
 </div>
 <div class="card">
-<h2>ပြောင်းပြန်တွက်ရန် - လိုအပ်သော စုစုပေါင်းကာရက်</h2>
+<h2>လိုချင်တဲ့ လုံးစီးအတွက် ကာရက်တွက်ရန်</h2>
 <div class="grid">
 <div class="field"><label>စိန်အလုံးရေ (လုံး)</label><input id="reverseDiamondPieces" min="0" step="1" type="number" value=""/></div>
 <div class="field"><label>လိုချင်သော လုံးစီး</label><input id="targetDiamondSize" min="0" step="any" type="number" value=""/></div>
@@ -267,10 +877,10 @@ body.normal-text .deposit-row .deposit-result b{font-size:18px}
 </div>
 </section>
 <section class="tabpane" id="records">
-<div class="card"><h2>Calculation History — ယခင်တွက်ချက်မှုများ</h2><div id="calculationHistoryList"></div></div>
-<div class="card"><h2>Customer Deposit History — Customer စရန်ငွေမှတ်တမ်း</h2><div class="field"><label>Customer အမည်ဖြင့် ရှာရန်</label><input id="depositHistorySearch" placeholder="Customer အမည်" type="text"/></div><div id="customerDepositHistoryList"></div></div>
-<div class="card"><h2>Daily Gold Price History — နေ့စဉ် ၁၆ ပဲရည်စျေး</h2><div class="grid"><div class="field"><label>ရက်စွဲ</label><input id="manualPriceDate" type="date"/></div><div class="field"><label>၁၆ ပဲရည်စျေး (ကျပ်)</label><input id="manualPriceValue" type="number" min="0" step="any"/></div></div><button type="button" id="saveManualPriceBtn" class="secondary-action">သမိုင်းဝင်စျေး သိမ်းရန်</button><div id="dailyPriceHistoryList"></div></div>
-<div class="card"><button class="secondary-action" id="exportRecordsBtn" type="button">မှတ်တမ်းအားလုံး Backup (JSON) ထုတ်ရန်</button> <label for="importRecordsFile" style="margin-top:12px">Backup (JSON) ပြန်သွင်းရန်</label><input id="importRecordsFile" type="file" accept=".json,application/json"/><button class="secondary-action" id="importRecordsBtn" type="button">Backup Restore</button><div aria-live="polite" class="muted" id="recordsStatus" role="status" style="margin-top:10px"></div></div>
+<div class="card"><h2>တွက်ချက်မှုမှတ်တမ်း</h2><div id="calculationHistoryList"></div></div>
+<div class="card"><h2>Customer စရန်ငွေမှတ်တမ်း</h2><div class="field"><label>Customer အမည်ဖြင့် ရှာရန်</label><input id="depositHistorySearch" placeholder="Customer အမည်" type="text"/></div><div id="customerDepositHistoryList"></div></div>
+<div class="card"><h2>နေ့စဉ် 16 ပဲရည် ရွှေစျေးမှတ်တမ်း</h2><div class="grid"><div class="field"><label>ရက်စွဲ</label><input id="manualPriceDate" type="date"/></div><div class="field"><label>၁၆ ပဲရည်စျေး (ကျပ်)</label><input id="manualPriceValue" min="0" step="any" type="number"/></div></div><button class="secondary-action" id="saveManualPriceBtn" type="button">သမိုင်းဝင်စျေး သိမ်းရန်</button><div id="dailyPriceHistoryList"></div></div>
+<div class="card"><button class="secondary-action" id="exportRecordsBtn" type="button">မှတ်တမ်းအားလုံး Backup (JSON) ထုတ်ရန်</button> <label for="importRecordsFile" style="margin-top:12px">Backup (JSON) ပြန်သွင်းရန်</label><input accept=".json,application/json" id="importRecordsFile" type="file"/><button class="secondary-action" id="importRecordsBtn" type="button">Backup Restore</button><div aria-live="polite" class="muted" id="recordsStatus" role="status" style="margin-top:10px"></div></div>
 </section>
 </main>
 <script>
@@ -316,6 +926,19 @@ function pointsToParts(total){
   return `${k} ကျပ် ${p} ပဲ ${y} ရွေး ${pts} ပွိုင့်`;
 }
 function weightParts(grams){return pointsToParts(grams/KG*1280)}
+function compactWeightParts(grams){
+  // Concise display only: the calculation uses full-precision weights.
+  let pts=Math.max(0,Math.round(grams/KG*1280));
+  const k=Math.floor(pts/1280);pts-=k*1280;
+  const pel=Math.floor(pts/80);pts-=pel*80;
+  const y=Math.floor(pts/10);pts-=y*10;
+  const units=[];
+  if(k)units.push(k+' ကျပ်');
+  if(pel)units.push(pel+' ပဲ');
+  if(y)units.push(y+' ရွေး');
+  if(pts)units.push(pts+' ပွိုင့်');
+  return units.join(' ')||'0 ပွိုင့်';
+}
 function caratToMyanmarParts(ct){return pointsToParts(ct*POINTS_PER_CARAT)}
 
 let stoneCounter=0;
@@ -392,45 +1015,99 @@ function levelList(id){
     $(id).append(o);
   }
 }
-levelList('level');levelList('reverseLevel');levelList('mixLevel');levelList('upgradeCurrentLevel');levelList('upgradeTargetLevel');$('upgradeCurrentLevel').value='10';
+levelList('level');levelList('reverseLevel');
 function setMode(buttons,active){buttons.forEach(id=>$(id).classList.toggle('active',id===active))}
-// Gold mixing uses physical purity fractions, not the pricing method ratios.
-// Target total = 16P pure gold + non-gold mixer, so gold = total * targetP / 16.
-let mixWeightMode='mm';
-function mixingHasWeight(){
-  if(mixWeightMode==='gram')return $('mixWeightGram').value.trim()!=='';
-  return ['mixKyat','mixPel','mixYway','mixPoint'].some(id=>$(id).value.trim()!=='');
+// Workshop mixing: Outside uses 16 parts pure gold + (16 - P) parts alloy;
+// Inside uses P parts pure gold + (16 - P) parts alloy (total 16).
+// Karat is always physical purity K/24, independently of this method.
+// These are mixing recipes, not changes to the existing jewellery price formulas.
+let mixPurityMethod='outside', mixWeightMode='mm', mixingToolMode='upgrade', upgradeWeightMode='mm', pureLeftWeightMode='mm';
+const MIX_PURITY_IDS=['mixLevel','pureLeftTargetLevel','upgradeCurrentLevel','upgradeTargetLevel'];
+function mixFraction(level,unit){
+  if(unit==='k')return level/24;
+  return mixPurityMethod==='outside'?16/(32-level):level/16;
 }
-function mixingTotalGrams(){
-  return mixWeightMode==='gram'?num('mixWeightGram'):
-    mmToG(num('mixKyat'),num('mixPel'),num('mixYway'),num('mixPoint'));
+function mixingPurity(id){
+  const el=$(id),unit=$(id+'Unit').value;
+  const v=Number(el.value);
+  if(el.value.trim()===''||!Number.isFinite(v)||v<=0||v>(unit==='k'?24:16))return null;
+  return {fraction:mixFraction(v,unit),value:v,unit};
 }
-// Whole-point display only. Never round a weight before computing the result.
-function mixingWeightParts(grams){return pointsToParts(grams/KG*1280);}
-function displayWholePoints(points){return pointsToParts(points);}
-function wholePointDisplayNote(rawPoints){return Math.abs(rawPoints-Math.round(rawPoints))>1e-7; }
+function mixtureError(id,msg){$(id).textContent=msg;$(id).classList.toggle('hidden',!msg);}
+function mixCompactParts(points){
+  let n=Math.max(0,Math.round(points));
+  const k=Math.floor(n/1280);n-=k*1280;
+  const p=Math.floor(n/80);n-=p*80;
+  const y=Math.floor(n/10);n-=y*10;
+  const parts=[];
+  if(k)parts.push(`${k} ကျပ်`);
+  if(p)parts.push(`${p} ပဲ`);
+  if(y)parts.push(`${y} ရွေး`);
+  if(n)parts.push(`${n} ပွိုင့်`);
+  return parts.join(' ')||'0 ပွိုင့်';
+}
+function gramsAsParts(g){return mixCompactParts(g/KG*1280)}
+function gramsWeight(g){return fmt(g,6)+' g'}
+function mixingHasWeight(){return mixWeightMode==='gram'?$('mixWeightGram').value.trim()!=='': ['mixKyat','mixPel','mixYway','mixPoint'].some(id=>$(id).value.trim()!=='');}
+function mixingTotalGrams(){return mixWeightMode==='gram'?num('mixWeightGram'):mmToG(num('mixKyat'),num('mixPel'),num('mixYway'),num('mixPoint'));}
+function upgradeHasWeight(){return upgradeWeightMode==='gram'?$('upgradeWeightGram').value.trim()!=='': ['upgradeKyat','upgradePel','upgradeYway','upgradePoint'].some(id=>$(id).value.trim()!=='');}
+function upgradeExistingGrams(){return upgradeWeightMode==='gram'?num('upgradeWeightGram'):mmToG(num('upgradeKyat'),num('upgradePel'),num('upgradeYway'),num('upgradePoint'));}
+function mixSetResults(partsId,gramId,grams,show){$(partsId).textContent=show?gramsAsParts(grams):'—';$(gramId).textContent=show?gramsWeight(grams):'—';}
 function mixingCalculate(){
-  const has=mixingHasWeight(), total=has?mixingTotalGrams():0;
-  const level=Number($('mixLevel').value)||12;
-  const pure=total*level/16, alloy=total-pure;
-  const render=(partsId,gramId,weight)=>{
-    $(partsId).textContent=has?mixingWeightParts(weight):'—';
-    $(gramId).textContent=has?fmt(weight,6)+' g':'—';
-  };
-  render('mixPureMM','mixPureGram',pure);
-  render('mixAlloyMM','mixAlloyGram',alloy);
-  render('mixTotalMM','mixTotalGram',total);
-  // Make the displayed whole-point components sum to the displayed whole-point total.
-  if(has){
-    const totalDisplayPts=Math.round(total/KG*1280);
-    const pureDisplayPts=Math.round(pure/KG*1280);
-    $('mixPureMM').textContent=displayWholePoints(pureDisplayPts);
-    $('mixAlloyMM').textContent=displayWholePoints(Math.max(0,totalDisplayPts-pureDisplayPts));
-    $('mixTotalMM').textContent=displayWholePoints(totalDisplayPts);
+  const has=mixingHasWeight(),target=mixingPurity('mixLevel'),weight=mixingTotalGrams();
+  const valid=!!target && target.fraction>0 && target.fraction<=1;
+  mixtureError('mixValidation',valid?'':'လိုချင်သော ပဲရည် / Karat ကို 0 ထက်ကြီးပြီး သတ်မှတ်အကွာအဝေးအတွင်း ထည့်ပါ။');
+  const show=valid&&has;
+  const pure=show?weight*target.fraction:0,alloy=show?weight-pure:0;
+  mixSetResults('mixPureMM','mixPureGram',pure,show);
+  mixSetResults('mixAlloyMM','mixAlloyGram',alloy,show);
+  mixSetResults('mixTotalMM','mixTotalGram',weight,show);
+  if(show){
+    const totalPts=Math.round(weight/KG*1280);
+    // Whole-point lines add up in the display; internal fractional precision is unchanged.
+    const purePts=Math.round(pure/KG*1280);
+    $('mixPureMM').textContent=mixCompactParts(purePts);
+    $('mixAlloyMM').textContent=mixCompactParts(Math.max(0,totalPts-purePts));
+    $('mixTotalMM').textContent=mixCompactParts(totalPts);
   }
-  const purePercent=Math.round(level/16*100);
-  $('mixPercent').textContent=has?`၁၆ ပဲရည်ရွှေ ≈ ${purePercent}% + ဘော် ≈ ${100-purePercent}%`:'—';
+  $('mixPercent').textContent=show?`24K ရွှေစင် ${fmt(target.fraction*100,4)}% · ဘော် ${fmt((1-target.fraction)*100,4)}% · ${target.unit==='p'?(mixPurityMethod==='outside'?'အပြင်စပ်':'အတွင်းစပ်'):'Karat (K) အရည်အသွေး'}`:'—';
 }
+function setMixPurityMethod(next){
+  mixPurityMethod=next==='inside'?'inside':'outside';
+  setMode(['mixOutsideBtn','mixInsideBtn'],mixPurityMethod==='outside'?'mixOutsideBtn':'mixInsideBtn');
+  $('mixOutsideBtn').setAttribute('aria-pressed',String(mixPurityMethod==='outside'));
+  $('mixInsideBtn').setAttribute('aria-pressed',String(mixPurityMethod==='inside'));
+  $('mixMethodDescription').textContent=mixPurityMethod==='outside'
+   ?'အပြင်စပ် — ၁၂ ပဲရည်ဆိုလျှင် ရွှေစင် ၁၆ ပဲ + ဘော် ၄ ပဲ (စုစုပေါင်း ၂၀ ပဲ) အချိုး။ ၁၂ ပဲရည် အပြင်စပ်၏ ရွှေစင်ပါဝင်မှု = ၈၀%။'
+   :'အတွင်းစပ် — ၁၂ ပဲရည်ဆိုလျှင် ရွှေစင် ၁၂ ပဲ + ဘော် ၄ ပဲ (စုစုပေါင်း ၁၆ ပဲ) အချိုး။ ၁၂ ပဲရည် အတွင်းစပ်၏ ရွှေစင်ပါဝင်မှု = ၇၅%။';
+  mixingCalculate();pureLeftCalc();upgradeCalc();
+  if(typeof saveCurrentDraft==='function')saveCurrentDraft();
+}
+$('mixOutsideBtn').addEventListener('click',()=>setMixPurityMethod('outside'));
+$('mixInsideBtn').addEventListener('click',()=>setMixPurityMethod('inside'));
+// Changing P ↔ K converts by gold content, never just changes the label.
+function changeMixPurityUnit(id){
+  const el=$(id),unitEl=$(id+'Unit'),next=unitEl.value,prev=unitEl.dataset.previous||'p';
+  if(next===prev)return;
+  if(el.value.trim()!==''){
+    const old=Number(el.value),frac=prev==='k'?old/24:(mixPurityMethod==='outside'?16/(32-old):old/16);
+    const newValue=next==='k'?frac*24:(mixPurityMethod==='outside'?32-16/frac:frac*16);
+    if(!Number.isFinite(newValue)||newValue < -1e-8||newValue>(next==='k'?24:16)+1e-8){
+      unitEl.value=prev;
+      const message='ဤ Karat အရည်ကို လက်ရှိစပ်နည်းဖြင့် 0–16 ပဲရည်အတွင်း ဖော်ပြမရပါ။ Karat (K) အဖြစ် ဆက်သုံးပါ။';
+      mixtureError(id==='mixLevel'?'mixValidation':id==='pureLeftTargetLevel'?'pureLeftValidation':'upgradeValidation',message);
+      return;
+    }
+    el.value=String(Number(Math.max(0,Math.min(next==='k'?24:16,newValue)).toFixed(10)));
+  }
+  el.max=next==='k'?'24':'16';unitEl.dataset.previous=next;
+  mixingCalculate();pureLeftCalc();upgradeCalc();
+}
+MIX_PURITY_IDS.forEach(id=>{
+  const unitEl=$(id+'Unit');unitEl.dataset.previous=unitEl.value;$(id).max=unitEl.value==='k'?'24':'16';
+  $(id).addEventListener('input',()=>{mixingCalculate();pureLeftCalc();upgradeCalc();});
+  unitEl.addEventListener('change',()=>changeMixPurityUnit(id));
+});
 function setMixWeightMode(next){
   if(next===mixWeightMode)return;
   const had=mixingHasWeight(),grams=mixingTotalGrams();
@@ -439,78 +1116,131 @@ function setMixWeightMode(next){
   $('mixMMFields').classList.toggle('hidden',next==='gram');
   $('mixGramFields').classList.toggle('hidden',next!=='gram');
   if(had){
-    if(next==='gram')$('mixWeightGram').value=String(Number(grams.toFixed(9)));
-    else{
-      let pts=Math.round(grams/KG*1280*1000000)/1000000;
+    if(next==='gram')$('mixWeightGram').value=String(Number(grams.toFixed(10)));
+    else{let pts=Math.round(grams/KG*1280*100000000)/100000000;
       const k=Math.floor(pts/1280);pts-=k*1280;
       const p=Math.floor((pts+1e-9)/80);pts-=p*80;
       const y=Math.floor((pts+1e-9)/10);pts-=y*10;
-      const vals=[k,p,y,Number(pts.toFixed(6))];
+      const vals=[k,p,y,Number(pts.toFixed(8))];
       ['mixKyat','mixPel','mixYway','mixPoint'].forEach((id,i)=>$(id).value=vals[i]||'');
     }
   }
-  mixingCalculate();
-  saveCurrentDraft();
+  mixingCalculate();saveCurrentDraft();
 }
 $('mixMMBtn').addEventListener('click',()=>setMixWeightMode('mm'));
 $('mixGramBtn').addEventListener('click',()=>setMixWeightMode('gram'));
 ['mixKyat','mixPel','mixYway','mixPoint','mixWeightGram'].forEach(id=>$(id).addEventListener('input',mixingCalculate));
-$('mixLevel').addEventListener('change',mixingCalculate);
-// Mode 2: upgrade gold already owned to a higher purity by adding 16P gold.
-// (currentP*existing + 16*added)/(existing + added) = targetP
-// added = existing*(targetP-currentP)/(16-targetP)
-let mixingToolMode='fromPure', upgradeWeightMode='mm';
-function setMixingToolMode(next){
-  if(next===mixingToolMode)return;
-  mixingToolMode=next;
-  $('mixFromPurePanel').classList.toggle('hidden',next!=='fromPure');
-  $('mixUpgradePanel').classList.toggle('hidden',next!=='upgrade');
-  setMode(['mixFromPureBtn','mixUpgradeBtn'],next==='upgrade'?'mixUpgradeBtn':'mixFromPureBtn');
-  $('mixFromPureBtn').setAttribute('aria-pressed',String(next==='fromPure'));
-  $('mixUpgradeBtn').setAttribute('aria-pressed',String(next==='upgrade'));
-  saveCurrentDraft();
+function pureLeftHasWeight(){return pureLeftWeightMode==='gram'?$('pureLeftWeightGram').value.trim()!=='': ['pureLeftKyat','pureLeftPel','pureLeftYway','pureLeftPoint'].some(id=>$(id).value.trim()!=='');}
+function pureLeftExistingGrams(){return pureLeftWeightMode==='gram'?num('pureLeftWeightGram'):mmToG(num('pureLeftKyat'),num('pureLeftPel'),num('pureLeftYway'),num('pureLeftPoint'));}
+function pureLeftCalc(){
+  const target=mixingPurity('pureLeftTargetLevel'),has=pureLeftHasWeight(),pure=pureLeftExistingGrams();
+  const valid=!!target && target.value>0 && target.fraction>0 && target.fraction<=1;
+  mixtureError('pureLeftValidation',valid?'':'လိုချင်သော ပဲရည် / Karat ကို သတ်မှတ်အကွာအဝေးအတွင်း မှန်ကန်စွာ ထည့်ပါ။');
+  const show=valid && has && pure>0;
+  const mixer=show?pure*(1/target.fraction-1):0, final=show?pure+mixer:0;
+  mixSetResults('pureLeftExistingMM','pureLeftExistingGram',pure,has&&pure>0);
+  mixSetResults('pureLeftAddMM','pureLeftAddGram',mixer,show);
+  mixSetResults('pureLeftFinalMM','pureLeftFinalGram',final,show);
+  if(show){
+    const purePts=Math.round(pure/KG*1280), mixPts=Math.round(mixer/KG*1280);
+    $('pureLeftExistingMM').textContent=mixCompactParts(purePts);
+    $('pureLeftAddMM').textContent=mixCompactParts(mixPts);
+    $('pureLeftFinalMM').textContent=mixCompactParts(purePts+mixPts);
+  }
+  $('pureLeftDetail').textContent=show?`24K ရွှေစင် ${fmt(target.fraction*100,4)}% · ဘော် ${fmt((1-target.fraction)*100,4)}% · ${target.unit==='k'?'Karat (K)':'အရည် '+(mixPurityMethod==='outside'?'အပြင်စပ်':'အတွင်းစပ်')}`:'သင့်မှာရှိတဲ့ 24K အလေးချိန်ကို ထည့်ပါ။';
 }
-$('mixFromPureBtn').addEventListener('click',()=>setMixingToolMode('fromPure'));
-$('mixUpgradeBtn').addEventListener('click',()=>setMixingToolMode('upgrade'));
-function upgradeHasWeight(){
-  if(upgradeWeightMode==='gram')return $('upgradeWeightGram').value.trim()!=='';
-  return ['upgradeKyat','upgradePel','upgradeYway','upgradePoint'].some(id=>$(id).value.trim()!=='');
-}
-function upgradeExistingGrams(){
-  return upgradeWeightMode==='gram'?num('upgradeWeightGram'):
-    mmToG(num('upgradeKyat'),num('upgradePel'),num('upgradeYway'),num('upgradePoint'));
-}
-function upgradeCalc(){
-  const has=upgradeHasWeight(), existing=upgradeExistingGrams();
-  const source=Number($('upgradeCurrentLevel').value),desired=Number($('upgradeTargetLevel').value);
-  let added=0, final=0, message='', valid=false;
-  if(has){
-    if(desired<source){
-      message='24K ရွှေထည့်၍ ပဲရည်ကို လျှော့ချမရပါ။ ပိုမြင့်သော ပဲရည်ကို ရွေးပါ။';
-    }else if(desired===16 && source<16){
-      message='16 ပဲရည်အတိအကျ ရရန် ရွှေစစ် 24K ကို အကန့်အသတ်မရှိ ထည့်ရမည်။ လက်ရှိရွှေကို 24K ထည့်ရုံဖြင့် 16 ပဲရည်အတိအကျ မဖြစ်နိုင်ပါ။';
-    }else{
-      valid=true;
-      added=desired===source?0:existing*(desired-source)/(16-desired);
-      final=existing+added;
-      message=desired===source?'ပဲရည်တူသောကြောင့် 24K ရွှေ ထပ်ထည့်ရန် မလိုပါ။':`${fmt(source,2)} ပဲရည် ရွှေ + 16 ပဲရည်ရွှေ = ${fmt(desired,2)} ပဲရည်`;
+function setPureLeftWeightMode(next){
+  if(next===pureLeftWeightMode)return;
+  const had=pureLeftHasWeight(),grams=pureLeftExistingGrams();
+  pureLeftWeightMode=next;
+  setMode(['pureLeftMMBtn','pureLeftGramBtn'],next==='gram'?'pureLeftGramBtn':'pureLeftMMBtn');
+  $('pureLeftMMFields').classList.toggle('hidden',next==='gram');
+  $('pureLeftGramFields').classList.toggle('hidden',next!=='gram');
+  if(had){
+    if(next==='gram')$('pureLeftWeightGram').value=String(Number(grams.toFixed(10)));
+    else{let pts=Math.round(grams/KG*1280*100000000)/100000000;
+      const k=Math.floor(pts/1280);pts-=k*1280;
+      const p=Math.floor((pts+1e-9)/80);pts-=p*80;
+      const y=Math.floor((pts+1e-9)/10);pts-=y*10;
+      const vals=[k,p,y,Number(pts.toFixed(8))];
+      ['pureLeftKyat','pureLeftPel','pureLeftYway','pureLeftPoint'].forEach((id,i)=>$(id).value=vals[i]||'');
     }
   }
-  const show=(partsId,gramId,weight,enabled)=>{
-    $(partsId).textContent=enabled?mixingWeightParts(weight):'—';
-    $(gramId).textContent=enabled?fmt(weight,6)+' g':'—';
-  };
-  show('upgradeExistingMM','upgradeExistingGram',existing,has);
-  show('upgradeAddMM','upgradeAddGram',added,has&&valid);
-  show('upgradeFinalMM','upgradeFinalGram',final,has&&valid);
-  if(has&&valid){
-    const existingDisplayPts=Math.round(existing/KG*1280);
-    const addDisplayPts=Math.round(added/KG*1280);
-    $('upgradeExistingMM').textContent=displayWholePoints(existingDisplayPts);
-    $('upgradeAddMM').textContent=displayWholePoints(addDisplayPts);
-    $('upgradeFinalMM').textContent=displayWholePoints(existingDisplayPts+addDisplayPts);
+  pureLeftCalc();saveCurrentDraft();
+}
+$('pureLeftMMBtn').addEventListener('click',()=>setPureLeftWeightMode('mm'));
+$('pureLeftGramBtn').addEventListener('click',()=>setPureLeftWeightMode('gram'));
+['pureLeftKyat','pureLeftPel','pureLeftYway','pureLeftPoint','pureLeftWeightGram'].forEach(id=>$(id).addEventListener('input',pureLeftCalc));
+function setMixingToolMode(next){
+  mixingToolMode=['fromPure','pureLeft','upgrade'].includes(next)?next:'upgrade';
+  const modes=[['mixFromPureBtn','mixFromPurePanel','fromPure'],['mixPureLeftBtn','mixPureLeftPanel','pureLeft'],['mixUpgradeBtn','mixUpgradePanel','upgrade']];
+  modes.forEach(([button,panel,mode])=>{
+    const active=mixingToolMode===mode;
+    $(panel).classList.toggle('hidden',!active);
+    $(button).classList.toggle('active',active);
+    $(button).setAttribute('aria-pressed',String(active));
+  });
+  if(typeof saveCurrentDraft==='function')saveCurrentDraft();
+}
+$('mixFromPureBtn').addEventListener('click',()=>setMixingToolMode('fromPure'));
+$('mixPureLeftBtn').addEventListener('click',()=>setMixingToolMode('pureLeft'));
+$('mixUpgradeBtn').addEventListener('click',()=>setMixingToolMode('upgrade'));
+function openGoldPurityChange(){
+  document.querySelector('[data-tab="mixing"]').click();
+  setMixingToolMode('upgrade');
+  document.getElementById('mixing').scrollIntoView({block:'start',behavior:'smooth'});
+}
+$('openPurityChangeBtn').addEventListener('click',openGoldPurityChange);
+$('usePurityExampleBtn').addEventListener('click',()=>{
+  setMixPurityMethod('outside');
+  setMixingToolMode('upgrade');
+  $('upgradeCurrentLevelUnit').value='k';$('upgradeCurrentLevelUnit').dataset.previous='k';
+  $('upgradeCurrentLevel').value='24';$('upgradeCurrentLevel').max='24';
+  $('upgradeTargetLevelUnit').value='p';$('upgradeTargetLevelUnit').dataset.previous='p';
+  $('upgradeTargetLevel').value='13';$('upgradeTargetLevel').max='16';
+  // Always use Myanmar weight input for the worked example.
+  upgradeWeightMode='mm';setMode(['upgradeMMBtn','upgradeGramBtn'],'upgradeMMBtn');
+  $('upgradeMMFields').classList.remove('hidden');$('upgradeGramFields').classList.add('hidden');
+  $('upgradeKyat').value='';$('upgradePel').value='9';$('upgradeYway').value='5';$('upgradePoint').value='';
+  $('upgradeWeightGram').value='';
+  upgradeCalc();saveCurrentDraft();
+});
+function upgradeCalc(){
+  const has=upgradeHasWeight(),existing=upgradeExistingGrams();
+  const source=mixingPurity('upgradeCurrentLevel'),target=mixingPurity('upgradeTargetLevel');
+  let added=0,final=0,action='',message='',error='',valid=false;
+  if(!source||!target)error='လက်ရှိနှင့် ပြောင်းလိုသော ပဲရည် / Karat ကို မှန်ကန်စွာ ထည့်ပါ။';
+  else if(source.fraction<0||source.fraction>1||target.fraction<0||target.fraction>1)error='သတ်မှတ်ထားသော အရည်အသွေးအကွာအဝေးကိုသာ ထည့်ပါ။';
+  else if(has && existing>0){
+    const oldF=source.fraction,newF=target.fraction;
+    if(Math.abs(oldF-newF)<1e-12){
+      action='မထည့်ရ';added=0;valid=true;
+      message='ရှိပြီးသားရွှေနှင့် လိုချင်သော အရည်အသွေး တူနေသည်။ ထပ်စပ်ရန် မလိုပါ။';
+    }else if(oldF>newF){
+      action='စပ်ခဲ / ဘော် (ရွှေမပါ) ထည့်ရန်';
+      if(newF<=0)error='ရွှေပါတဲ့ လက်ကျန်ရွှေကို ဘော်ထည့်ရုံဖြင့် 0% ရွှေစင်အတိအကျ မဖြစ်နိုင်ပါ။';
+      else{added=existing*(oldF/newF-1);valid=true;message='ပဲရည်လျှော့ရန် ရွှေမပါသော စပ်ခဲ (ဘော်) ထည့်ပါ။';}
+    }else{
+      action='၁၆ ပဲရည် / 24K ရွှေစင် ထည့်ရန်';
+      if(newF>=1)error='အရည်နိမ့်ရွှေကို 24K ထည့်ရုံဖြင့် 24K အတိအကျ မရနိုင်ပါ။ သန့်စင်ခြင်း (refining) လိုအပ်သည်။';
+      else{added=existing*(newF-oldF)/(1-newF);valid=true;message='ပဲရည်မြှင့်ရန် ၁၆ ပဲရည် / 24K ရွှေစင် ထည့်ပါ။';}
+    }
+    final=valid?existing+added:0;
   }
-  $('upgradeStatus').textContent=message;
+  const show=valid&&has&&existing>0;
+  mixSetResults('upgradeExistingMM','upgradeExistingGram',existing,has);
+  mixSetResults('upgradeAddMM','upgradeAddGram',added,show);
+  mixSetResults('upgradeFinalMM','upgradeFinalGram',final,show);
+  if(show){
+    const startPts=Math.round(existing/KG*1280),addPts=Math.round(added/KG*1280);
+    $('upgradeExistingMM').textContent=mixCompactParts(startPts);
+    $('upgradeAddMM').textContent=mixCompactParts(addPts);
+    $('upgradeFinalMM').textContent=mixCompactParts(startPts+addPts);
+  }
+  $('upgradeActionLabel').textContent=action||'ထည့်ရမည့် 24K ရွှေ / စပ်ခဲ';
+  $('upgradeStatus').textContent=error||message;
+  $('upgradePurityDetail').textContent=source&&target?`ရွှေစင်ပါဝင်မှု: ${fmt(source.fraction*100,4)}% → ${fmt(target.fraction*100,4)}% · ${mixPurityMethod==='outside'?'အပြင်စပ်':'အတွင်းစပ်'} (Karat ဆိုပါက K ÷ 24)`:'—';
+  mixtureError('upgradeValidation',error);
 }
 function setUpgradeWeightMode(next){
   if(next===upgradeWeightMode)return;
@@ -520,23 +1250,20 @@ function setUpgradeWeightMode(next){
   $('upgradeMMFields').classList.toggle('hidden',next==='gram');
   $('upgradeGramFields').classList.toggle('hidden',next!=='gram');
   if(had){
-    if(next==='gram')$('upgradeWeightGram').value=String(Number(grams.toFixed(6)));
-    else{
-      let pts=Math.round(grams/KG*1280*1000000)/1000000;
+    if(next==='gram')$('upgradeWeightGram').value=String(Number(grams.toFixed(10)));
+    else{let pts=Math.round(grams/KG*1280*100000000)/100000000;
       const k=Math.floor(pts/1280);pts-=k*1280;
       const p=Math.floor((pts+1e-9)/80);pts-=p*80;
       const y=Math.floor((pts+1e-9)/10);pts-=y*10;
-      const vals=[k,p,y,Number(pts.toFixed(6))];
+      const vals=[k,p,y,Number(pts.toFixed(8))];
       ['upgradeKyat','upgradePel','upgradeYway','upgradePoint'].forEach((id,i)=>$(id).value=vals[i]||'');
     }
   }
-  upgradeCalc();
-  saveCurrentDraft();
+  upgradeCalc();saveCurrentDraft();
 }
 $('upgradeMMBtn').addEventListener('click',()=>setUpgradeWeightMode('mm'));
 $('upgradeGramBtn').addEventListener('click',()=>setUpgradeWeightMode('gram'));
 ['upgradeKyat','upgradePel','upgradeYway','upgradePoint','upgradeWeightGram'].forEach(id=>$(id).addEventListener('input',upgradeCalc));
-['upgradeCurrentLevel','upgradeTargetLevel'].forEach(id=>$(id).addEventListener('change',upgradeCalc));
 function grossG(){return grossMode==='gram'?num('gg'):mmToG(num('gk'),num('gp'),num('gy'),num('gpt'))}
 // Use the shared stone-row conversion above for all gemstone weight calculations.
 function profitG(){return profitMode==='gram'?num('pg'):mmToG(num('pk'),num('pp'),num('py'),num('ppt'))}
@@ -559,7 +1286,28 @@ function calc(){
   const depositGoldCredit=rate*(Math.min(dep.points,billPoints)/1280);
   const goldBalance=rate*(netPoints/1280);
   const val=goldBalance+stonePrice;
-  $('value').textContent=invalidWeight?'—':money(val);
+  // Only present a payable amount when it is a *final* amount: after all entered
+  // deposits have been converted, or the full total if there are no deposits.
+  // An incomplete deposit must never make a partial balance look final.
+  const hasDeposit=depositRows().some(row=>depositRowData(row).amount>0);
+  const incompleteDeposit=depositRows().some(row=>{
+    const d=depositRowData(row);
+    return d.amount>0 && (!d.price || !d.date);
+  });
+  const showFinalAmount=!invalidWeight && !incompleteDeposit;
+  $('value').textContent=showFinalAmount?money(val):'—';
+  if(incompleteDeposit){
+    $('payableLabel').textContent='စရန်ငွေတွက်ချက်ရန် လိုအပ်နေပါသည်';
+    $('payableExplanation').textContent='စရန်ငွေ ရက်စွဲနှင့် ထိုနေ့၏ ၁၆ ပဲရည်ရွှေစျေးကို ဖြည့်ပြီးမှ ပေးရန်ကျန်ငွေကို ပြသပါမည်။';
+  }else if(hasDeposit){
+    $('payableLabel').textContent='စရန်ငွေနှုတ်ပြီး ပေးရန်ကျန်ငွေ';
+    $('payableExplanation').textContent='စရန်ငွေကို ပေးသွင်းသည့်နေ့၏ ရွှေစျေးဖြင့် ရွှေချိန်ပြောင်း၍ နှုတ်ထားပြီးဖြစ်သည်။';
+  }else{
+    $('payableLabel').textContent='စုစုပေါင်း ကျသင့်ငွေ';
+    $('payableExplanation').textContent='စရန်ငွေမရှိပါ · ရွှေဖိုး + ကျောက်ဖိုး';
+  }
+  $('depositCreditRow').classList.toggle('hidden',!hasDeposit || incompleteDeposit);
+
   $('summary').textContent=invalidWeight?'INVALID: Gemstone weight is greater than gross jewellery weight.':`Gold before deposit ${money(goldValBefore)} − deposit gold credit ${money(depositGoldCredit)} + gemstone ${money(stonePrice)} = balance ${money(val)}`;
   $('goldValueOut').textContent=money(goldValBefore);$('depositCreditOut').textContent=money(depositGoldCredit);$('goldBalanceOut').textContent=money(goldBalance);$('stonePriceOut').textContent=money(stonePrice);$('stonePriceTotal').textContent=money(stonePrice);
   $('depositGoldTotal').textContent=dep.count?pointsToParts(dep.points):'—';
@@ -576,11 +1324,11 @@ function calc(){
     :'စရန်ငွေကို လက်ဝတ်ရတနာ၏ ပဲရည်နှင့်တူညီသော ပဲရည်၏ ပေးသွင်းသည့်နေ့စျေးဖြင့် အလေးချိန်ပြောင်းပြီး လက်ရှိရွှေအလေးချိန်မှ တိုက်ရိုက်နှုတ်ထားသည်။';
   $('levelPrice').textContent=money(rate);
   $('grossGramOut').textContent=fmt(g)+' g';$('grossMyanmarOut').textContent=weightParts(g);
-  $('stoneGramOut').textContent=fmt(stone)+' g';$('stoneMyanmarOut').textContent=stoneMyanmarParts();
-  $('afterStoneGramOut').textContent=fmt(after)+' g';$('afterStoneMyanmarOut').textContent=weightParts(after);
+  $('stoneGramOut').textContent=fmt(stone,6)+' g';$('stoneMyanmarOut').textContent=compactWeightParts(stone);
+  $('afterStoneGramOut').textContent=fmt(after)+' g';$('afterStoneMyanmarOut').textContent=compactWeightParts(after);
   $('profitGramOut').textContent='+ '+fmt(profit)+' g';$('profitMyanmarOut').textContent=weightParts(profit);
-  $('finalGramOut').textContent=fmt(bill)+' g';$('finalMyanmarOut').textContent=weightParts(bill);
-  $('levelOut').textContent=level+'P · '+method[0].toUpperCase()+method.slice(1);
+  $('finalGramOut').textContent=fmt(bill)+' g';$('finalMyanmarOut').textContent=compactWeightParts(bill);
+  $('levelOut').textContent=fmt(level,1)+' ပဲရည် · '+(method==='outside'?'အပြင်စပ်':'အတွင်းစပ်');
   const methodFormula=$('methodFormula'); if(methodFormula) methodFormula.textContent=method==='outside'?`Outside: 16 ÷ (16 + ${fmt(16-level,2)}) = ${fmt(r,6)}`:`Inside: ${fmt(level,2)} ÷ (${fmt(16-level,2)} + ${fmt(level,2)}) = ${fmt(r,6)}`;
   reverseCalc();
 }
@@ -664,17 +1412,20 @@ $('finishDepositStepBtn').addEventListener('click',()=>{
 });
 
 function converter(){
-  // Convert to the nearest whole point *before* decomposing into units.
+  // Use the existing weight formula; round only the displayed Myanmar points.
+  const hasGram=$('fromGram').value.trim()!=='';
   let pts=Math.round(num('fromGram')/KG*1280);
   const k=Math.floor(pts/1280);pts-=k*1280;
   const p=Math.floor(pts/80);pts-=p*80;
   const y=Math.floor(pts/10);pts-=y*10;
-  $('cKyat').textContent=k;$('cPel').textContent=p;
-  $('cYway').textContent=y;$('cPoint').textContent=pts;
-  $('toGram').textContent=fmt(mmToG(num('uk'),num('up'),num('uy'),num('upt')),6)+' g';
+  const breakdown=hasGram?[k,p,y,pts]:['—','—','—','—'];
+  ['cKyat','cPel','cYway','cPoint'].forEach((id,i)=>$(id).textContent=breakdown[i]);
+  $('convertResultMM').textContent=hasGram?compactWeightParts(num('fromGram')):'—';
+  const hasMyanmar=['uk','up','uy','upt'].some(id=>$(id).value.trim()!=='');
+  $('toGram').textContent=hasMyanmar?fmt(mmToG(num('uk'),num('up'),num('uy'),num('upt')),6)+' g':'—';
 }
 function showCaratMyanmarFromCarats(ct,hasInput){
-  $('caratMyanmarOut').textContent=hasInput?caratToMyanmarParts(ct):'—';
+  $('caratMyanmarOut').textContent=hasInput?mixCompactParts(ct*POINTS_PER_CARAT):'—';
 }
 $('caratConv').oninput=()=>{
   const has=$('caratConv').value.trim()!=='';
@@ -810,14 +1561,14 @@ const DRAFT_KEY='shp_gold_calculator_draft_v2';
 function saveCurrentDraft(){
   try{
     const fields={};
-    document.querySelectorAll('input[id]:not([type="file"])').forEach(el=>fields[el.id]=el.value);
+    document.querySelectorAll('input[id]:not([type="file"]),select[id]').forEach(el=>fields[el.id]=el.value);
     const stones=stoneRows().map(row=>{
       const values={};
       row.querySelectorAll('[data-field]').forEach(el=>values[el.dataset.field]=el.value);
       return {mode:row.dataset.mode||'ct',values};
     });
     const deposits=depositRows().map(row=>{const d={recordId:row.dataset.recordId};row.querySelectorAll('[data-deposit]').forEach(el=>d[el.dataset.deposit]=el.value);return d;});
-    localStorage.setItem(DRAFT_KEY,JSON.stringify({savedAt:new Date().toISOString(),fields,stones,deposits,method,grossMode,profitMode,gemMode,reverseMethod,mixWeightMode,mixLevel:$('mixLevel').value,mixingToolMode,upgradeWeightMode,upgradeCurrentLevel:$('upgradeCurrentLevel').value,upgradeTargetLevel:$('upgradeTargetLevel').value,activeCalculationId,activeCalculationSavedName}));
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({savedAt:new Date().toISOString(),fields,stones,deposits,method,grossMode,profitMode,gemMode,reverseMethod,mixWeightMode,mixLevel:$('mixLevel').value,mixPurityMethod,mixingToolMode,mixingUiVersion:3,pureLeftWeightMode,upgradeWeightMode,upgradeCurrentLevel:$('upgradeCurrentLevel').value,upgradeTargetLevel:$('upgradeTargetLevel').value,activeCalculationId,activeCalculationSavedName}));
     // Do not overwrite explicit Save / validation messages with autosave text.
   }catch(e){}
 }
@@ -832,20 +1583,39 @@ function restoreCurrentDraft(){
     if(draft.grossMode){grossMode=draft.grossMode;setMode(['grossMM','grossGramMode'],grossMode==='gram'?'grossGramMode':'grossMM');$('grossParts').classList.toggle('hidden',grossMode==='gram');$('grossGram').classList.toggle('hidden',grossMode!=='gram');}
     if(draft.profitMode){profitMode=draft.profitMode;setMode(['profitMMMode','profitGMode'],profitMode==='gram'?'profitGMode':'profitMMMode');$('profitMM').classList.toggle('hidden',profitMode==='gram');$('profitG').classList.toggle('hidden',profitMode!=='gram');}
     if(draft.reverseMethod){reverseMethod=draft.reverseMethod;setMode(['rOutside','rInside'],reverseMethod==='inside'?'rInside':'rOutside');}
-    if(draft.mixLevel && [...$('mixLevel').options].some(o=>o.value===String(draft.mixLevel)))$('mixLevel').value=draft.mixLevel;
-    if(draft.mixWeightMode==='gram'){mixWeightMode='gram';setMode(['mixMMBtn','mixGramBtn'],'mixGramBtn');$('mixMMFields').classList.add('hidden');$('mixGramFields').classList.remove('hidden');}
+    // Older drafts had numeric purity select values; they restore into numeric inputs unchanged.
+    if(draft.mixLevel!==undefined && draft.mixLevel!=='')$('mixLevel').value=draft.mixLevel;
     for(const id of ['upgradeCurrentLevel','upgradeTargetLevel']){
-      const v=draft[id];
-      if(v && [...$(id).options].some(o=>o.value===String(v)))$(id).value=String(v);
+      if(draft[id]!==undefined && draft[id]!=='')$(id).value=String(draft[id]);
     }
+    for(const id of MIX_PURITY_IDS){
+      const unit=$(id+'Unit').value;
+      $(id+'Unit').dataset.previous=unit;
+      $(id).max=unit==='k'?'24':'16';
+    }
+    mixPurityMethod=draft.mixPurityMethod==='inside'?'inside':'outside';
+    setMode(['mixOutsideBtn','mixInsideBtn'],mixPurityMethod==='outside'?'mixOutsideBtn':'mixInsideBtn');
+    $('mixOutsideBtn').setAttribute('aria-pressed',String(mixPurityMethod==='outside'));
+    $('mixInsideBtn').setAttribute('aria-pressed',String(mixPurityMethod==='inside'));
+    $('mixMethodDescription').textContent=mixPurityMethod==='outside'
+      ?'အပြင်စပ် — ၁၂ ပဲရည်ဆိုလျှင် ရွှေစင် ၁၆ ပဲ + ဘော် ၄ ပဲ (စုစုပေါင်း ၂၀ ပဲ) အချိုး။ ၁၂ ပဲရည် အပြင်စပ်၏ ရွှေစင်ပါဝင်မှု = ၈၀%။'
+      :'အတွင်းစပ် — ၁၂ ပဲရည်ဆိုလျှင် ရွှေစင် ၁၂ ပဲ + ဘော် ၄ ပဲ (စုစုပေါင်း ၁၆ ပဲ) အချိုး။ ၁၂ ပဲရည် အတွင်းစပ်၏ ရွှေစင်ပါဝင်မှု = ၇၅%။';
+    if(draft.mixWeightMode==='gram'){mixWeightMode='gram';setMode(['mixMMBtn','mixGramBtn'],'mixGramBtn');$('mixMMFields').classList.add('hidden');$('mixGramFields').classList.remove('hidden');}
     if(draft.upgradeWeightMode==='gram'){
       upgradeWeightMode='gram';setMode(['upgradeMMBtn','upgradeGramBtn'],'upgradeGramBtn');
       $('upgradeMMFields').classList.add('hidden');$('upgradeGramFields').classList.remove('hidden');
     }
-    if(draft.mixingToolMode==='upgrade'){
-      mixingToolMode='upgrade';$('mixFromPurePanel').classList.add('hidden');$('mixUpgradePanel').classList.remove('hidden');
-      setMode(['mixFromPureBtn','mixUpgradeBtn'],'mixUpgradeBtn');
-      $('mixFromPureBtn').setAttribute('aria-pressed','false');$('mixUpgradeBtn').setAttribute('aria-pressed','true');
+    if(draft.pureLeftWeightMode==='gram'){
+      pureLeftWeightMode='gram';setMode(['pureLeftMMBtn','pureLeftGramBtn'],'pureLeftGramBtn');
+      $('pureLeftMMFields').classList.add('hidden');$('pureLeftGramFields').classList.remove('hidden');
+    }
+    if(draft.mixingUiVersion>=2 && ['fromPure','pureLeft','upgrade'].includes(draft.mixingToolMode)){
+      // Restore existing drafts without losing the previous mode selection.
+      mixingToolMode=draft.mixingToolMode;
+      [['mixFromPureBtn','mixFromPurePanel','fromPure'],['mixPureLeftBtn','mixPureLeftPanel','pureLeft'],['mixUpgradeBtn','mixUpgradePanel','upgrade']].forEach(([button,panel,mode])=>{
+        const active=mixingToolMode===mode;
+        $(panel).classList.toggle('hidden',!active);$(button).classList.toggle('active',active);$(button).setAttribute('aria-pressed',String(active));
+      });
     }
     if(draft.stones && draft.stones.length){
       $('stoneList').innerHTML='';
@@ -975,8 +1745,19 @@ $('importRecordsBtn').addEventListener('click',async()=>{
   }catch(e){$('recordsStatus').textContent='Backup Restore မအောင်မြင်ပါ: '+e.message;}
 });
 
-loadSavedPrice();$('base').addEventListener('input',savePrice);renderCalculationHistory();renderCustomerDeposits();renderDailyPrices();calc();converter();diamondCalc();updateDeposits();mixingCalculate();upgradeCalc();
+setMixPurityMethod(mixPurityMethod);loadSavedPrice();$('base').addEventListener('input',savePrice);renderCalculationHistory();renderCustomerDeposits();renderDailyPrices();calc();converter();diamondCalc();updateDeposits();mixingCalculate();pureLeftCalc();upgradeCalc();
 // Restore the visible Myanmar-weight carat conversion after browser draft reload.
 if($('caratConv').value.trim()!=='') showCaratMyanmarFromCarats(num('caratConv'),true);
 else if($('gramConv').value.trim()!=='') showCaratMyanmarFromCarats(num('gramConv')/GRAMS_PER_CARAT,true);
+
+// UX-only: selecting a tab always begins at its heading (prevents a mid-page screen).
+// Does not touch any calculation, record, form value, or tab selection logic.
+document.querySelector('.tabs').addEventListener('click', event => {
+  if (!event.target.closest('button[data-tab]')) return;
+  requestAnimationFrame(() => {
+    const nav = document.querySelector('.tabs');
+    const top = document.querySelector('main').getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({top:Math.max(0,top),behavior:'instant'});
+  });
+});
 </script></body></html>
